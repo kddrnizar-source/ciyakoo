@@ -202,7 +202,18 @@
   <script>
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzQ0NDYsImV4cCI6MjExMTM1MDQ0Nn0.bfTiKcHggms6F3nO1BsmL18c8OUhXo5qNyT_Vkf_LKo";
-    const APP_REDIRECT_URL = "https://kddrnizar-source.github.io/ci-yakoo/";
+    const FALLBACK_REDIRECT_URL = "https://kddrnizar-source.github.io/ciyakoo/";
+    const APP_REDIRECT_URL = (() => {
+      try {
+        if (window.location && window.location.protocol.startsWith("http")) {
+          const cleanPath = window.location.pathname.endsWith("/")
+            ? window.location.pathname
+            : `${window.location.pathname}/`;
+          return `${window.location.origin}${cleanPath}`;
+        }
+      } catch (_) {}
+      return FALLBACK_REDIRECT_URL;
+    })();
     const STORAGE_BUCKET = "ads-images";
     const GUEST_SESSION_KEY = "ci_yakoo_guest_mode";
 
