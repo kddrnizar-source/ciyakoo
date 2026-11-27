@@ -3,934 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI-YAKOO — Petites Annonces Côte d'Ivoire</title>
+  <title>CI-YAKOO — Petites annonces en Côte d'Ivoire</title>
+  <meta name="theme-color" content="#6d28d9" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg-1: #120624;
-      --bg-2: #1e0b3b;
-      --card-1: #2b1252;
-      --card-2: #190933;
-      --input-bg: rgba(59, 24, 110, 0.78);
-      --border-p: rgba(192, 132, 252, 0.34);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 45%, #9333ea 100%);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #ffffff;
-      background: radial-gradient(circle at top right, #3b1472 0%, var(--bg-2) 45%, var(--bg-1) 100%);
     }
-
-    .ci-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(20, 7, 41, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(192, 132, 252, 0.22);
-    }
-
-    .ci-header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .ci-header-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .ci-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ci-logo-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 14px;
-      color: #fff;
-      background: linear-gradient(135deg, #7c3aed, #c026d3);
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.45);
-      flex-shrink: 0;
-    }
-
-    .ci-nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ci-main {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 16px 32px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .ci-panel {
-      background: linear-gradient(165deg, var(--card-1) 0%, var(--card-2) 62%, #100522 100%);
-      border: 1px solid var(--border-p);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 18px 45px rgba(88, 28, 135, 0.42);
-    }
-
-    @media (min-width: 640px) {
-      .ci-panel {
-        padding: 24px;
-      }
-    }
-
-    .ci-form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .ci-form-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .ci-span-2 {
-        grid-column: span 2;
-      }
-    }
-
-    .ci-input {
-      width: 100%;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 14px;
-      color: #ffffff;
-      background: var(--input-bg);
-      border: 1px solid var(--border-p);
-      outline: none;
-    }
-
-    .ci-input::placeholder {
-      color: rgba(233, 213, 255, 0.58);
-    }
-
-    .ci-input:focus {
-      border-color: #d8b4fe;
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
-    }
-
-    .ci-phone-wrap {
-      width: 100%;
-      border-radius: 12px;
-      padding: 0 12px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--input-bg);
-      border: 1px solid var(--border-p);
-    }
-
-    .ci-phone-wrap:focus-within {
-      border-color: #d8b4fe;
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
-    }
-
-    .ci-phone-prefix {
-      font-size: 12px;
-      font-weight: 700;
-      color: #f3e8ff;
-      border-right: 1px solid rgba(216, 180, 254, 0.3);
-      padding-right: 8px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .ci-phone-input {
-      width: 100%;
-      height: 100%;
-      background: transparent !important;
-      border: none !important;
-      color: #ffffff !important;
-      font-size: 14px;
-      outline: none !important;
-      box-shadow: none !important;
-      appearance: none;
-      -webkit-appearance: none;
-    }
-
-    .ci-phone-input::placeholder {
-      color: rgba(233, 213, 255, 0.58);
-    }
-
-    .ci-btn-primary {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-      cursor: pointer;
-      background: linear-gradient(90deg, #7c3aed 0%, #a855f7 55%, #c026d3 100%);
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
-      white-space: nowrap;
-    }
-
-    .ci-btn-primary:hover:not(:disabled) {
-      opacity: 0.95;
-    }
-
-    .ci-btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .ci-btn-secondary {
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #f3e8ff;
-      cursor: pointer;
-      background: rgba(76, 29, 149, 0.68);
-      border: 1px solid var(--border-p);
-      white-space: nowrap;
-    }
-
-    .ci-btn-secondary:hover {
-      background: rgba(107, 33, 168, 0.85);
-    }
-
-    .ci-ads-header {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .ci-ads-header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .ci-ads-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ci-ads-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .ci-ads-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .ci-ads-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    #authModalOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(8, 3, 18, 0.84);
-      backdrop-filter: blur(6px);
-    }
-
-    #authModalOverlay.is-open {
-      display: flex;
-    }
-
-    .ci-modal-card {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 24px;
-      padding: 22px;
-      color: #ffffff;
-      background: linear-gradient(165deg, #2b1252 0%, #190933 60%, #100522 100%);
-      border: 1px solid var(--border-p);
-      box-shadow: 0 24px 60px rgba(88, 28, 135, 0.6);
-    }
-
-    .ci-footer {
-      border-top: 1px solid rgba(192, 132, 252, 0.2);
-      background: rgba(15, 5, 30, 0.92);
-      padding: 16px;
-      text-align: center;
-      font-size: 12px;
-      color: #e9d5ff;
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
     }
   </style>
 </head>
-<body>
-  <header class="ci-header">
-    <div class="ci-header-inner">
-      <div class="ci-brand">
-        <div class="ci-logo-box">CI</div>
+<body class="text-slate-900 antialiased">
+  <!-- Barre supérieure -->
+  <header class="sticky top-0 z-30 bg-violet-950/85 backdrop-blur-md border-b border-white/15 text-white">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-violet-950 font-black text-lg">Y</span>
         <div>
-          <div style="font-weight:800;font-size:17px;line-height:1.1;">CI-YAKOO</div>
-          <div style="font-size:11px;color:#d8b4fe;margin-top:2px;">Côte d'Ivoire</div>
+          <h1 class="font-extrabold tracking-tight text-lg leading-none">CI-YAKOO</h1>
+          <p class="text-[11px] text-violet-200 mt-0.5">Marché local • Côte d'Ivoire</p>
         </div>
       </div>
 
-      <div class="ci-nav-actions">
-        <span id="currentUserBadge" style="display:none;background:rgba(126,34,206,0.45);border:1px solid rgba(192,132,252,0.3);padding:8px 12px;border-radius:12px;font-size:12px;font-weight:600;"></span>
-        <button id="openLoginTopBtn" type="button" class="ci-btn-secondary">Se connecter</button>
-        <button id="openRegisterTopBtn" type="button" class="ci-btn-primary">Créer un compte</button>
-        <button id="logoutTopBtn" type="button" class="ci-btn-secondary" style="display:none;">Déconnexion</button>
+      <div id="authArea" class="flex items-center gap-2 text-sm">
+        <span id="userBadge" class="hidden px-3 py-1.5 rounded-full bg-white/15 text-violet-100 text-xs font-medium"></span>
+        <button id="openAuthBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white text-violet-950 font-semibold hover:bg-violet-100 transition">
+          Se connecter
+        </button>
+        <button id="openPostBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 text-violet-950 font-bold hover:bg-amber-300 transition">
+          + Publier
+        </button>
+        <button id="logoutBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/90 text-white font-semibold hover:bg-rose-600 transition">
+          Déconnexion
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="ci-main">
-    <section class="ci-panel">
-      <div style="margin-bottom:14px;">
-        <h1 style="margin:0;font-size:20px;font-weight:800;">Publier une annonce</h1>
-        <p style="margin:4px 0 0;font-size:13px;color:#e9d5ff;opacity:0.85;">
-          Associez votre annonce à votre compte et à votre numéro WhatsApp (+225).
-        </p>
-        <div id="publishAuthHint" style="margin-top:6px;font-size:12px;color:#fcd34d;">
-          Connexion requise pour publier
-        </div>
+  <!-- Contenu principal -->
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Filtres -->
+    <section class="glass-card rounded-2xl p-4 shadow-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input id="searchInput" type="text" placeholder="Rechercher un article, un service..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+        <select id="categoryFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-violet-600">
+          <option value="">Toutes les catégories</option>
+        </select>
+        <select id="locationFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-violet-600">
+          <option value="">Toutes les villes / communes</option>
+        </select>
       </div>
-
-      <form id="publishAdForm" class="ci-form-grid">
-        <input id="adTitle" type="text" required placeholder="Titre de l'annonce *" class="ci-input" />
-        <input id="adPrice" type="number" min="0" step="any" required placeholder="Prix (FCFA) *" class="ci-input" />
-        <input id="adLocation" type="text" required placeholder="Ville / Quartier (ex: Abidjan, Cocody) *" class="ci-input" />
-
-        <div class="ci-phone-wrap">
-          <span class="ci-phone-prefix">🇨🇮 +225</span>
-          <input id="adWhatsapp" type="tel" required placeholder="Numéro WhatsApp *" class="ci-phone-input" />
-        </div>
-
-        <input id="adImageUrl" type="url" placeholder="Lien image (optionnel)" class="ci-input ci-span-2" />
-        <input id="adDescription" type="text" placeholder="Description courte..." class="ci-input ci-span-2" />
-
-        <div class="ci-span-2" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;">
-          <span id="publishStatusMsg" style="font-size:12px;color:#f0abfc;"></span>
-          <button id="submitAdBtn" type="submit" class="ci-btn-primary">Publier l'annonce</button>
-        </div>
-      </form>
     </section>
 
-    <section>
-      <div class="ci-ads-header">
-        <h2 style="margin:0;font-size:18px;font-weight:800;">Annonces récentes</h2>
-        <div class="ci-ads-controls">
-          <input id="searchAdsInput" type="search" placeholder="Rechercher une annonce..." class="ci-input" style="width:220px;padding:9px 12px;font-size:13px;" />
-          <button id="refreshAdsBtn" type="button" class="ci-btn-secondary">Actualiser</button>
-        </div>
-      </div>
+    <!-- Message statut -->
+    <div id="statusBanner" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
 
-      <div id="adsGrid" class="ci-ads-grid">
-        <div class="ci-panel" style="font-size:13px;color:#e9d5ff;">Chargement des annonces...</div>
-      </div>
+    <!-- Liste des annonces -->
+    <section>
+      <div id="adsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
   </main>
 
-  <footer class="ci-footer">
-    CI-YAKOO — © Copyright Nizar Ben Kheder
-  </footer>
+  <!-- Modale Connexion / Inscription -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-violet-950">Connexion CI-YAKOO</h2>
+        <button id="closeAuthBtn" type="button" class="text-slate-500 hover:text-slate-800 text-xl leading-none">&times;</button>
+      </div>
 
-  <!-- نافذة الدخول والتسجيل -->
-  <div id="authModalOverlay" class="is-open" aria-modal="true" role="dialog">
-    <div class="ci-modal-card">
-      <button id="ciCloseAuth" type="button" aria-label="Fermer"
-        style="position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:10px;border:1px solid rgba(192,132,252,0.3);background:rgba(124,58,237,0.28);color:#fff;font-size:15px;cursor:pointer;">
-        ✕
+      <button id="googleLoginBtn" type="button"
+        class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-800 flex items-center justify-center gap-2 transition">
+        <span>Continuer avec Google</span>
       </button>
 
-      <div style="margin-bottom:16px;padding-right:36px;">
-        <h2 style="margin:0;font-size:21px;font-weight:800;">Bienvenue sur CI-YAKOO</h2>
-        <p id="ciAuthSubtitle" style="margin:4px 0 0;font-size:12px;color:#d8b4fe;">Connectez-vous pour continuer</p>
+      <div class="relative text-center text-xs text-slate-400">
+        <span class="bg-white/95 px-2">ou par e-mail</span>
       </div>
 
-      <form id="ciLoginForm" style="display:flex;flex-direction:column;gap:10px;">
-        <input id="ciLoginEmail" type="email" required placeholder="Adresse e-mail" class="ci-input" />
-
-        <div style="position:relative;">
-          <input id="ciLoginPassword" type="password" required placeholder="Mot de passe" class="ci-input" style="padding-right:40px;" />
-          <button type="button" data-ci-toggle="ciLoginPassword"
-            style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#e9d5ff;cursor:pointer;">
-            👁
+      <form id="emailAuthForm" class="space-y-3">
+        <input id="authEmail" type="email" required placeholder="Adresse e-mail"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+        <input id="authPassword" type="password" required placeholder="Mot de passe"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+        <div class="flex gap-2 pt-1">
+          <button type="submit" data-mode="login"
+            class="flex-1 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold transition">
+            Connexion
           </button>
-        </div>
-
-        <div style="text-align:right;">
-          <button id="ciForgotBtn" type="button"
-            style="background:none;border:none;color:#d8b4fe;font-size:12px;text-decoration:underline;cursor:pointer;">
-            Mot de passe oublié ?
-          </button>
-        </div>
-
-        <button type="submit" class="ci-btn-primary" style="width:100%;padding:12px;">Se connecter</button>
-
-        <div style="margin-top:8px;text-align:center;">
-          <div style="font-size:12px;color:#e9d5ff;margin-bottom:8px;">Vous n'avez pas encore de compte ?</div>
-          <button id="ciGoRegister" type="button" class="ci-btn-secondary" style="width:100%;">
-            Créer un nouveau compte
+          <button type="submit" data-mode="signup"
+            class="flex-1 py-2.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 font-semibold transition">
+            Créer un compte
           </button>
         </div>
       </form>
+    </div>
+  </div>
 
-      <form id="ciRegisterForm" style="display:none;flex-direction:column;gap:10px;">
-        <input id="ciRegFullName" type="text" required placeholder="Nom complet" class="ci-input" />
-        <input id="ciRegUsername" type="text" required placeholder="Nom d'utilisateur" class="ci-input" />
-
-        <div class="ci-phone-wrap">
-          <span class="ci-phone-prefix">🇨🇮 +225</span>
-          <input id="ciRegWhatsapp" type="tel" required placeholder="Numéro WhatsApp *" class="ci-phone-input" />
-        </div>
-
-        <input id="ciRegEmail" type="email" required placeholder="Adresse e-mail (Gmail)" class="ci-input" />
-
-        <div style="position:relative;">
-          <input id="ciRegPassword" type="password" required minlength="6" placeholder="Mot de passe" class="ci-input" style="padding-right:40px;" />
-          <button type="button" data-ci-toggle="ciRegPassword"
-            style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#e9d5ff;cursor:pointer;">
-            👁
-          </button>
-        </div>
-
-        <div style="position:relative;">
-          <input id="ciRegConfirm" type="password" required minlength="6" placeholder="Confirmer le mot de passe" class="ci-input" style="padding-right:40px;" />
-          <button type="button" data-ci-toggle="ciRegConfirm"
-            style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#e9d5ff;cursor:pointer;">
-            👁
-          </button>
-        </div>
-
-        <button type="submit" class="ci-btn-primary" style="width:100%;padding:12px;margin-top:2px;">S'inscrire</button>
-
-        <div style="margin-top:6px;text-align:center;">
-          <div style="font-size:12px;color:#e9d5ff;margin-bottom:8px;">Vous avez déjà un compte ?</div>
-          <button id="ciGoLogin" type="button" class="ci-btn-secondary" style="width:100%;">
-            Se connecter
-          </button>
-        </div>
-      </form>
-
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(192,132,252,0.22);">
-        <div style="text-align:center;font-size:12px;color:#d8b4fe;margin-bottom:10px;">Ou continuer avec</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <button id="ciGoogleBtn" type="button" class="ci-btn-secondary" style="display:flex;align-items:center;justify-content:center;gap:8px;">
-            <span style="width:20px;height:20px;border-radius:999px;background:#fff;color:#4285F4;font-weight:900;font-size:12px;display:inline-flex;align-items:center;justify-content:center;">G</span>
-            <span>Google</span>
-          </button>
-          <button id="ciWhatsappBtn" type="button" class="ci-btn-secondary" style="display:flex;align-items:center;justify-content:center;gap:8px;">
-            <span style="width:20px;height:20px;border-radius:999px;background:#22c55e;color:#fff;font-weight:900;font-size:10px;display:inline-flex;align-items:center;justify-content:center;">WA</span>
-            <span>WhatsApp</span>
-          </button>
-        </div>
-
-        <label style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font-size:12px;color:#f3e8ff;cursor:pointer;">
-          <span>Conditions &amp; accord d'adhésion</span>
-          <input id="ciTerms" type="checkbox" checked style="width:15px;height:15px;accent-color:#a855f7;" />
-        </label>
-
-        <div id="ciAuthMsg" style="margin-top:10px;min-height:18px;text-align:center;font-size:12px;color:#f0abfc;"></div>
+  <!-- Modale Publier une annonce -->
+  <div id="postModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-violet-950">Publier une annonce</h2>
+        <button id="closePostBtn" type="button" class="text-slate-500 hover:text-slate-800 text-xl leading-none">&times;</button>
       </div>
+
+      <form id="adForm" class="space-y-3">
+        <input id="adTitle" type="text" required placeholder="Titre de l'annonce"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="adPrice" type="number" min="0" step="any" required placeholder="Prix (FCFA)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+          <input id="adWhatsapp" type="tel" required placeholder="WhatsApp (+22507...)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="adCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-violet-600">
+            <option value="">Choisir une catégorie</option>
+          </select>
+          <input id="adLocation" list="locationsDatalist" type="text" required placeholder="Lieu (ex: Cocody, Marcory...)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+          <datalist id="locationsDatalist"></datalist>
+        </div>
+
+        <input id="adImageUrl" type="url" placeholder="URL de la photo (optionnel)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+
+        <textarea id="adDescription" rows="3" placeholder="Description détaillée..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600"></textarea>
+
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-violet-950 font-extrabold transition">
+          Publier l'annonce
+        </button>
+      </form>
     </div>
   </div>
 
   <script>
-    (function () {
-      const SUPABASE_URL = 'https://gzfmncgdabykfylekqxj.supabase.co';
-      const SUPABASE_ANON_KEY = 'sb_publishable_S-ntghOje_87G20VkjSEPA_mwXmaBn-';
-      const REDIRECT_URL = 'https://kddrnizar-source.github.io/ci-yakoo/';
+    const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzQ0NDYsImV4cCI6MjExMTM1MDQ0Nn0.bfTiKcHggms6F3nO1BsmL18c8OUhXo5qNyT_Vkf_LKo";
 
-      const supabaseClient =
-        window.supabase && typeof window.supabase.createClient === 'function'
-          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-              auth: {
-                persistSession: true,
-                autoRefreshToken: true,
-                detectSessionInUrl: true
-              }
-            })
-          : null;
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      window.supabaseClient = supabaseClient;
+    const adsGrid = document.getElementById("adsGrid");
+    const statusBanner = document.getElementById("statusBanner");
+    const userBadge = document.getElementById("userBadge");
+    const openAuthBtn = document.getElementById("openAuthBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const openPostBtn = document.getElementById("openPostBtn");
+    const authModal = document.getElementById("authModal");
+    const postModal = document.getElementById("postModal");
 
-      let currentUser = null;
-      let currentProfile = null;
-      let allAdsCache = [];
+    let currentUser = null;
+    let allAds = [];
 
-      const overlay = document.getElementById('authModalOverlay');
-      const loginForm = document.getElementById('ciLoginForm');
-      const registerForm = document.getElementById('ciRegisterForm');
-      const subtitle = document.getElementById('ciAuthSubtitle');
-      const authMsg = document.getElementById('ciAuthMsg');
+    function showStatus(message, isError = false) {
+      statusBanner.textContent = message;
+      statusBanner.className = `rounded-xl px-4 py-3 text-sm font-medium ${
+        isError
+          ? "bg-rose-100 text-rose-900 border border-rose-300"
+          : "bg-emerald-100 text-emerald-900 border border-emerald-300"
+      }`;
+      statusBanner.classList.remove("hidden");
+    }
 
-      function formatWhatsapp225(val) {
-        const digits = (val || '').replace(/\D/g, '');
-        if (!digits) return '';
-        return digits.startsWith('225') ? '+' + digits : '+225' + digits;
+    function formatWhatsAppNumber(rawPhone) {
+      const digits = String(rawPhone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("225")) return digits;
+      if (digits.length === 10 && digits.startsWith("0")) return "225" + digits;
+      return digits;
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateAuthUI(user) {
+      currentUser = user || null;
+      if (currentUser) {
+        userBadge.textContent = currentUser.email || "Connecté";
+        userBadge.classList.remove("hidden");
+        openAuthBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+      } else {
+        userBadge.classList.add("hidden");
+        openAuthBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
       }
+    }
 
-      function cleanWaDigits(phone) {
-        const digits = (phone || '').replace(/\D/g, '');
-        if (!digits) return '';
-        return digits.startsWith('225') ? digits : '225' + digits;
-      }
+    async function loadFilters() {
+      try {
+        const [{ data: cats }, { data: locs }] = await Promise.all([
+          sb.from("categories").select("*"),
+          sb.from("locations").select("*")
+        ]);
 
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function setAuthTab(tab) {
-        authMsg.textContent = '';
-        if (tab === 'register') {
-          loginForm.style.display = 'none';
-          registerForm.style.display = 'flex';
-          subtitle.textContent = 'Créer un nouveau compte';
-        } else {
-          registerForm.style.display = 'none';
-          loginForm.style.display = 'flex';
-          subtitle.textContent = 'Connectez-vous pour continuer';
-        }
-      }
-
-      function openAuthModal(tab = 'login') {
-        setAuthTab(tab);
-        overlay.classList.add('is-open');
-      }
-
-      function closeAuthModal() {
-        overlay.classList.remove('is-open');
-      }
-
-      document.getElementById('openLoginTopBtn').addEventListener('click', () => openAuthModal('login'));
-      document.getElementById('openRegisterTopBtn').addEventListener('click', () => openAuthModal('register'));
-      document.getElementById('ciCloseAuth').addEventListener('click', closeAuthModal);
-      document.getElementById('ciGoRegister').addEventListener('click', () => setAuthTab('register'));
-      document.getElementById('ciGoLogin').addEventListener('click', () => setAuthTab('login'));
-
-      document.querySelectorAll('[data-ci-toggle]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const input = document.getElementById(btn.getAttribute('data-ci-toggle'));
-          if (input) input.type = input.type === 'password' ? 'text' : 'password';
+        const catFilter = document.getElementById("categoryFilter");
+        const adCat = document.getElementById("adCategory");
+        (cats || []).forEach((c) => {
+          const label = c.name || c.title || c.label || c.id;
+          const val = c.id ?? label;
+          catFilter.add(new Option(label, val));
+          adCat.add(new Option(label, val));
         });
-      });
 
-      function checkTerms() {
-        if (!document.getElementById('ciTerms').checked) {
-          authMsg.textContent = "Veuillez accepter les conditions et l'accord d'adhésion.";
-          return false;
-        }
-        return true;
-      }
-
-      async function loadUserProfile(user) {
-        currentUser = user || null;
-        currentProfile = null;
-
-        const badge = document.getElementById('currentUserBadge');
-        const loginBtn = document.getElementById('openLoginTopBtn');
-        const regBtn = document.getElementById('openRegisterTopBtn');
-        const logoutBtn = document.getElementById('logoutTopBtn');
-        const hint = document.getElementById('publishAuthHint');
-        const adWaInput = document.getElementById('adWhatsapp');
-
-        if (!currentUser) {
-          badge.style.display = 'none';
-          logoutBtn.style.display = 'none';
-          loginBtn.style.display = 'inline-flex';
-          regBtn.style.display = 'inline-flex';
-          hint.textContent = 'Connexion requise pour publier';
-          hint.style.color = '#fcd34d';
-          return;
-        }
-
-        loginBtn.style.display = 'none';
-        regBtn.style.display = 'none';
-        logoutBtn.style.display = 'inline-flex';
-        badge.style.display = 'inline-flex';
-
-        if (supabaseClient) {
-          const { data } = await supabaseClient
-            .from('profiles')
-            .select('id, email, full_name, username, whatsapp_phone')
-            .eq('id', currentUser.id)
-            .maybeSingle();
-
-          currentProfile = data || null;
-        }
-
-        const displayName =
-          currentProfile?.full_name ||
-          currentProfile?.username ||
-          currentUser.user_metadata?.full_name ||
-          currentUser.email ||
-          'Utilisateur';
-
-        badge.textContent = `👤 ${displayName}`;
-        hint.textContent = `Connecté : ${currentUser.email || ''}`;
-        hint.style.color = '#6ee7b7';
-
-        const savedWa = currentProfile?.whatsapp_phone || currentUser.user_metadata?.whatsapp_phone || '';
-        if (savedWa && !adWaInput.value.trim()) {
-          adWaInput.value = savedWa.replace(/^\+225/, '');
-        }
-      }
-
-      document.getElementById('logoutTopBtn').addEventListener('click', async () => {
-        if (!supabaseClient) return;
-        await supabaseClient.auth.signOut();
-        await loadUserProfile(null);
-        renderAds(allAdsCache);
-      });
-
-      loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!checkTerms()) return;
-        if (!supabaseClient) {
-          authMsg.textContent = 'Client Supabase non initialisé.';
-          return;
-        }
-        authMsg.textContent = 'Connexion en cours...';
-        const email = document.getElementById('ciLoginEmail').value.trim();
-        const password = document.getElementById('ciLoginPassword').value;
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) {
-          authMsg.textContent = error.message;
-          return;
-        }
-        await loadUserProfile(data.user);
-        authMsg.textContent = 'Connexion réussie.';
-        closeAuthModal();
-      });
-
-      registerForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!checkTerms()) return;
-        if (!supabaseClient) {
-          authMsg.textContent = 'Client Supabase non initialisé.';
-          return;
-        }
-
-        const fullName = document.getElementById('ciRegFullName').value.trim();
-        const username = document.getElementById('ciRegUsername').value.trim();
-        const whatsappPhone = formatWhatsapp225(document.getElementById('ciRegWhatsapp').value.trim());
-        const email = document.getElementById('ciRegEmail').value.trim();
-        const password = document.getElementById('ciRegPassword').value;
-        const confirm = document.getElementById('ciRegConfirm').value;
-
-        if (!whatsappPhone) {
-          authMsg.textContent = 'Veuillez saisir un numéro WhatsApp valide.';
-          return;
-        }
-        if (password !== confirm) {
-          authMsg.textContent = 'Les mots de passe ne correspondent pas.';
-          return;
-        }
-
-        authMsg.textContent = 'Création du compte...';
-        const { data, error } = await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: REDIRECT_URL,
-            data: {
-              full_name: fullName,
-              username,
-              whatsapp_phone: whatsappPhone
-            }
+        const locFilter = document.getElementById("locationFilter");
+        const locDatalist = document.getElementById("locationsDatalist");
+        (locs || []).forEach((l) => {
+          const label = l.name || l.city || l.commune || l.title || l.id;
+          if (label) {
+            locFilter.add(new Option(label, label));
+            const opt = document.createElement("option");
+            opt.value = label;
+            locDatalist.appendChild(opt);
           }
         });
+      } catch (err) {
+        console.warn("Erreur chargement filtres:", err);
+      }
+    }
 
-        if (error) {
-          authMsg.textContent = error.message;
-          return;
-        }
+    function renderAds() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const loc = document.getElementById("locationFilter").value.toLowerCase();
 
-        if (data?.user?.id) {
-          await supabaseClient.from('profiles').upsert({
-            id: data.user.id,
-            email,
-            full_name: fullName,
-            username,
-            whatsapp_phone: whatsappPhone,
-            updated_at: new Date().toISOString()
-          });
-        }
-
-        if (data?.session?.user) {
-          await loadUserProfile(data.session.user);
-          closeAuthModal();
-        } else {
-          authMsg.textContent = 'Compte créé. Vérifiez votre boîte e-mail puis connectez-vous.';
-        }
+      const filtered = allAds.filter((ad) => {
+        const matchesText =
+          !q ||
+          (ad.title || "").toLowerCase().includes(q) ||
+          (ad.description || "").toLowerCase().includes(q) ||
+          (ad.location || "").toLowerCase().includes(q);
+        const matchesCat = !cat || String(ad.category_id ?? ad.category ?? "") === String(cat);
+        const matchesLoc = !loc || (ad.location || "").toLowerCase().includes(loc);
+        return matchesText && matchesCat && matchesLoc;
       });
 
-      document.getElementById('ciGoogleBtn').addEventListener('click', async () => {
-        if (!checkTerms()) return;
-        if (!supabaseClient) {
-          authMsg.textContent = 'Client Supabase non initialisé.';
-          return;
-        }
-        authMsg.textContent = 'Redirection vers Google...';
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: REDIRECT_URL }
-        });
-        if (error) authMsg.textContent = error.message;
-      });
+      if (!filtered.length) {
+        adsGrid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-600">Aucune annonce trouvée pour le moment.</div>`;
+        return;
+      }
 
-      document.getElementById('ciWhatsappBtn').addEventListener('click', () => {
-        openAuthModal('register');
-        authMsg.textContent = 'Renseignez votre numéro WhatsApp (+225) pour créer votre profil.';
-      });
+      adsGrid.innerHTML = filtered
+        .map((ad) => {
+          const waDigits = formatWhatsAppNumber(ad.whatsapp_phone);
+          const msg = encodeURIComponent(`Bonjour, je suis intéressé par votre annonce "${ad.title || ""}" sur CI-YAKOO.`);
+          const waHref = waDigits ? `https://wa.me/${waDigits}?text=${msg}` : "#";
+          const priceFormatted = Number(ad.price || 0).toLocaleString("fr-FR");
 
-      document.getElementById('ciForgotBtn').addEventListener('click', async () => {
-        const email = document.getElementById('ciLoginEmail').value.trim();
-        if (!email) {
-          authMsg.textContent = "Entrez d'abord votre adresse e-mail.";
-          return;
-        }
-        if (!supabaseClient) {
-          authMsg.textContent = 'Client Supabase non initialisé.';
-          return;
-        }
-        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-          redirectTo: REDIRECT_URL
-        });
-        authMsg.textContent = error ? error.message : 'E-mail de réinitialisation envoyé.';
-      });
-
-      document.getElementById('publishAdForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const msg = document.getElementById('publishStatusMsg');
-        const btn = document.getElementById('submitAdBtn');
-
-        if (!supabaseClient) {
-          msg.textContent = 'Client Supabase non initialisé.';
-          return;
-        }
-        if (!currentUser) {
-          openAuthModal('login');
-          authMsg.textContent = 'Connectez-vous pour publier une annonce.';
-          return;
-        }
-
-        const title = document.getElementById('adTitle').value.trim();
-        const price = Number(document.getElementById('adPrice').value || 0);
-        const location = document.getElementById('adLocation').value.trim();
-        const whatsappPhone = formatWhatsapp225(document.getElementById('adWhatsapp').value.trim());
-        const imageUrl = document.getElementById('adImageUrl').value.trim() || null;
-        const description = document.getElementById('adDescription').value.trim() || null;
-
-        if (!whatsappPhone) {
-          msg.textContent = 'Veuillez renseigner votre numéro WhatsApp.';
-          return;
-        }
-
-        btn.disabled = true;
-        msg.textContent = "Publication de l'annonce en cours...";
-
-        await supabaseClient.from('profiles').upsert({
-          id: currentUser.id,
-          email: currentUser.email,
-          whatsapp_phone: whatsappPhone,
-          updated_at: new Date().toISOString()
-        });
-
-        const payload = {
-          user_id: currentUser.id,
-          title,
-          price,
-          location,
-          whatsapp_phone: whatsappPhone,
-          image_url: imageUrl,
-          description
-        };
-
-        const { error } = await supabaseClient.from('ads').insert(payload);
-
-        btn.disabled = false;
-        if (error) {
-          msg.textContent = `Erreur : ${error.message}`;
-          return;
-        }
-
-        msg.textContent = 'Annonce publiée avec succès.';
-        document.getElementById('publishAdForm').reset();
-        document.getElementById('adWhatsapp').value = whatsappPhone.replace(/^\+225/, '');
-        await fetchAds();
-      });
-
-      function renderAds(ads) {
-        const grid = document.getElementById('adsGrid');
-        const q = (document.getElementById('searchAdsInput').value || '').trim().toLowerCase();
-
-        const filtered = (ads || []).filter((item) => {
-          if (!q) return true;
-          return (
-            String(item.title || '').toLowerCase().includes(q) ||
-            String(item.location || '').toLowerCase().includes(q) ||
-            String(item.description || '').toLowerCase().includes(q)
-          );
-        });
-
-        if (!filtered.length) {
-          grid.innerHTML =
-            '<div class="ci-panel" style="font-size:13px;color:#e9d5ff;">Aucune annonce trouvée pour le moment.</div>';
-          return;
-        }
-
-        grid.innerHTML = filtered
-          .map((ad) => {
-            const waDigits = cleanWaDigits(ad.whatsapp_phone);
-            const waText = encodeURIComponent(
-              `Bonjour, je suis intéressé par votre annonce sur CI-YAKOO : ${ad.title || ''}`
-            );
-            const waHref = waDigits ? `https://wa.me/${waDigits}?text=${waText}` : '#';
-            const isOwner = currentUser && ad.user_id === currentUser.id;
-
-            return `
-              <article class="ci-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-                <div>
-                  ${
-                    ad.image_url
-                      ? `<img src="${escapeHtml(ad.image_url)}" alt="${escapeHtml(ad.title)}" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid rgba(192,132,252,0.22);" />`
-                      : ''
-                  }
-                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-                    <h3 style="margin:0;font-size:15px;font-weight:700;">${escapeHtml(ad.title || 'Sans titre')}</h3>
-                    <span style="background:rgba(126,34,206,0.55);padding:4px 9px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;">
-                      ${Number(ad.price || 0).toLocaleString('fr-FR')} FCFA
-                    </span>
+          return `
+            <article class="glass-card rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+              <div>
+                ${
+                  ad.image_url
+                    ? `<img src="${escapeHtml(ad.image_url)}" alt="${escapeHtml(ad.title)}" class="w-full h-44 object-cover bg-slate-100" />`
+                    : `<div class="w-full h-32 bg-gradient-to-r from-violet-700 to-purple-600 flex items-center justify-center text-white/80 text-sm font-semibold">CI-YAKOO</div>`
+                }
+                <div class="p-4 space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(ad.title)}</h3>
+                    <span class="shrink-0 px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900 font-extrabold text-xs">${priceFormatted} FCFA</span>
                   </div>
-                  <div style="margin-top:6px;font-size:12px;color:#d8b4fe;">📍 ${escapeHtml(ad.location || "Côte d'Ivoire")}</div>
-                  ${
-                    ad.description
-                      ? `<p style="margin:8px 0 0;font-size:12px;color:#f3e8ff;opacity:0.85;">${escapeHtml(ad.description)}</p>`
-                      : ''
-                  }
+                  <p class="text-xs text-violet-700 font-semibold">${escapeHtml(ad.location || "Côte d'Ivoire")}</p>
+                  <p class="text-sm text-slate-600 line-clamp-3">${escapeHtml(ad.description || "")}</p>
                 </div>
+              </div>
+              <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer"
+                  class="${waDigits ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-200 text-slate-400 pointer-events-none"} w-full py-2.5 px-3 rounded-xl text-center text-sm font-bold transition">
+                  WhatsApp
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
 
-                <div style="display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid rgba(192,132,252,0.16);">
-                  ${
-                    waDigits
-                      ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer"
-                          style="flex:1;background:#16a34a;color:#fff;text-decoration:none;text-align:center;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:700;">
-                          WhatsApp (${escapeHtml(ad.whatsapp_phone)})
-                        </a>`
-                      : `<span style="font-size:12px;color:#d8b4fe;opacity:0.75;">WhatsApp non renseigné</span>`
-                  }
-                  ${
-                    isOwner
-                      ? `<button type="button" data-delete-ad="${escapeHtml(ad.id)}"
-                          style="background:rgba(159,18,57,0.5);border:1px solid rgba(251,113,133,0.4);color:#ffe4e6;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">
-                          Supprimer
-                        </button>`
-                      : ''
-                  }
-                </div>
-              </article>
-            `;
-          })
-          .join('');
+    async function loadAds() {
+      const { data, error } = await sb
+        .from("ads")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-        grid.querySelectorAll('[data-delete-ad]').forEach((delBtn) => {
-          delBtn.addEventListener('click', async () => {
-            const adId = delBtn.getAttribute('data-delete-ad');
-            if (!supabaseClient || !adId) return;
-            const { error } = await supabaseClient.from('ads').delete().eq('id', adId);
-            if (!error) await fetchAds();
-          });
-        });
+      if (error) {
+        showStatus("Erreur de chargement des annonces : " + error.message, true);
+        return;
+      }
+      allAds = data || [];
+      renderAds();
+    }
+
+    openAuthBtn.onclick = () => authModal.classList.remove("hidden");
+    document.getElementById("closeAuthBtn").onclick = () => authModal.classList.add("hidden");
+    document.getElementById("closePostBtn").onclick = () => postModal.classList.add("hidden");
+
+    openPostBtn.onclick = async () => {
+      if (!currentUser) {
+        showStatus("Connectez-vous d'abord pour publier une annonce.", true);
+        authModal.classList.remove("hidden");
+        return;
+      }
+      const { data: prof } = await sb
+        .from("profiles")
+        .select("whatsapp_phone")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+      if (prof?.whatsapp_phone && !document.getElementById("adWhatsapp").value) {
+        document.getElementById("adWhatsapp").value = prof.whatsapp_phone;
+      }
+      postModal.classList.remove("hidden");
+    };
+
+    document.getElementById("googleLoginBtn").onclick = async () => {
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) showStatus("Erreur Google OAuth : " + error.message, true);
+    };
+
+    document.getElementById("emailAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const mode = e.submitter?.dataset?.mode || "login";
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      const res =
+        mode === "signup"
+          ? await sb.auth.signUp({ email, password })
+          : await sb.auth.signInWithPassword({ email, password });
+
+      if (res.error) {
+        showStatus("Erreur d'authentification : " + res.error.message, true);
+        return;
+      }
+      authModal.classList.add("hidden");
+      showStatus(mode === "signup" ? "Compte créé ! Vérifiez votre boîte mail si nécessaire." : "Connexion réussie.");
+    });
+
+    logoutBtn.onclick = async () => {
+      await sb.auth.signOut();
+      showStatus("Vous êtes déconnecté.");
+    };
+
+    document.getElementById("adForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showStatus("Vous devez être connecté pour publier.", true);
+        return;
       }
 
-      async function fetchAds() {
-        const grid = document.getElementById('adsGrid');
-        if (!supabaseClient) {
-          grid.innerHTML =
-            '<div class="ci-panel" style="font-size:13px;color:#fcd34d;">Client Supabase non initialisé.</div>';
-          return;
-        }
+      const whatsappRaw = document.getElementById("adWhatsapp").value.trim();
+      const payload = {
+        user_id: currentUser.id,
+        title: document.getElementById("adTitle").value.trim(),
+        price: Number(document.getElementById("adPrice").value || 0),
+        location: document.getElementById("adLocation").value.trim(),
+        whatsapp_phone: whatsappRaw,
+        image_url: document.getElementById("adImageUrl").value.trim() || null,
+        description: document.getElementById("adDescription").value.trim() || null
+      };
 
-        const { data, error } = await supabaseClient
-          .from('ads')
-          .select('*')
-          .order('created_at', { ascending: false });
+      const selectedCat = document.getElementById("adCategory").value;
+      if (selectedCat) payload.category_id = selectedCat;
 
-        if (error) {
-          grid.innerHTML = `<div class="ci-panel" style="font-size:13px;color:#fda4af;">Erreur : ${escapeHtml(error.message)}</div>`;
-          return;
-        }
-
-        allAdsCache = data || [];
-        renderAds(allAdsCache);
+      const { error } = await sb.from("ads").insert(payload);
+      if (error) {
+        showStatus("Échec de publication : " + error.message, true);
+        return;
       }
 
-      document.getElementById('searchAdsInput').addEventListener('input', () => renderAds(allAdsCache));
-      document.getElementById('refreshAdsBtn').addEventListener('click', fetchAds);
-
-      setAuthTab('login');
-
-      if (supabaseClient) {
-        supabaseClient.auth.getSession().then(async ({ data }) => {
-          await loadUserProfile(data?.session?.user || null);
-          await fetchAds();
-        });
-
-        supabaseClient.auth.onAuthStateChange(async (_event, session) => {
-          await loadUserProfile(session?.user || null);
-          renderAds(allAdsCache);
-        });
-      } else {
-        fetchAds();
+      if (whatsappRaw) {
+        await sb.from("profiles").update({ whatsapp_phone: whatsappRaw }).eq("id", currentUser.id);
       }
+
+      postModal.classList.add("hidden");
+      e.target.reset();
+      showStatus("Annonce publiée avec succès !");
+      await loadAds();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderAds);
+    document.getElementById("categoryFilter").addEventListener("change", renderAds);
+    document.getElementById("locationFilter").addEventListener("change", renderAds);
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      updateAuthUI(session?.user || null);
+    });
+
+    (async function init() {
+      const { data: { session } } = await sb.auth.getSession();
+      updateAuthUI(session?.user || null);
+      await loadFilters();
+      await loadAds();
     })();
   </script>
 </body>
