@@ -240,6 +240,7 @@
       isGuestMode = false;
     }
     let allAds = [];
+    let syncedUserId = null;
 
     function showStatus(message, isError = false) {
       if (!statusBanner) return;
@@ -291,6 +292,29 @@
       renderAds();
     }
 
+    async function ensureUserProfile(user) {
+      if (!sb || !user?.id || syncedUserId === user.id) return;
+      syncedUserId = user.id;
+      try {
+        await sb
+          .from("profiles")
+          .upsert(
+            {
+              id: user.id,
+              email: user.email || null,
+              full_name: user.user_metadata?.full_name || user.user_metadata?.name || null
+            },
+            { onConflict: "id" }
+          );
+      } catch (_) {}
+    }
+
+    function cleanAuthParamsFromUrl() {
+      try {
+        history.replaceState(null, document.title, window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
+
     async function recoverSessionFromUrlIfNeeded() {
       if (!sb || !sb.auth) return null;
       const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
@@ -318,9 +342,7 @@
           showStatus("Erreur de création de session : " + error.message, true);
           return null;
         }
-        try {
-          history.replaceState(null, document.title, window.location.pathname + window.location.search);
-        } catch (_) {}
+        cleanAuthParamsFromUrl();
         return data?.session || null;
       }
 
@@ -331,9 +353,7 @@
           showStatus("Erreur d'échange de code : " + error.message, true);
           return null;
         }
-        try {
-          history.replaceState(null, document.title, window.location.pathname);
-        } catch (_) {}
+        cleanAuthParamsFromUrl();
         return data?.session || null;
       }
 
@@ -529,7 +549,10 @@
     }
 
     async function handleGoogleAuth() {
-      if (!sb) return;
+      if (!sb) {
+        showStatus("Supabase n'est pas initialisé.", true);
+        return;
+      }
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: APP_REDIRECT_URL }
@@ -584,20 +607,23 @@
         return;
       }
       if (sb) {
-        const { data: prof } = await sb
-          .from("profiles")
-          .select("whatsapp_phone")
-          .eq("id", currentUser.id)
-          .maybeSingle();
-        if (prof?.whatsapp_phone && !document.getElementById("adWhatsapp").value) {
-          document.getElementById("adWhatsapp").value = prof.whatsapp_phone;
-        }
+        try {
+          const { data: prof } = await sb
+            .from("profiles")
+            .select("whatsapp_phone")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+          if (prof?.whatsapp_phone && !document.getElementById("adWhatsapp").value) {
+            document.getElementById("adWhatsapp").value = prof.whatsapp_phone;
+          }
+        } catch (_) {}
       }
       postModal.classList.remove("hidden");
     };
 
     logoutBtn.onclick = async () => {
       isGuestMode = false;
+      syncedUserId = null;
       try { sessionStorage.removeItem(GUEST_SESSION_KEY); } catch (_) {}
       if (sb) await sb.auth.signOut();
       currentUser = null;
@@ -645,9 +671,11 @@
         }
 
         if (whatsappRaw) {
-          await sb
-            .from("profiles")
-            .upsert({ id: currentUser.id, whatsapp_phone: whatsappRaw }, { onConflict: "id" });
+          try {
+            await sb
+              .from("profiles")
+              .upsert({ id: currentUser.id, whatsapp_phone: whatsappRaw }, { onConflict: "id" });
+          } catch (_) {}
         }
 
         postModal.classList.add("hidden");
@@ -669,11 +697,14 @@
     document.getElementById("locationFilter").addEventListener("change", renderAds);
 
     if (sb && sb.auth) {
-      sb.auth.onAuthStateChange((event, session) => {
+      sb.auth.onAuthStateChange(async (event, session) => {
         currentUser = session?.user || null;
         syncGateAndAuthUI();
-        if (event === "SIGNED_IN" && currentUser) {
-          showStatus("Connexion réussie avec " + (currentUser.email || "votre compte") + ".");
+        if (currentUser) {
+          await ensureUserProfile(currentUser);
+          if (event === "SIGNED_IN") {
+            showStatus("Connexion réussie avec " + (currentUser.email || "votre compte") + ".");
+          }
         }
       });
     }
@@ -686,6 +717,7 @@
           if (recoveredSession?.user) {
             currentUser = recoveredSession.user;
             syncGateAndAuthUI();
+            await ensureUserProfile(currentUser);
             showStatus("Connexion réussie avec " + (currentUser.email || "votre compte") + ".");
           } else {
             const { data: { session }, error } = await sb.auth.getSession();
@@ -694,6 +726,9 @@
             }
             currentUser = session?.user || null;
             syncGateAndAuthUI();
+            if (currentUser) {
+              await ensureUserProfile(currentUser);
+            }
           }
         } catch (err) {
           showStatus("Erreur session Supabase : " + err.message, true);
