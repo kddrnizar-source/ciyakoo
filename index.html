@@ -1,13 +1,497 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/index.css">
-  <script src="js/index.js"></script>
-  <title>ci-yakoo</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI-YAKOO — Marché & Annonces en Côte d'Ivoire</title>
+  <meta name="theme-color" content="#5b21b6" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f5f3ff; color: #1e293b; padding-bottom: 40px; }
+
+    header {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7e22ce 100%);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(76, 29, 149, 0.24);
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto 12px; }
+    .top-bar h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.6px; }
+    .top-bar p { font-size: 11px; color: #ede9fe; margin-top: 2px; }
+
+    .btn-pub {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1e1b4b;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .btn-pub:active { transform: scale(0.98); }
+
+    .filters { display: grid; grid-template-columns: 1fr; gap: 8px; max-width: 960px; margin: 0 auto; }
+    @media (min-width: 640px) { .filters { grid-template-columns: 2fr 1fr 1fr; } }
+    .filters input, .filters select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 13px;
+      background: #ffffff;
+      color: #1e1b4b;
+      outline: none;
+    }
+    .filters input:focus, .filters select:focus {
+      box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.55);
+    }
+
+    main { max-width: 960px; margin: 16px auto; padding: 0 16px; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: #4c1d95; font-weight: 600; gap: 8px; }
+    .btn-refresh { background: none; border: none; color: #6d28d9; text-decoration: underline; font-size: 12px; cursor: pointer; font-weight: 700; white-space: nowrap; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.07);
+      border: 1px solid #e9d5ff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card img { width: 100%; height: 185px; object-fit: cover; display: block; background: #ede9fe; }
+    .no-img { width: 100%; height: 185px; background: linear-gradient(135deg, #ede9fe, #ddd6fe); display: flex; align-items: center; justify-content: center; color: #5b21b6; font-size: 13px; font-weight: 600; }
+
+    .card-body { padding: 12px 14px; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #6d28d9; font-weight: 700; margin-bottom: 6px; }
+    .meta span:last-child { color: #64748b; text-align: right; }
+    .card-title { font-size: 16px; font-weight: 700; color: #1e1b4b; margin-bottom: 4px; }
+    .card-price { font-size: 14px; font-weight: 800; color: #7e22ce; margin-bottom: 6px; }
+    .neg { font-size: 11px; font-weight: 500; color: #64748b; }
+    .card-desc { font-size: 12px; color: #475569; line-height: 1.45; white-space: pre-line; }
+
+    .card-footer { padding: 0 14px 14px; }
+    .btn-wa { display: block; width: 100%; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; }
+    .btn-wa:hover { background: #15803d; }
+
+    .modal { position: fixed; inset: 0; background: rgba(30, 27, 75, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 12px 28px rgba(76, 29, 149, 0.28); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ede9fe; padding-bottom: 10px; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 17px; font-weight: 800; color: #4c1d95; }
+    .close-btn { background: none; border: none; font-size: 24px; line-height: 1; color: #64748b; cursor: pointer; padding: 0 4px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #3b0764; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 10px; border: 1px solid #d8b4fe; border-radius: 8px; font-size: 13px; color: #1e1b4b; background: #fff; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .check-label { font-size: 12px; font-weight: 600; color: #334155; display: flex; align-items: center; gap: 6px; margin-top: 8px; cursor: pointer; }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #5b21b6, #7e22ce);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .empty-box { grid-column: 1 / -1; background: #fff; padding: 28px 18px; text-align: center; border-radius: 14px; color: #64748b; border: 1px solid #e9d5ff; font-size: 13px; line-height: 1.6; }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 28px auto 8px;
+      padding: 14px 18px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #e9d5ff;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(109, 40, 217, 0.08);
+      font-size: 13px;
+      color: #475569;
+    }
+    .site-footer .brand-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4c1d95, #7e22ce);
+      color: #fde047;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-	<h1>ci-yakoo</h1>
+
+  <header>
+    <div class="top-bar">
+      <div>
+        <h1>CI-YAKOO</h1>
+        <p>Immobilier • Emploi • Véhicules • Services</p>
+      </div>
+      <button type="button" class="btn-pub" onclick="openModal()">+ Publier</button>
+    </div>
+
+    <div class="filters">
+      <input id="searchInput" oninput="loadAds()" type="text" placeholder="Rechercher (ex: Studio Cocody, Toyota...)" />
+      <select id="categoryFilter" onchange="loadAds()">
+        <option value="">Toutes les catégories</option>
+      </select>
+      <select id="locationFilter" onchange="loadAds()">
+        <option value="">Toutes les communes / villes</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-bar">
+      <span id="adsCount">Chargement des annonces...</span>
+      <button type="button" class="btn-refresh" onclick="loadAds()">Actualiser</button>
+    </div>
+    <div id="adsGrid" class="grid"></div>
+  </main>
+
+  <div id="publishModal" class="modal" onclick="handleBackdropClick(event)">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Publier une annonce</h3>
+        <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="adForm" onsubmit="submitAd(event)">
+        <div class="field">
+          <label for="title">Titre de l'annonce *</label>
+          <input id="title" required type="text" placeholder="Ex: Appartement 2 pièces à Yopougon" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="category_id">Catégorie *</label>
+            <select id="category_id" required></select>
+          </div>
+          <div class="field">
+            <label for="location_id">Zone / Commune *</label>
+            <select id="location_id" required></select>
+          </div>
+        </div>
+
+        <div class="row-2" style="align-items: center;">
+          <div class="field">
+            <label for="price">Prix (FCFA) *</label>
+            <input id="price" required type="number" min="0" step="1" placeholder="Ex: 85000" />
+          </div>
+          <label class="check-label" for="is_negotiable">
+            <input id="is_negotiable" type="checkbox" checked /> Prix négociable
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="phone_whatsapp">Numéro WhatsApp (Côte d'Ivoire) *</label>
+          <input id="phone_whatsapp" required type="tel" placeholder="Ex: 0700000000 ou 2250700000000" />
+        </div>
+
+        <div class="field">
+          <label for="imageFile">Photo de l'annonce</label>
+          <input id="imageFile" type="file" accept="image/*" />
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" placeholder="Détails utiles, état, disponibilité..."></textarea>
+        </div>
+
+        <button id="submitBtn" type="submit" class="btn-submit">Publier maintenant</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://gzfmncgdabykfylekqxj.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_S-ntghOje_87G20VkjSEPA_mwXmaBn-';
+
+    const FALLBACK_CATEGORIES = [
+      { id: 1, icon: '🏠', name_fr: 'Immobilier (Location & Vente)' },
+      { id: 2, icon: '💼', name_fr: 'Emploi & Recrutement' },
+      { id: 3, icon: '🚗', name_fr: 'Véhicules & Motos' },
+      { id: 4, icon: '📱', name_fr: 'Téléphones & Électronique' },
+      { id: 5, icon: '🛠️', name_fr: 'Services & Artisans' }
+    ];
+
+    const FALLBACK_LOCATIONS = [
+      { id: 1, city: 'Abidjan', commune: 'Cocody' },
+      { id: 2, city: 'Abidjan', commune: 'Yopougon' },
+      { id: 3, city: 'Abidjan', commune: 'Marcory' },
+      { id: 4, city: 'Abidjan', commune: 'Plateau' },
+      { id: 5, city: 'Abidjan', commune: 'Koumassi' },
+      { id: 6, city: 'Abidjan', commune: 'Treichville' },
+      { id: 7, city: 'Abidjan', commune: 'Abobo' },
+      { id: 8, city: 'Abidjan', commune: 'Port-Bouët' },
+      { id: 9, city: 'Abidjan', commune: 'Bingerville' },
+      { id: 10, city: 'Bouaké', commune: 'Centre' },
+      { id: 11, city: 'Yamoussoukro', commune: 'Centre' },
+      { id: 12, city: 'San-Pédro', commune: 'Centre' }
+    ];
+
+    const sb = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let categoriesMap = {};
+    let locationsMap = {};
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function populateCategorySelects(list) {
+      const filterSelect = document.getElementById('categoryFilter');
+      const formSelect = document.getElementById('category_id');
+
+      filterSelect.length = 1;
+      formSelect.length = 0;
+
+      list.forEach(cat => {
+        const label = `${cat.icon ? cat.icon + ' ' : ''}${cat.name_fr}`.trim();
+        categoriesMap[cat.id] = label;
+        filterSelect.add(new Option(label, cat.id));
+        formSelect.add(new Option(label, cat.id));
+      });
+    }
+
+    function populateLocationSelects(list) {
+      const filterSelect = document.getElementById('locationFilter');
+      const formSelect = document.getElementById('location_id');
+
+      filterSelect.length = 1;
+      formSelect.length = 0;
+
+      list.forEach(loc => {
+        const label = loc.commune === 'Centre' ? loc.city : `${loc.city} - ${loc.commune}`;
+        locationsMap[loc.id] = label;
+        filterSelect.add(new Option(label, loc.id));
+        formSelect.add(new Option(label, loc.id));
+      });
+    }
+
+    async function initApp() {
+      populateCategorySelects(FALLBACK_CATEGORIES);
+      populateLocationSelects(FALLBACK_LOCATIONS);
+
+      if (!sb) {
+        document.getElementById('adsCount').textContent = 'Erreur de chargement du SDK Supabase';
+        return;
+      }
+
+      await Promise.all([loadCategories(), loadLocations()]);
+      await loadAds();
+    }
+
+    async function loadCategories() {
+      const { data, error } = await sb.from('categories').select('*').order('id');
+      if (error || !data || !data.length) return;
+      populateCategorySelects(data);
+    }
+
+    async function loadLocations() {
+      const { data, error } = await sb.from('locations').select('*').order('id');
+      if (error || !data || !data.length) return;
+      populateLocationSelects(data);
+    }
+
+    function formatCIWhatsapp(phone) {
+      let clean = String(phone || '').replace(/\D/g, '');
+      if (clean.startsWith('00225')) {
+        clean = clean.slice(2);
+      }
+      if (clean.length === 10 && clean.startsWith('0')) {
+        clean = '225' + clean;
+      } else if (clean.length === 8) {
+        clean = '22507' + clean;
+      }
+      return clean;
+    }
+
+    function formatPrice(price) {
+      return Number(price || 0).toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    async function loadAds() {
+      const countEl = document.getElementById('adsCount');
+      const grid = document.getElementById('adsGrid');
+
+      if (!sb) return;
+
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const catId = document.getElementById('categoryFilter').value;
+      const locId = document.getElementById('locationFilter').value;
+
+      let query = sb
+        .from('ads')
+        .select('*')
+        .eq('status', 'active')
+        .order('created_at', { ascending: false });
+
+      if (catId) query = query.eq('category_id', Number(catId));
+      if (locId) query = query.eq('location_id', Number(locId));
+
+      const { data, error } = await query;
+
+      if (error) {
+        countEl.textContent = 'Erreur de chargement';
+        grid.innerHTML = `<div class="empty-box" style="color:#dc2626">${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      let ads = data || [];
+      if (search) {
+        ads = ads.filter(a =>
+          (a.title && a.title.toLowerCase().includes(search)) ||
+          (a.description && a.description.toLowerCase().includes(search))
+        );
+      }
+
+      countEl.textContent = `${ads.length} annonce(s) disponible(s)`;
+
+      if (ads.length === 0) {
+        grid.innerHTML = `<div class="empty-box">Aucune annonce trouvée. Cliquez sur <strong>"+ Publier"</strong> pour ajouter la première annonce !</div>`;
+        return;
+      }
+
+      grid.innerHTML = ads.map(ad => {
+        const waNumber = formatCIWhatsapp(ad.phone_whatsapp);
+        const waMsg = encodeURIComponent(`Bonjour, je suis intéressé par votre annonce sur CI-YAKOO : ${ad.title}`);
+        const safeTitle = escapeHtml(ad.title);
+        const safeDesc = escapeHtml(ad.description || '');
+        const safeCat = escapeHtml(categoriesMap[ad.category_id] || '');
+        const safeLoc = escapeHtml(locationsMap[ad.location_id] || '');
+
+        const imgHtml = ad.image_url
+          ? `<img src="${escapeHtml(ad.image_url)}" alt="${safeTitle}" loading="lazy" />`
+          : `<div class="no-img">Sans photo</div>`;
+
+        return `
+          <article class="card">
+            <div>
+              ${imgHtml}
+              <div class="card-body">
+                <div class="meta">
+                  <span>${safeCat}</span>
+                  <span>${safeLoc}</span>
+                </div>
+                <div class="card-title">${safeTitle}</div>
+                <div class="card-price">
+                  ${formatPrice(ad.price)}
+                  ${ad.is_negotiable ? '<span class="neg">• Négociable</span>' : ''}
+                </div>
+                <div class="card-desc">${safeDesc}</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="https://wa.me/${waNumber}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                Contacter sur WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function uploadImage(file) {
+      if (!file || !sb) return null;
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const fileName = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error } = await sb.storage.from('ads-images').upload(fileName, file, {
+        cacheControl: '3600',
+        upsert: false
+      });
+      if (error) throw error;
+
+      const { data } = sb.storage.from('ads-images').getPublicUrl(fileName);
+      return data.publicUrl;
+    }
+
+    async function submitAd(e) {
+      e.preventDefault();
+      if (!sb) return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Publication en cours...';
+
+      try {
+        const file = document.getElementById('imageFile').files[0];
+        const imageUrl = await uploadImage(file);
+
+        const newAd = {
+          title: document.getElementById('title').value.trim(),
+          category_id: Number(document.getElementById('category_id').value),
+          location_id: Number(document.getElementById('location_id').value),
+          price: Number(document.getElementById('price').value),
+          is_negotiable: document.getElementById('is_negotiable').checked,
+          phone_whatsapp: document.getElementById('phone_whatsapp').value.trim(),
+          description: document.getElementById('description').value.trim(),
+          image_url: imageUrl,
+          status: 'active'
+        };
+
+        const { error } = await sb.from('ads').insert([newAd]);
+        if (error) throw error;
+
+        document.getElementById('adForm').reset();
+        closeModal();
+        await loadAds();
+        alert('Votre annonce est publiée avec succès !');
+      } catch (err) {
+        alert('Erreur : ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publier maintenant';
+      }
+    }
+
+    function openModal() {
+      document.getElementById('publishModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('publishModal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'publishModal') {
+        closeModal();
+      }
+    }
+
+    initApp();
+  </script>
+
+  <footer class="site-footer">
+    &copy; Copyright <span class="brand-badge">Nizar Ben Kheder</span>
+  </footer>
 </body>
 </html>
