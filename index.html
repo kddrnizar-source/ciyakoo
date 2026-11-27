@@ -241,10 +241,34 @@
     }
     let allAds = [];
 
-    function cleanOAuthHashIfPresent() {
+    function inspectUrlAuthParams() {
+      try {
+        const fullUrl = window.location.href;
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        const queryParams = new URLSearchParams(window.location.search);
+
+        const errMsg =
+          hashParams.get("error_description") ||
+          hashParams.get("error") ||
+          queryParams.get("error_description") ||
+          queryParams.get("error");
+
+        if (errMsg) {
+          showStatus("Erreur OAuth au retour : " + decodeURIComponent(errMsg), true);
+        } else if (fullUrl.includes("access_token=") || fullUrl.includes("code=")) {
+          showStatus("Jeton OAuth détecté dans l'URL, traitement de la session en cours...");
+        }
+      } catch (_) {}
+    }
+
+    function cleanOAuthHashAfterSession() {
       try {
         if (window.location.hash && (window.location.hash.includes("access_token=") || window.location.hash.includes("error="))) {
-          history.replaceState(null, document.title, window.location.pathname + window.location.search);
+          setTimeout(() => {
+            try {
+              history.replaceState(null, document.title, window.location.pathname + window.location.search);
+            } catch (_) {}
+          }, 400);
         }
       } catch (_) {}
     }
@@ -630,27 +654,30 @@
     if (sb && sb.auth) {
       sb.auth.onAuthStateChange((event, session) => {
         currentUser = session?.user || null;
-        cleanOAuthHashIfPresent();
         syncGateAndAuthUI();
         if (event === "SIGNED_IN" && currentUser) {
+          cleanOAuthHashAfterSession();
           showStatus("Connexion réussie avec " + (currentUser.email || "votre compte") + ".");
         }
       });
     }
 
     (async function init() {
+      inspectUrlAuthParams();
       syncGateAndAuthUI();
       if (sb && sb.auth) {
         try {
           const { data: { session }, error } = await sb.auth.getSession();
           if (error) {
-            console.warn("Erreur session Supabase:", error);
+            showStatus("Erreur session Supabase : " + error.message, true);
           }
           currentUser = session?.user || null;
-          cleanOAuthHashIfPresent();
           syncGateAndAuthUI();
+          if (currentUser) {
+            cleanOAuthHashAfterSession();
+          }
         } catch (err) {
-          console.warn("Erreur session Supabase:", err);
+          showStatus("Erreur session Supabase : " + err.message, true);
         }
       }
       await loadFilters();
