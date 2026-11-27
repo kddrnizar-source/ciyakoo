@@ -19,6 +19,50 @@
   </style>
 </head>
 <body class="text-slate-900 antialiased">
+  <!-- Écran d'accueil d'authentification / Mode visiteur -->
+  <div id="entryGate" class="fixed inset-0 z-50 bg-violet-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="text-center space-y-1">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-400 text-violet-950 font-black text-2xl mx-auto">Y</div>
+        <h1 class="text-2xl font-extrabold text-violet-950 pt-1">Bienvenue sur CI-YAKOO</h1>
+        <p class="text-xs text-slate-600">Connectez-vous ou continuez en visiteur pour consulter les annonces. Connexion requise pour contacter sur WhatsApp.</p>
+      </div>
+
+      <button id="gateGoogleBtn" type="button"
+        class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-800 flex items-center justify-center gap-2 transition">
+        <span>Continuer avec Google</span>
+      </button>
+
+      <div class="relative text-center text-xs text-slate-400">
+        <span class="bg-white/95 px-2">ou par e-mail</span>
+      </div>
+
+      <form id="gateEmailForm" class="space-y-3">
+        <input id="gateEmail" type="email" required placeholder="Adresse e-mail"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+        <input id="gatePassword" type="password" required placeholder="Mot de passe"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
+        <div class="flex gap-2 pt-1">
+          <button type="submit" data-mode="login"
+            class="flex-1 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold transition">
+            Connexion
+          </button>
+          <button type="submit" data-mode="signup"
+            class="flex-1 py-2.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 font-semibold transition">
+            Créer un compte
+          </button>
+        </div>
+      </form>
+
+      <div class="pt-2 border-t border-slate-200">
+        <button id="continueAsGuestBtn" type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-violet-950 font-extrabold text-sm transition">
+          Continuer en visiteur (lecture seule)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Barre supérieure -->
   <header class="sticky top-0 z-30 bg-violet-950/85 backdrop-blur-md border-b border-white/15 text-white">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -77,6 +121,8 @@
         <h2 class="text-lg font-bold text-violet-950">Connexion CI-YAKOO</h2>
         <button id="closeAuthBtn" type="button" class="text-slate-500 hover:text-slate-800 text-xl leading-none">&times;</button>
       </div>
+
+      <p id="authReasonText" class="text-xs text-amber-800 bg-amber-100 border border-amber-300 rounded-xl px-3 py-2 hidden"></p>
 
       <button id="googleLoginBtn" type="button"
         class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-800 flex items-center justify-center gap-2 transition">
@@ -157,9 +203,11 @@
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzQ0NDYsImV4cCI6MjExMTM1MDQ0Nn0.bfTiKcHggms6F3nO1BsmL18c8OUhXo5qNyT_Vkf_LKo";
     const STORAGE_BUCKET = "ads-images";
+    const GUEST_SESSION_KEY = "ci_yakoo_guest_mode";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const entryGate = document.getElementById("entryGate");
     const adsGrid = document.getElementById("adsGrid");
     const statusBanner = document.getElementById("statusBanner");
     const userBadge = document.getElementById("userBadge");
@@ -167,12 +215,14 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const openPostBtn = document.getElementById("openPostBtn");
     const authModal = document.getElementById("authModal");
+    const authReasonText = document.getElementById("authReasonText");
     const postModal = document.getElementById("postModal");
     const adImageFile = document.getElementById("adImageFile");
     const imagePreview = document.getElementById("imagePreview");
     const submitAdBtn = document.getElementById("submitAdBtn");
 
     let currentUser = null;
+    let isGuestMode = sessionStorage.getItem(GUEST_SESSION_KEY) === "1";
     let allAds = [];
 
     function showStatus(message, isError = false) {
@@ -183,6 +233,41 @@
           : "bg-emerald-100 text-emerald-900 border border-emerald-300"
       }`;
       statusBanner.classList.remove("hidden");
+    }
+
+    function openAuthWithReason(reason = "") {
+      if (reason) {
+        authReasonText.textContent = reason;
+        authReasonText.classList.remove("hidden");
+      } else {
+        authReasonText.textContent = "";
+        authReasonText.classList.add("hidden");
+      }
+      authModal.classList.remove("hidden");
+    }
+
+    function syncGateAndAuthUI() {
+      if (currentUser) {
+        isGuestMode = false;
+        sessionStorage.removeItem(GUEST_SESSION_KEY);
+        entryGate.classList.add("hidden");
+        authModal.classList.add("hidden");
+        userBadge.textContent = currentUser.email || "Connecté";
+        userBadge.classList.remove("hidden");
+        openAuthBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+      } else {
+        userBadge.textContent = "Mode visiteur";
+        userBadge.classList.toggle("hidden", !isGuestMode);
+        openAuthBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        if (isGuestMode) {
+          entryGate.classList.add("hidden");
+        } else {
+          entryGate.classList.remove("hidden");
+        }
+      }
+      renderAds();
     }
 
     function formatWhatsAppNumber(rawPhone) {
@@ -199,20 +284,6 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function updateAuthUI(user) {
-      currentUser = user || null;
-      if (currentUser) {
-        userBadge.textContent = currentUser.email || "Connecté";
-        userBadge.classList.remove("hidden");
-        openAuthBtn.classList.add("hidden");
-        logoutBtn.classList.remove("hidden");
-      } else {
-        userBadge.classList.add("hidden");
-        openAuthBtn.classList.remove("hidden");
-        logoutBtn.classList.add("hidden");
-      }
     }
 
     async function loadFilters() {
@@ -275,6 +346,18 @@
           const waHref = waDigits ? `https://wa.me/${waDigits}?text=${msg}` : "#";
           const priceFormatted = Number(ad.price || 0).toLocaleString("fr-FR");
 
+          const whatsappButtonHtml = !waDigits
+            ? `<button type="button" disabled class="bg-slate-200 text-slate-400 w-full py-2.5 px-3 rounded-xl text-center text-sm font-bold cursor-not-allowed">WhatsApp indisponible</button>`
+            : currentUser
+              ? `<a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer"
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white w-full py-2.5 px-3 rounded-xl text-center text-sm font-bold transition">
+                  WhatsApp
+                </a>`
+              : `<button type="button" data-wa-gated="1"
+                  class="bg-amber-400 hover:bg-amber-300 text-violet-950 w-full py-2.5 px-3 rounded-xl text-center text-sm font-extrabold transition">
+                  Se connecter pour WhatsApp
+                </button>`;
+
           return `
             <article class="glass-card rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
               <div>
@@ -293,15 +376,18 @@
                 </div>
               </div>
               <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
-                <a href="${waHref}" target="_blank" rel="noopener noreferrer"
-                  class="${waDigits ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-200 text-slate-400 pointer-events-none"} w-full py-2.5 px-3 rounded-xl text-center text-sm font-bold transition">
-                  WhatsApp
-                </a>
+                ${whatsappButtonHtml}
               </div>
             </article>
           `;
         })
         .join("");
+
+      adsGrid.querySelectorAll("[data-wa-gated='1']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openAuthWithReason("Connectez-vous ou créez un compte pour contacter le vendeur sur WhatsApp.");
+        });
+      });
     }
 
     async function loadAds() {
@@ -334,6 +420,56 @@
       return data?.publicUrl || null;
     }
 
+    async function handleEmailAuth(email, password, mode) {
+      const res =
+        mode === "signup"
+          ? await sb.auth.signUp({ email, password })
+          : await sb.auth.signInWithPassword({ email, password });
+
+      if (res.error) {
+        showStatus("Erreur d'authentification : " + res.error.message, true);
+        return;
+      }
+      isGuestMode = false;
+      sessionStorage.removeItem(GUEST_SESSION_KEY);
+      authModal.classList.add("hidden");
+      showStatus(mode === "signup" ? "Compte créé ! Vérifiez votre boîte mail si nécessaire." : "Connexion réussie.");
+    }
+
+    async function handleGoogleAuth() {
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) showStatus("Erreur Google OAuth : " + error.message, true);
+    }
+
+    document.getElementById("continueAsGuestBtn").onclick = () => {
+      isGuestMode = true;
+      sessionStorage.setItem(GUEST_SESSION_KEY, "1");
+      syncGateAndAuthUI();
+      showStatus("Mode visiteur activé : consultation des annonces uniquement. Connectez-vous pour utiliser WhatsApp.");
+    };
+
+    document.getElementById("gateGoogleBtn").onclick = handleGoogleAuth;
+    document.getElementById("googleLoginBtn").onclick = handleGoogleAuth;
+
+    document.getElementById("gateEmailForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const mode = e.submitter?.dataset?.mode || "login";
+      const email = document.getElementById("gateEmail").value.trim();
+      const password = document.getElementById("gatePassword").value;
+      await handleEmailAuth(email, password, mode);
+    });
+
+    document.getElementById("emailAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const mode = e.submitter?.dataset?.mode || "login";
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      await handleEmailAuth(email, password, mode);
+    });
+
     adImageFile.addEventListener("change", () => {
       const file = adImageFile.files?.[0];
       if (!file) {
@@ -345,14 +481,13 @@
       imagePreview.classList.remove("hidden");
     });
 
-    openAuthBtn.onclick = () => authModal.classList.remove("hidden");
+    openAuthBtn.onclick = () => openAuthWithReason("");
     document.getElementById("closeAuthBtn").onclick = () => authModal.classList.add("hidden");
     document.getElementById("closePostBtn").onclick = () => postModal.classList.add("hidden");
 
     openPostBtn.onclick = async () => {
       if (!currentUser) {
-        showStatus("Connectez-vous d'abord pour publier une annonce.", true);
-        authModal.classList.remove("hidden");
+        openAuthWithReason("Connectez-vous d'abord pour publier une annonce.");
         return;
       }
       const { data: prof } = await sb
@@ -366,42 +501,18 @@
       postModal.classList.remove("hidden");
     };
 
-    document.getElementById("googleLoginBtn").onclick = async () => {
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: window.location.origin + window.location.pathname }
-      });
-      if (error) showStatus("Erreur Google OAuth : " + error.message, true);
-    };
-
-    document.getElementById("emailAuthForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const mode = e.submitter?.dataset?.mode || "login";
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-
-      const res =
-        mode === "signup"
-          ? await sb.auth.signUp({ email, password })
-          : await sb.auth.signInWithPassword({ email, password });
-
-      if (res.error) {
-        showStatus("Erreur d'authentification : " + res.error.message, true);
-        return;
-      }
-      authModal.classList.add("hidden");
-      showStatus(mode === "signup" ? "Compte créé ! Vérifiez votre boîte mail si nécessaire." : "Connexion réussie.");
-    });
-
     logoutBtn.onclick = async () => {
+      isGuestMode = false;
+      sessionStorage.removeItem(GUEST_SESSION_KEY);
       await sb.auth.signOut();
+      syncGateAndAuthUI();
       showStatus("Vous êtes déconnecté.");
     };
 
     document.getElementById("adForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) {
-        showStatus("Vous devez être connecté pour publier.", true);
+        openAuthWithReason("Vous devez être connecté pour publier une annonce.");
         return;
       }
 
@@ -460,12 +571,14 @@
     document.getElementById("locationFilter").addEventListener("change", renderAds);
 
     sb.auth.onAuthStateChange((_event, session) => {
-      updateAuthUI(session?.user || null);
+      currentUser = session?.user || null;
+      syncGateAndAuthUI();
     });
 
     (async function init() {
       const { data: { session } } = await sb.auth.getSession();
-      updateAuthUI(session?.user || null);
+      currentUser = session?.user || null;
+      syncGateAndAuthUI();
       await loadFilters();
       await loadAds();
     })();
