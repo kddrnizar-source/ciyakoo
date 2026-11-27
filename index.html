@@ -202,6 +202,7 @@
   <script>
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzQ0NDYsImV4cCI6MjExMTM1MDQ0Nn0.bfTiKcHggms6F3nO1BsmL18c8OUhXo5qNyT_Vkf_LKo";
+    const APP_REDIRECT_URL = "https://kddrnizar-source.github.io/ci-yakoo/";
     const STORAGE_BUCKET = "ads-images";
     const GUEST_SESSION_KEY = "ci_yakoo_guest_mode";
 
@@ -454,7 +455,11 @@
       if (!sb) return;
       const res =
         mode === "signup"
-          ? await sb.auth.signUp({ email, password })
+          ? await sb.auth.signUp({
+              email,
+              password,
+              options: { emailRedirectTo: APP_REDIRECT_URL }
+            })
           : await sb.auth.signInWithPassword({ email, password });
 
       if (res.error) {
@@ -471,7 +476,7 @@
       if (!sb) return;
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: "https://kddrnizar-source.github.io/ci-yakoo/" }
+        options: { redirectTo: APP_REDIRECT_URL }
       });
       if (error) showStatus("Erreur Google OAuth : " + error.message, true);
     }
@@ -583,7 +588,9 @@
         }
 
         if (whatsappRaw) {
-          await sb.from("profiles").update({ whatsapp_phone: whatsappRaw }).eq("id", currentUser.id);
+          await sb
+            .from("profiles")
+            .upsert({ id: currentUser.id, whatsapp_phone: whatsappRaw }, { onConflict: "id" });
         }
 
         postModal.classList.add("hidden");
