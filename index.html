@@ -134,21 +134,20 @@
           <datalist id="locationsDatalist"></datalist>
         </div>
 
-        <div class="space-y-1">
-          <label for="adImageFile" class="block text-xs font-semibold text-slate-700">صورة المنتج من الجهاز (اختياري)</label>
-          <input id="adImageFile" type="file" accept="image/*"
+        <div class="space-y-2">
+          <label for="adImageFile" class="block text-xs font-bold text-violet-950">تحميل صورة المنتج من الجهاز (مطلوب)</label>
+          <input id="adImageFile" type="file" accept="image/*" required
             class="w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-violet-100 file:text-violet-900 hover:file:bg-violet-200" />
+          <img id="imagePreview" src="" alt="معاينة الصورة"
+            class="hidden w-full h-44 object-cover rounded-xl border border-slate-200 bg-slate-100" />
         </div>
-
-        <input id="adImageUrl" type="url" placeholder="أو الصق رابط صورة مباشر (اختياري)"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
 
         <textarea id="adDescription" rows="3" placeholder="تفاصيل الإعلان..."
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600"></textarea>
 
         <button id="submitAdBtn" type="submit"
           class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-violet-950 font-extrabold transition">
-          نشر الإعلان
+          رفع الصورة ونشر الإعلان
         </button>
       </form>
     </div>
@@ -169,6 +168,8 @@
     const openPostBtn = document.getElementById("openPostBtn");
     const authModal = document.getElementById("authModal");
     const postModal = document.getElementById("postModal");
+    const adImageFile = document.getElementById("adImageFile");
+    const imagePreview = document.getElementById("imagePreview");
     const submitAdBtn = document.getElementById("submitAdBtn");
 
     let currentUser = null;
@@ -333,6 +334,17 @@
       return data?.publicUrl || null;
     }
 
+    adImageFile.addEventListener("change", () => {
+      const file = adImageFile.files?.[0];
+      if (!file) {
+        imagePreview.src = "";
+        imagePreview.classList.add("hidden");
+        return;
+      }
+      imagePreview.src = URL.createObjectURL(file);
+      imagePreview.classList.remove("hidden");
+    });
+
     openAuthBtn.onclick = () => authModal.classList.remove("hidden");
     document.getElementById("closeAuthBtn").onclick = () => authModal.classList.add("hidden");
     document.getElementById("closePostBtn").onclick = () => postModal.classList.add("hidden");
@@ -393,19 +405,19 @@
         return;
       }
 
+      const file = adImageFile.files?.[0];
+      if (!file) {
+        showStatus("يرجى اختيار صورة للمنتج قبل نشر الإعلان.", true);
+        return;
+      }
+
       submitAdBtn.disabled = true;
-      submitAdBtn.textContent = "جاري النشر...";
+      submitAdBtn.textContent = "جاري رفع الصورة والنشر...";
 
       try {
-        const fileInput = document.getElementById("adImageFile");
-        const file = fileInput.files?.[0];
-        let finalImageUrl = document.getElementById("adImageUrl").value.trim() || null;
-
-        if (file) {
-          finalImageUrl = await uploadAdImage(file, currentUser.id);
-        }
-
+        const finalImageUrl = await uploadAdImage(file, currentUser.id);
         const whatsappRaw = document.getElementById("adWhatsapp").value.trim();
+
         const payload = {
           user_id: currentUser.id,
           title: document.getElementById("adTitle").value.trim(),
@@ -431,13 +443,15 @@
 
         postModal.classList.add("hidden");
         e.target.reset();
-        showStatus("تم نشر الإعلان بنجاح!");
+        imagePreview.src = "";
+        imagePreview.classList.add("hidden");
+        showStatus("تم رفع الصورة ونشر الإعلان بنجاح!");
         await loadAds();
       } catch (err) {
         showStatus("خطأ أثناء رفع الصورة: " + err.message, true);
       } finally {
         submitAdBtn.disabled = false;
-        submitAdBtn.textContent = "نشر الإعلان";
+        submitAdBtn.textContent = "رفع الصورة ونشر الإعلان";
       }
     });
 
