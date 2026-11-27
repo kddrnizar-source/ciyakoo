@@ -202,23 +202,19 @@
   <script>
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzQ0NDYsImV4cCI6MjExMTM1MDQ0Nn0.bfTiKcHggms6F3nO1BsmL18c8OUhXo5qNyT_Vkf_LKo";
-    const FALLBACK_REDIRECT_URL = "https://kddrnizar-source.github.io/ciyakoo/";
-    const APP_REDIRECT_URL = (() => {
-      try {
-        if (window.location && window.location.protocol.startsWith("http")) {
-          const cleanPath = window.location.pathname.endsWith("/")
-            ? window.location.pathname
-            : `${window.location.pathname}/`;
-          return `${window.location.origin}${cleanPath}`;
-        }
-      } catch (_) {}
-      return FALLBACK_REDIRECT_URL;
-    })();
+    const APP_REDIRECT_URL = "https://kddrnizar-source.github.io/ciyakoo/";
     const STORAGE_BUCKET = "ads-images";
     const GUEST_SESSION_KEY = "ci_yakoo_guest_mode";
 
     const sb = window.supabase && typeof window.supabase.createClient === "function"
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: {
+            flowType: "implicit",
+            detectSessionInUrl: true,
+            persistSession: true,
+            autoRefreshToken: true
+          }
+        })
       : null;
 
     const entryGate = document.getElementById("entryGate");
@@ -244,6 +240,14 @@
       isGuestMode = false;
     }
     let allAds = [];
+
+    function cleanOAuthHashIfPresent() {
+      try {
+        if (window.location.hash && (window.location.hash.includes("access_token=") || window.location.hash.includes("error="))) {
+          history.replaceState(null, document.title, window.location.pathname + window.location.search);
+        }
+      } catch (_) {}
+    }
 
     function showStatus(message, isError = false) {
       if (!statusBanner) return;
@@ -555,6 +559,7 @@
       isGuestMode = false;
       try { sessionStorage.removeItem(GUEST_SESSION_KEY); } catch (_) {}
       if (sb) await sb.auth.signOut();
+      currentUser = null;
       syncGateAndAuthUI();
       showStatus("Vous êtes déconnecté.");
     };
@@ -623,9 +628,13 @@
     document.getElementById("locationFilter").addEventListener("change", renderAds);
 
     if (sb && sb.auth) {
-      sb.auth.onAuthStateChange((_event, session) => {
+      sb.auth.onAuthStateChange((event, session) => {
         currentUser = session?.user || null;
+        cleanOAuthHashIfPresent();
         syncGateAndAuthUI();
+        if (event === "SIGNED_IN" && currentUser) {
+          showStatus("Connexion réussie avec " + (currentUser.email || "votre compte") + ".");
+        }
       });
     }
 
@@ -633,8 +642,12 @@
       syncGateAndAuthUI();
       if (sb && sb.auth) {
         try {
-          const { data: { session } } = await sb.auth.getSession();
+          const { data: { session }, error } = await sb.auth.getSession();
+          if (error) {
+            console.warn("Erreur session Supabase:", error);
+          }
           currentUser = session?.user || null;
+          cleanOAuthHashIfPresent();
           syncGateAndAuthUI();
         } catch (err) {
           console.warn("Erreur session Supabase:", err);
