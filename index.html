@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI-YAKOO — Petites annonces en Côte d'Ivoire</title>
+  <title>CI-YAKOO — سوق الإعلانات في ساحل العاج</title>
   <meta name="theme-color" content="#6d28d9" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19,130 +19,136 @@
   </style>
 </head>
 <body class="text-slate-900 antialiased">
-  <!-- Barre supérieure -->
+  <!-- الشريط العلوي -->
   <header class="sticky top-0 z-30 bg-violet-950/85 backdrop-blur-md border-b border-white/15 text-white">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-violet-950 font-black text-lg">Y</span>
         <div>
           <h1 class="font-extrabold tracking-tight text-lg leading-none">CI-YAKOO</h1>
-          <p class="text-[11px] text-violet-200 mt-0.5">Marché local • Côte d'Ivoire</p>
+          <p class="text-[11px] text-violet-200 mt-0.5">السوق المحلي • ساحل العاج</p>
         </div>
       </div>
 
       <div id="authArea" class="flex items-center gap-2 text-sm">
         <span id="userBadge" class="hidden px-3 py-1.5 rounded-full bg-white/15 text-violet-100 text-xs font-medium"></span>
         <button id="openAuthBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white text-violet-950 font-semibold hover:bg-violet-100 transition">
-          Se connecter
+          تسجيل الدخول
         </button>
         <button id="openPostBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 text-violet-950 font-bold hover:bg-amber-300 transition">
-          + Publier
+          + نشر إعلان
         </button>
         <button id="logoutBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/90 text-white font-semibold hover:bg-rose-600 transition">
-          Déconnexion
+          تسجيل الخروج
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Contenu principal -->
+  <!-- المحتوى الرئيسي -->
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <!-- Filtres -->
+    <!-- الفلاتر والبحث -->
     <section class="glass-card rounded-2xl p-4 shadow-xl">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input id="searchInput" type="text" placeholder="Rechercher un article, un service..."
+        <input id="searchInput" type="text" placeholder="ابحث عن منتج أو خدمة..."
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
         <select id="categoryFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-violet-600">
-          <option value="">Toutes les catégories</option>
+          <option value="">جميع الأقسام</option>
         </select>
         <select id="locationFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-violet-600">
-          <option value="">Toutes les villes / communes</option>
+          <option value="">جميع المدن والبلديات</option>
         </select>
       </div>
     </section>
 
-    <!-- Message statut -->
+    <!-- شريط الحالة والتنبيهات -->
     <div id="statusBanner" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
 
-    <!-- Liste des annonces -->
+    <!-- شبكة الإعلانات -->
     <section>
       <div id="adsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
   </main>
 
-  <!-- Modale Connexion / Inscription -->
+  <!-- نافذة تسجيل الدخول / إنشاء حساب -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-violet-950">Connexion CI-YAKOO</h2>
+        <h2 class="text-lg font-bold text-violet-950">الدخول إلى CI-YAKOO</h2>
         <button id="closeAuthBtn" type="button" class="text-slate-500 hover:text-slate-800 text-xl leading-none">&times;</button>
       </div>
 
       <button id="googleLoginBtn" type="button"
         class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-800 flex items-center justify-center gap-2 transition">
-        <span>Continuer avec Google</span>
+        <span>المتابعة باستخدام Google</span>
       </button>
 
       <div class="relative text-center text-xs text-slate-400">
-        <span class="bg-white/95 px-2">ou par e-mail</span>
+        <span class="bg-white/95 px-2">أو عبر البريد الإلكتروني</span>
       </div>
 
       <form id="emailAuthForm" class="space-y-3">
-        <input id="authEmail" type="email" required placeholder="Adresse e-mail"
+        <input id="authEmail" type="email" required placeholder="البريد الإلكتروني"
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
-        <input id="authPassword" type="password" required placeholder="Mot de passe"
+        <input id="authPassword" type="password" required placeholder="كلمة المرور"
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
         <div class="flex gap-2 pt-1">
           <button type="submit" data-mode="login"
             class="flex-1 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold transition">
-            Connexion
+            دخول
           </button>
           <button type="submit" data-mode="signup"
             class="flex-1 py-2.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 font-semibold transition">
-            Créer un compte
+            إنشاء حساب
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modale Publier une annonce -->
+  <!-- نافذة نشر إعلان جديد -->
   <div id="postModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-lg rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-violet-950">Publier une annonce</h2>
+        <h2 class="text-lg font-bold text-violet-950">نشر إعلان جديد</h2>
         <button id="closePostBtn" type="button" class="text-slate-500 hover:text-slate-800 text-xl leading-none">&times;</button>
       </div>
 
       <form id="adForm" class="space-y-3">
-        <input id="adTitle" type="text" required placeholder="Titre de l'annonce"
+        <input id="adTitle" type="text" required placeholder="عنوان الإعلان"
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="adPrice" type="number" min="0" step="any" required placeholder="Prix (FCFA)"
+          <input id="adPrice" type="number" min="0" step="any" required placeholder="السعر (FCFA)"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
-          <input id="adWhatsapp" type="tel" required placeholder="WhatsApp (+22507...)"
+          <input id="adWhatsapp" type="tel" required placeholder="رقم واتساب (+22507...)"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <select id="adCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-violet-600">
-            <option value="">Choisir une catégorie</option>
+            <option value="">اختر القسم</option>
           </select>
-          <input id="adLocation" list="locationsDatalist" type="text" required placeholder="Lieu (ex: Cocody, Marcory...)"
+          <input id="adLocation" list="locationsDatalist" type="text" required placeholder="الموقع (مثال: Cocody, Marcory...)"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
           <datalist id="locationsDatalist"></datalist>
         </div>
 
-        <input id="adImageUrl" type="url" placeholder="URL de la photo (optionnel)"
+        <div class="space-y-1">
+          <label for="adImageFile" class="block text-xs font-semibold text-slate-700">صورة المنتج من الجهاز (اختياري)</label>
+          <input id="adImageFile" type="file" accept="image/*"
+            class="w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-violet-100 file:text-violet-900 hover:file:bg-violet-200" />
+        </div>
+
+        <input id="adImageUrl" type="url" placeholder="أو الصق رابط صورة مباشر (اختياري)"
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600" />
 
-        <textarea id="adDescription" rows="3" placeholder="Description détaillée..."
+        <textarea id="adDescription" rows="3" placeholder="تفاصيل الإعلان..."
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-600"></textarea>
 
-        <button type="submit"
+        <button id="submitAdBtn" type="submit"
           class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-violet-950 font-extrabold transition">
-          Publier l'annonce
+          نشر الإعلان
         </button>
       </form>
     </div>
@@ -151,6 +157,7 @@
   <script>
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzQ0NDYsImV4cCI6MjExMTM1MDQ0Nn0.bfTiKcHggms6F3nO1BsmL18c8OUhXo5qNyT_Vkf_LKo";
+    const STORAGE_BUCKET = "ads-images";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -162,6 +169,7 @@
     const openPostBtn = document.getElementById("openPostBtn");
     const authModal = document.getElementById("authModal");
     const postModal = document.getElementById("postModal");
+    const submitAdBtn = document.getElementById("submitAdBtn");
 
     let currentUser = null;
     let allAds = [];
@@ -195,7 +203,7 @@
     function updateAuthUI(user) {
       currentUser = user || null;
       if (currentUser) {
-        userBadge.textContent = currentUser.email || "Connecté";
+        userBadge.textContent = currentUser.email || "متصل";
         userBadge.classList.remove("hidden");
         openAuthBtn.classList.add("hidden");
         logoutBtn.classList.remove("hidden");
@@ -234,7 +242,7 @@
           }
         });
       } catch (err) {
-        console.warn("Erreur chargement filtres:", err);
+        console.warn("خطأ في تحميل الفلاتر:", err);
       }
     }
 
@@ -255,14 +263,14 @@
       });
 
       if (!filtered.length) {
-        adsGrid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-600">Aucune annonce trouvée pour le moment.</div>`;
+        adsGrid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-600">لا توجد إعلانات مطابقة حالياً.</div>`;
         return;
       }
 
       adsGrid.innerHTML = filtered
         .map((ad) => {
           const waDigits = formatWhatsAppNumber(ad.whatsapp_phone);
-          const msg = encodeURIComponent(`Bonjour, je suis intéressé par votre annonce "${ad.title || ""}" sur CI-YAKOO.`);
+          const msg = encodeURIComponent(`مرحباً، أنا مهتم بإعلانك "${ad.title || ""}" على CI-YAKOO.`);
           const waHref = waDigits ? `https://wa.me/${waDigits}?text=${msg}` : "#";
           const priceFormatted = Number(ad.price || 0).toLocaleString("fr-FR");
 
@@ -279,14 +287,14 @@
                     <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(ad.title)}</h3>
                     <span class="shrink-0 px-2.5 py-1 rounded-lg bg-violet-100 text-violet-900 font-extrabold text-xs">${priceFormatted} FCFA</span>
                   </div>
-                  <p class="text-xs text-violet-700 font-semibold">${escapeHtml(ad.location || "Côte d'Ivoire")}</p>
+                  <p class="text-xs text-violet-700 font-semibold">${escapeHtml(ad.location || "ساحل العاج")}</p>
                   <p class="text-sm text-slate-600 line-clamp-3">${escapeHtml(ad.description || "")}</p>
                 </div>
               </div>
               <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
                 <a href="${waHref}" target="_blank" rel="noopener noreferrer"
                   class="${waDigits ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "bg-slate-200 text-slate-400 pointer-events-none"} w-full py-2.5 px-3 rounded-xl text-center text-sm font-bold transition">
-                  WhatsApp
+                  واتساب
                 </a>
               </div>
             </article>
@@ -302,11 +310,27 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        showStatus("Erreur de chargement des annonces : " + error.message, true);
+        showStatus("خطأ في تحميل الإعلانات: " + error.message, true);
         return;
       }
       allAds = data || [];
       renderAds();
+    }
+
+    async function uploadAdImage(file, userId) {
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const filePath = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error: uploadError } = await sb.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, file, { cacheControl: "3600", upsert: false });
+
+      if (uploadError) {
+        throw new Error(uploadError.message);
+      }
+
+      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+      return data?.publicUrl || null;
     }
 
     openAuthBtn.onclick = () => authModal.classList.remove("hidden");
@@ -315,7 +339,7 @@
 
     openPostBtn.onclick = async () => {
       if (!currentUser) {
-        showStatus("Connectez-vous d'abord pour publier une annonce.", true);
+        showStatus("سجّل دخولك أولاً لتتمكن من نشر إعلان.", true);
         authModal.classList.remove("hidden");
         return;
       }
@@ -335,7 +359,7 @@
         provider: "google",
         options: { redirectTo: window.location.origin + window.location.pathname }
       });
-      if (error) showStatus("Erreur Google OAuth : " + error.message, true);
+      if (error) showStatus("خطأ في تسجيل الدخول عبر Google: " + error.message, true);
     };
 
     document.getElementById("emailAuthForm").addEventListener("submit", async (e) => {
@@ -350,53 +374,71 @@
           : await sb.auth.signInWithPassword({ email, password });
 
       if (res.error) {
-        showStatus("Erreur d'authentification : " + res.error.message, true);
+        showStatus("خطأ في المصادقة: " + res.error.message, true);
         return;
       }
       authModal.classList.add("hidden");
-      showStatus(mode === "signup" ? "Compte créé ! Vérifiez votre boîte mail si nécessaire." : "Connexion réussie.");
+      showStatus(mode === "signup" ? "تم إنشاء الحساب! تحقق من بريدك الإلكتروني إذا لزم الأمر." : "تم تسجيل الدخول بنجاح.");
     });
 
     logoutBtn.onclick = async () => {
       await sb.auth.signOut();
-      showStatus("Vous êtes déconnecté.");
+      showStatus("تم تسجيل الخروج.");
     };
 
     document.getElementById("adForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) {
-        showStatus("Vous devez être connecté pour publier.", true);
+        showStatus("يجب تسجيل الدخول لنشر الإعلان.", true);
         return;
       }
 
-      const whatsappRaw = document.getElementById("adWhatsapp").value.trim();
-      const payload = {
-        user_id: currentUser.id,
-        title: document.getElementById("adTitle").value.trim(),
-        price: Number(document.getElementById("adPrice").value || 0),
-        location: document.getElementById("adLocation").value.trim(),
-        whatsapp_phone: whatsappRaw,
-        image_url: document.getElementById("adImageUrl").value.trim() || null,
-        description: document.getElementById("adDescription").value.trim() || null
-      };
+      submitAdBtn.disabled = true;
+      submitAdBtn.textContent = "جاري النشر...";
 
-      const selectedCat = document.getElementById("adCategory").value;
-      if (selectedCat) payload.category_id = selectedCat;
+      try {
+        const fileInput = document.getElementById("adImageFile");
+        const file = fileInput.files?.[0];
+        let finalImageUrl = document.getElementById("adImageUrl").value.trim() || null;
 
-      const { error } = await sb.from("ads").insert(payload);
-      if (error) {
-        showStatus("Échec de publication : " + error.message, true);
-        return;
+        if (file) {
+          finalImageUrl = await uploadAdImage(file, currentUser.id);
+        }
+
+        const whatsappRaw = document.getElementById("adWhatsapp").value.trim();
+        const payload = {
+          user_id: currentUser.id,
+          title: document.getElementById("adTitle").value.trim(),
+          price: Number(document.getElementById("adPrice").value || 0),
+          location: document.getElementById("adLocation").value.trim(),
+          whatsapp_phone: whatsappRaw,
+          image_url: finalImageUrl,
+          description: document.getElementById("adDescription").value.trim() || null
+        };
+
+        const selectedCat = document.getElementById("adCategory").value;
+        if (selectedCat) payload.category_id = selectedCat;
+
+        const { error } = await sb.from("ads").insert(payload);
+        if (error) {
+          showStatus("فشل نشر الإعلان: " + error.message, true);
+          return;
+        }
+
+        if (whatsappRaw) {
+          await sb.from("profiles").update({ whatsapp_phone: whatsappRaw }).eq("id", currentUser.id);
+        }
+
+        postModal.classList.add("hidden");
+        e.target.reset();
+        showStatus("تم نشر الإعلان بنجاح!");
+        await loadAds();
+      } catch (err) {
+        showStatus("خطأ أثناء رفع الصورة: " + err.message, true);
+      } finally {
+        submitAdBtn.disabled = false;
+        submitAdBtn.textContent = "نشر الإعلان";
       }
-
-      if (whatsappRaw) {
-        await sb.from("profiles").update({ whatsapp_phone: whatsappRaw }).eq("id", currentUser.id);
-      }
-
-      postModal.classList.add("hidden");
-      e.target.reset();
-      showStatus("Annonce publiée avec succès !");
-      await loadAds();
     });
 
     document.getElementById("searchInput").addEventListener("input", renderAds);
