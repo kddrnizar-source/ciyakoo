@@ -344,7 +344,7 @@
       <h2>Nouvelle annonce</h2>
       <input type="text" id="adTitle" class="input-control" placeholder="Titre de l'article ou service *" required />
       <input type="number" id="adPrice" class="input-control" placeholder="Prix en FCFA (ex: 5000) *" required />
-      
+
       <select id="adCategory" class="input-control">
         <option value="Mode & Beauté">Mode & Beauté</option>
         <option value="Électronique & Téléphones">Électronique & Téléphones</option>
@@ -377,7 +377,7 @@
     <!-- RECHERCHE ET FILTRES -->
     <div class="filter-card">
       <input type="text" id="searchInput" class="input-control" placeholder="Rechercher un article, un service..." oninput="filterAds()" />
-      
+
       <select id="categoryFilter" class="input-control" onchange="filterAds()">
         <option value="">Toutes les catégories</option>
         <option value="Mode & Beauté">Mode & Beauté</option>
@@ -420,7 +420,6 @@
     let currentUser = null;
     let allAds = [];
 
-    // Annonce de démonstration si la base est vide ou non configurée
     const demoAds = [
       {
         title: "Ex: vente de produits (teinture / soin)",
@@ -432,6 +431,16 @@
         image_url: ""
       }
     ];
+
+    function getCleanRedirectUrl() {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.hash = "";
+      if (!url.pathname.endsWith("/") && !url.pathname.endsWith(".html")) {
+        url.pathname += "/";
+      }
+      return url.toString();
+    }
 
     // =========================================================
     // 2. AUTHENTIFICATION GOOGLE (OAUTH)
@@ -470,10 +479,9 @@
         alert("Veuillez d'abord insérer votre SUPABASE_URL et SUPABASE_ANON_KEY dans le code !");
         return;
       }
-      const redirectUrl = window.location.origin + window.location.pathname;
       const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: redirectUrl }
+        options: { redirectTo: getCleanRedirectUrl() }
       });
       if (error) alert("Erreur de connexion : " + error.message);
     }
@@ -573,8 +581,8 @@
       const city = document.getElementById("cityFilter").value;
 
       const filtered = allAds.filter(ad => {
-        const matchQuery = !query || 
-          (ad.title && ad.title.toLowerCase().includes(query)) || 
+        const matchQuery = !query ||
+          (ad.title && ad.title.toLowerCase().includes(query)) ||
           (ad.description && ad.description.toLowerCase().includes(query));
         const matchCat = !cat || ad.category === cat;
         const matchCity = !city || (ad.city && ad.city.includes(city));
@@ -598,7 +606,7 @@
         const waText = encodeURIComponent(`Bonjour, je suis intéressé par votre annonce sur CI-YAKOO : ${ad.title}`);
         const waLink = `https://wa.me/${ad.whatsapp}?text=${waText}`;
 
-        const bannerContent = ad.image_url 
+        const bannerContent = ad.image_url
           ? `<img src="${ad.image_url}" alt="${ad.title}" onerror="this.parentElement.innerHTML='CI-YAKOO • Offre spéciale'">`
           : `CI-YAKOO • Offre spéciale`;
 
@@ -622,7 +630,6 @@
       });
     }
 
-    // Démarrage
     initAuth();
     loadAds();
   </script>
