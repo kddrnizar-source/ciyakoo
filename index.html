@@ -14,33 +14,34 @@
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(160deg, #5b21b6 0%, #7c3aed 100%);
+      background: linear-gradient(160deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
       color: #ffffff;
       padding: 14px;
     }
 
-    .wrap {
+    .page {
       max-width: 520px;
       margin: 0 auto;
     }
 
-    /* الهيدر العلوي */
-    .header {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    /* الهيدر العلوي المنظم */
+    .header-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 18px;
       padding: 14px;
       margin-bottom: 14px;
+      backdrop-filter: blur(8px);
     }
 
-    .brand {
+    .brand-bar {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .logo {
+    .logo-badge {
       width: 40px;
       height: 40px;
       border-radius: 12px;
@@ -54,18 +55,18 @@
       flex-shrink: 0;
     }
 
-    .brand-name {
+    .brand-title {
       font-size: 17px;
       font-weight: 800;
       line-height: 1.2;
     }
 
-    .brand-desc {
+    .brand-sub {
       font-size: 12px;
       opacity: 0.9;
     }
 
-    .auth-row {
+    .top-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -73,11 +74,11 @@
       flex-wrap: wrap;
     }
 
-    .user-chip {
+    .user-pill {
       display: none;
       align-items: center;
       gap: 7px;
-      background: rgba(17, 24, 39, 0.55);
+      background: rgba(17, 24, 39, 0.58);
       color: #ffffff;
       padding: 8px 12px;
       border-radius: 999px;
@@ -86,11 +87,11 @@
       max-width: 100%;
     }
 
-    .user-chip.active {
+    .user-pill.visible {
       display: inline-flex;
     }
 
-    .dot {
+    .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -104,7 +105,7 @@
       white-space: nowrap;
     }
 
-    .btn-group {
+    .action-btns {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -124,19 +125,20 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
+      font-family: inherit;
     }
 
-    .btn-google {
+    .btn-login {
       background: #ffffff;
       color: #111827;
     }
 
-    .btn-pub {
+    .btn-publish {
       background: #facc15;
       color: #111827;
     }
 
-    .btn-out {
+    .btn-logout {
       background: #e11d48;
       color: #ffffff;
     }
@@ -151,7 +153,7 @@
     }
 
     /* التنبيهات */
-    .notice {
+    .alert {
       display: none;
       border-radius: 14px;
       padding: 12px 14px;
@@ -161,32 +163,32 @@
       word-break: break-word;
     }
 
-    .notice.ok {
+    .alert.ok {
       display: block;
       background: #dcfce7;
       color: #166534;
     }
 
-    .notice.err {
+    .alert.err {
       display: block;
       background: #fee2e2;
       color: #991b1b;
     }
 
     /* البحث والفلترة */
-    .panel {
+    .search-card {
       background: #ffffff;
       color: #111827;
       border-radius: 18px;
       padding: 14px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .input, .select, .textarea {
+    .control {
       width: 100%;
       padding: 11px 13px;
       border-radius: 12px;
@@ -198,26 +200,41 @@
     }
 
     /* بطاقة الإعلان */
-    .card {
+    .ad-card {
       background: #ffffff;
       color: #111827;
       border-radius: 18px;
       padding: 13px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
     }
 
-    .card-img {
+    .ad-banner {
       width: 100%;
-      height: 185px;
-      object-fit: cover;
+      height: 150px;
       border-radius: 13px;
-      display: block;
       margin-bottom: 10px;
-      background: #f3f4f6;
+      background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+      color: #4c1d95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      text-align: center;
+      padding: 12px;
+      overflow: hidden;
+      position: relative;
     }
 
-    .card-head {
+    .ad-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ad-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -225,14 +242,14 @@
       margin-bottom: 6px;
     }
 
-    .card-title {
+    .ad-title {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
       color: #111827;
     }
 
-    .card-price {
+    .ad-price {
       background: #ede9fe;
       color: #5b21b6;
       font-weight: 800;
@@ -243,21 +260,21 @@
       flex-shrink: 0;
     }
 
-    .card-text {
+    .ad-desc {
       margin: 0 0 8px 0;
       font-size: 13.5px;
       color: #4b5563;
       line-height: 1.45;
     }
 
-    .card-meta {
+    .ad-meta {
       font-size: 12px;
       color: #6b7280;
       font-weight: 600;
     }
 
     /* نافذة النشر */
-    .modal {
+    .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(17, 24, 39, 0.65);
@@ -265,14 +282,14 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 100;
+      z-index: 999;
     }
 
-    .modal.open {
+    .modal-overlay.open {
       display: flex;
     }
 
-    .modal-box {
+    .modal-sheet {
       width: 100%;
       max-width: 450px;
       background: #ffffff;
@@ -282,15 +299,16 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
     }
 
-    .modal-box h3 {
+    .modal-sheet h3 {
       margin: 0 0 4px 0;
       font-size: 17px;
       font-weight: 800;
     }
 
-    .modal-foot {
+    .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
@@ -304,31 +322,31 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="page">
     <!-- الهيدر -->
-    <header class="header">
-      <div class="brand">
-        <div class="logo">Y</div>
+    <header class="header-box">
+      <div class="brand-bar">
+        <div class="logo-badge">Y</div>
         <div>
-          <div class="brand-name">CI-YAKOO</div>
-          <div class="brand-desc">Marché local • Côte d'Ivoire</div>
+          <div class="brand-title">CI-YAKOO</div>
+          <div class="brand-sub">Marché local • Côte d'Ivoire</div>
         </div>
       </div>
 
-      <div class="auth-row">
-        <div id="userChip" class="user-chip">
-          <span class="dot"></span>
+      <div class="top-controls">
+        <div id="userPill" class="user-pill">
+          <span class="status-dot"></span>
           <span id="userEmail" class="user-email"></span>
         </div>
 
-        <div class="btn-group">
-          <button id="loginBtn" type="button" class="btn btn-google" onclick="loginGoogle()">
+        <div class="action-btns">
+          <button id="btnGoogle" type="button" class="btn btn-login" onclick="loginGoogle()">
             Continuer avec Google
           </button>
-          <button id="pubBtn" type="button" class="btn btn-pub" style="display: none;" onclick="openModal()">
+          <button id="btnPublish" type="button" class="btn btn-publish" style="display: none;" onclick="openPublish()">
             + Publier
           </button>
-          <button id="outBtn" type="button" class="btn btn-out" style="display: none;" onclick="logoutGoogle()">
+          <button id="btnLogout" type="button" class="btn btn-logout" style="display: none;" onclick="logoutGoogle()">
             Déconnexion
           </button>
         </div>
@@ -336,19 +354,25 @@
     </header>
 
     <!-- رسائل التنبيه -->
-    <div id="noticeBox" class="notice"></div>
+    <div id="alertBox" class="alert"></div>
 
-    <!-- الفلاتر -->
-    <section class="panel">
-      <input id="qInput" type="text" class="input" placeholder="Rechercher un article, un service..." oninput="drawAds()" />
-      <select id="catFilter" class="select" onchange="drawAds()">
+    <!-- البحث والفلترة -->
+    <section class="search-card">
+      <input
+        id="searchInput"
+        type="text"
+        class="control"
+        placeholder="Rechercher un article, un service..."
+        oninput="renderAds()"
+      />
+      <select id="categorySelect" class="control" onchange="renderAds()">
         <option value="">Toutes les catégories</option>
         <option value="Mode & Beauté">Mode & Beauté</option>
         <option value="Véhicules">Véhicules</option>
         <option value="Immobilier">Immobilier</option>
         <option value="Services">Services</option>
       </select>
-      <select id="locFilter" class="select" onchange="drawAds()">
+      <select id="citySelect" class="control" onchange="renderAds()">
         <option value="">Toutes les villes / communes</option>
         <option value="Abidjan">Abidjan</option>
         <option value="Cocody">Cocody</option>
@@ -358,18 +382,21 @@
     </section>
 
     <!-- إعلان بنفس الطابع -->
-    <article class="card">
-      <img
-        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
-        alt="Produit à vendre"
-        class="card-img"
-      />
-      <div class="card-head">
-        <h2 class="card-title">Ex: vente de produits (teinture / soin)</h2>
-        <span class="card-price">3 000 FCFA</span>
+    <article class="ad-card">
+      <div class="ad-banner">
+        <img
+          src=""
+          alt="Ex: vente de produits (teinture / soin)"
+          onload="if(!this.getAttribute('src')) this.style.display='none';"
+          onerror="this.style.display='none'; this.parentElement.textContent='CI-YAKOO • Offre spéciale';"
+        />
       </div>
-      <p class="card-text">Produits de soin et coloration disponibles à Abidjan.</p>
-      <div class="card-meta">Mode & Beauté • Abidjan</div>
+      <div class="ad-row">
+        <h2 class="ad-title">Ex: vente de produits (teinture / soin)</h2>
+        <span class="ad-price">3 000 FCFA</span>
+      </div>
+      <p class="ad-desc">Produits de soin et coloration disponibles à Abidjan.</p>
+      <div class="ad-meta">Mode & Beauté • Abidjan</div>
       <a
         href="https://wa.me/2250000000000?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20cette%20annonce%20sur%20CI-YAKOO."
         target="_blank"
@@ -381,29 +408,28 @@
     </article>
 
     <!-- قائمة الإعلانات من Supabase -->
-    <section id="adsList"></section>
+    <section id="adsFeed"></section>
   </div>
 
-  <!-- نافذة النشر -->
-  <div id="modal" class="modal">
-    <form id="adForm" class="modal-box" onsubmit="saveAd(event)">
+  <!-- نافذة نشر إعلان -->
+  <div id="publishModal" class="modal-overlay">
+    <form id="publishForm" class="modal-sheet" onsubmit="publishAd(event)">
       <h3>Publier une annonce</h3>
-      <input id="titleField" type="text" class="input" placeholder="Titre *" required />
-      <input id="priceField" type="number" class="input" placeholder="Prix en FCFA *" required />
-      <select id="catField" class="select">
+      <input id="inpTitle" type="text" class="control" placeholder="Titre *" required />
+      <input id="inpPrice" type="number" class="control" placeholder="Prix en FCFA *" required />
+      <select id="inpCategory" class="control">
         <option value="Véhicules">Véhicules</option>
         <option value="Mode & Beauté">Mode & Beauté</option>
         <option value="Immobilier">Immobilier</option>
         <option value="Services">Services</option>
       </select>
-      <input id="locField" type="text" class="input" placeholder="Ville / commune *" required />
-      <input id="waField" type="tel" class="input" placeholder="WhatsApp (ex: 2250700000000)" />
-      <input id="imgField" type="url" class="input" placeholder="Lien image (optionnel)" />
-      <textarea id="descField" rows="3" class="textarea" placeholder="Description..."></textarea>
+      <input id="inpLocation" type="text" class="control" placeholder="Ville / commune *" required />
+      <input id="inpWhatsapp" type="tel" class="control" placeholder="WhatsApp (ex: 2250700000000)" />
+      <textarea id="inpDesc" rows="3" class="control" placeholder="Description..."></textarea>
 
-      <div class="modal-foot">
-        <button type="button" class="btn btn-cancel" onclick="closeModal()">Annuler</button>
-        <button id="submitBtn" type="submit" class="btn btn-pub">Publier</button>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closePublish()">Annuler</button>
+        <button id="btnSubmitPublish" type="submit" class="btn btn-publish">Publier</button>
       </div>
     </form>
   </div>
@@ -412,101 +438,103 @@
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwMDAwMDAsImV4cCI6MjA4NTU3NjAwMH0.placeholder_replace_with_your_anon_key";
 
-    let client = null;
-    let me = null;
-    let ads = [];
+    let sbClient = null;
+    let currentUser = null;
+    let adsList = [];
 
-    function showNotice(kind, text) {
-      const box = document.getElementById("noticeBox");
-      box.className = "notice " + kind;
-      box.textContent = text;
+    function showAlert(type, message) {
+      const box = document.getElementById("alertBox");
+      box.className = "alert " + type;
+      box.textContent = message;
     }
 
-    function setAuthView(user) {
-      me = user || null;
-      const chip = document.getElementById("userChip");
+    function updateSessionUI(user) {
+      currentUser = user || null;
+      const pill = document.getElementById("userPill");
       const emailEl = document.getElementById("userEmail");
-      const loginBtn = document.getElementById("loginBtn");
-      const pubBtn = document.getElementById("pubBtn");
-      const outBtn = document.getElementById("outBtn");
+      const btnGoogle = document.getElementById("btnGoogle");
+      const btnPublish = document.getElementById("btnPublish");
+      const btnLogout = document.getElementById("btnLogout");
 
-      if (me) {
-        emailEl.textContent = me.email || "Compte connecté";
-        chip.classList.add("active");
-        loginBtn.style.display = "none";
-        pubBtn.style.display = "inline-flex";
-        outBtn.style.display = "inline-flex";
+      if (currentUser) {
+        emailEl.textContent = currentUser.email || "Compte connecté";
+        pill.classList.add("visible");
+        btnGoogle.style.display = "none";
+        btnPublish.style.display = "inline-flex";
+        btnLogout.style.display = "inline-flex";
       } else {
         emailEl.textContent = "";
-        chip.classList.remove("active");
-        loginBtn.style.display = "inline-flex";
-        pubBtn.style.display = "none";
-        outBtn.style.display = "none";
+        pill.classList.remove("visible");
+        btnGoogle.style.display = "inline-flex";
+        btnPublish.style.display = "none";
+        btnLogout.style.display = "none";
       }
     }
 
     async function loginGoogle() {
-      if (!client) return showNotice("err", "Supabase non initialisé.");
-      const { error } = await client.auth.signInWithOAuth({
+      if (!sbClient) return showAlert("err", "Supabase non connecté.");
+      const { error } = await sbClient.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: window.location.origin + window.location.pathname }
       });
-      if (error) showNotice("err", "Erreur connexion : " + error.message);
+      if (error) showAlert("err", "Erreur connexion : " + error.message);
     }
 
     async function logoutGoogle() {
-      if (!client) return;
-      const { error } = await client.auth.signOut();
-      if (error) showNotice("err", "Erreur déconnexion : " + error.message);
-      else showNotice("ok", "Déconnexion réussie.");
+      if (!sbClient) return;
+      const { error } = await sbClient.auth.signOut();
+      if (error) showAlert("err", "Erreur déconnexion : " + error.message);
+      else showAlert("ok", "Déconnexion réussie.");
     }
 
-    function openModal() {
-      if (!me) return showNotice("err", "Connectez-vous d'abord avec Google.");
-      document.getElementById("modal").classList.add("open");
+    function openPublish() {
+      document.getElementById("publishModal").classList.add("open");
     }
 
-    function closeModal() {
-      document.getElementById("modal").classList.remove("open");
+    function closePublish() {
+      document.getElementById("publishModal").classList.remove("open");
     }
 
-    function digitsOnly(v) {
-      return String(v || "").replace(/[^\d]/g, "");
+    function onlyDigits(val) {
+      return String(val || "").replace(/[^\d]/g, "");
     }
 
-    function fmtPrice(v) {
-      return Number(v || 0).toLocaleString("fr-FR") + " FCFA";
+    function formatFCFA(val) {
+      return Number(val || 0).toLocaleString("fr-FR") + " FCFA";
     }
 
-    function drawAds() {
-      const q = document.getElementById("qInput").value.trim().toLowerCase();
-      const cat = document.getElementById("catFilter").value;
-      const loc = document.getElementById("locFilter").value.toLowerCase();
-      const list = document.getElementById("adsList");
+    function renderAds() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categorySelect").value;
+      const city = document.getElementById("citySelect").value.toLowerCase();
+      const feed = document.getElementById("adsFeed");
 
-      const items = ads.filter((a) => {
-        const t = (a.title || "").toLowerCase();
-        const d = (a.description || "").toLowerCase();
-        const c = a.category || "";
-        const l = (a.location || "").toLowerCase();
-        return (!q || t.includes(q) || d.includes(q)) && (!cat || c === cat) && (!loc || l.includes(loc));
+      const filtered = adsList.filter((ad) => {
+        const title = (ad.title || "").toLowerCase();
+        const desc = (ad.description || "").toLowerCase();
+        const adCat = ad.category || "";
+        const adLoc = (ad.location || "").toLowerCase();
+        return (!q || title.includes(q) || desc.includes(q)) && (!cat || adCat === cat) && (!city || adLoc.includes(city));
       });
 
-      list.innerHTML = items.map((a) => {
-        const phone = digitsOnly(a.phone_whatsapp) || "2250000000000";
-        const msg = encodeURIComponent(`Bonjour, je suis intéressé par "${a.title || ""}" sur CI-YAKOO.`);
-        const img = a.image_url || "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80";
+      feed.innerHTML = filtered.map((ad) => {
+        const phone = onlyDigits(ad.phone_whatsapp) || "2250000000000";
+        const msg = encodeURIComponent(`Bonjour, je suis intéressé par "${ad.title || ""}" sur CI-YAKOO.`);
 
         return `
-          <article class="card">
-            <img src="${img}" alt="${a.title || "Annonce"}" class="card-img" />
-            <div class="card-head">
-              <h3 class="card-title">${a.title || "Sans titre"}</h3>
-              <span class="card-price">${fmtPrice(a.price)}</span>
+          <article class="ad-card">
+            <div class="ad-row">
+              <h3 class="ad-title">${ad.title || "Sans titre"}</h3>
+              <span class="ad-price">${formatFCFA(ad.price)}</span>
             </div>
-            ${a.description ? `<p class="card-text">${a.description}</p>` : ""}
-            <div class="card-meta">${a.category || "Annonce"} • ${a.location || "Côte d'Ivoire"}</div>
-            <a href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+            ${ad.description ? `<p class="ad-desc">${ad.description}</p>` : ""}
+            <div class="ad-meta">${ad.category || "Annonce"} • ${ad.location || "Côte d'Ivoire"}</div>
+            <a
+              href="https://wa.me/${phone}?text=${msg}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-wa"
+            >
               Contacter sur WhatsApp
             </a>
           </article>
@@ -514,65 +542,74 @@
       }).join("");
     }
 
-    async function fetchAds() {
-      if (!client) return;
-      const { data, error } = await client.from("ads").select("*").order("created_at", { ascending: false });
+    async function loadAds() {
+      if (!sbClient) return;
+      const { data, error } = await sbClient
+        .from("ads")
+        .select("*")
+        .order("created_at", { ascending: false });
+
       if (!error && Array.isArray(data)) {
-        ads = data;
-        drawAds();
+        adsList = data;
+        renderAds();
       }
     }
 
-    async function saveAd(e) {
-      e.preventDefault();
-      if (!client || !me) return showNotice("err", "Veuillez vous connecter.");
+    async function publishAd(event) {
+      event.preventDefault();
+      if (!sbClient) return showAlert("err", "Supabase non connecté.");
 
-      const btn = document.getElementById("submitBtn");
+      const btn = document.getElementById("btnSubmitPublish");
       btn.disabled = true;
       btn.textContent = "Envoi...";
 
       const payload = {
-        title: document.getElementById("titleField").value.trim(),
-        price: Number(document.getElementById("priceField").value),
-        category: document.getElementById("catField").value,
-        location: document.getElementById("locField").value.trim(),
-        phone_whatsapp: digitsOnly(document.getElementById("waField").value) || "2250000000000",
-        image_url: document.getElementById("imgField").value.trim() || null,
-        description: document.getElementById("descField").value.trim() || null,
-        user_id: me.id
+        title: document.getElementById("inpTitle").value.trim(),
+        price: Number(document.getElementById("inpPrice").value || 0),
+        category: document.getElementById("inpCategory").value,
+        location: document.getElementById("inpLocation").value.trim(),
+        phone_whatsapp: onlyDigits(document.getElementById("inpWhatsapp").value) || "2250000000000",
+        description: document.getElementById("inpDesc").value.trim() || null,
+        user_id: currentUser ? currentUser.id : null
       };
 
-      const { error } = await client.from("ads").insert([payload]);
+      const { error } = await sbClient.from("ads").insert([payload]);
+
       btn.disabled = false;
       btn.textContent = "Publier";
 
       if (error) {
-        showNotice("err", "Échec de publication : " + error.message);
+        showAlert("err", "Échec de publication : " + error.message);
         return;
       }
 
-      document.getElementById("adForm").reset();
-      closeModal();
-      showNotice("ok", "Annonce publiée avec succès !");
-      await fetchAds();
+      document.getElementById("publishForm").reset();
+      closePublish();
+      showAlert("ok", "Annonce publiée avec succès !");
+      await loadAds();
     }
 
-    (async function boot() {
+    (async function initPage() {
       try {
-        if (window.supabase && window.supabase.createClient) {
-          client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-          const { data } = await client.auth.getSession();
-          setAuthView(data?.session?.user || null);
+        if (window.supabase && typeof window.supabase.createClient === "function") {
+          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          const { data } = await sbClient.auth.getSession();
+          updateSessionUI(data?.session?.user || null);
+
           if (data?.session?.user) {
-            showNotice("ok", `Connexion réussie avec ${data.session.user.email}.`);
+            showAlert("ok", `Connexion réussie avec ${data.session.user.email}.`);
           }
-          client.auth.onAuthStateChange((_ev, session) => {
-            setAuthView(session?.user || null);
+
+          sbClient.auth.onAuthStateChange((_ev, session) => {
+            updateSessionUI(session?.user || null);
           });
-          await fetchAds();
+
+          await loadAds();
+        } else {
+          showAlert("err", "Bibliothèque Supabase introuvable.");
         }
       } catch (err) {
-        showNotice("err", "Erreur d'initialisation : " + (err?.message || err));
+        showAlert("err", "Erreur : " + (err?.message || err));
       }
     })();
   </script>
