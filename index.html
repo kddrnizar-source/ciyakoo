@@ -3,16 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI-YAKOO • Accueil</title>
+  <title>CI-YAKOO • Connexion & Services</title>
   <style>
-    :root {
-      --sky-light: #7dd3fc;
-      --rose-bright: #f472b6;
-      --gray-muted: #475569;
-      --black-ink: #090d16;
-      --white-card: #ffffff;
-    }
-
     * {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -21,30 +13,231 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding-bottom: 88px;
-      color: var(--black-ink);
+      color: #ffffff;
       background:
-        radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.72), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(244, 114, 182, 0.68), transparent 42%),
-        linear-gradient(180deg, #e0f2fe 0%, #fce7f3 28%, #e5e7eb 65%, #111827 100%);
+        radial-gradient(circle at 20% 12%, rgba(192, 132, 252, 0.34), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.24), transparent 42%),
+        linear-gradient(170deg, #2b104c 0%, #3b0764 48%, #18072e 100%);
     }
 
-    .app-wrap {
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* ================= 1. صفحة الدخول (الصورة الأولى) ================= */
+    .login-stage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .login-panel {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(165deg, rgba(59, 20, 96, 0.92) 0%, rgba(34, 11, 61, 0.96) 100%);
+      border: 1px solid rgba(216, 180, 254, 0.25);
+      border-radius: 26px;
+      padding: 22px 20px;
+      box-shadow: 0 22px 50px rgba(9, 13, 22, 0.65), 0 0 28px rgba(168, 85, 247, 0.22);
+    }
+
+    .login-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .login-brand {
+      background: rgba(126, 34, 206, 0.45);
+      color: #f3e8ff;
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .login-title {
+      margin: 0 0 6px 0;
+      font-size: 23px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .login-sub {
+      margin: 0 0 18px 0;
+      font-size: 13.5px;
+      color: #d8b4fe;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .purple-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 180, 254, 0.24);
+      background: rgba(65, 22, 108, 0.72);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .purple-input::placeholder {
+      color: rgba(233, 213, 255, 0.65);
+    }
+
+    .purple-input:focus {
+      border-color: #d8b4fe;
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.22);
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #e9d5ff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .forgot-wrap {
+      text-align: right;
+      margin: 2px 0 4px 0;
+    }
+
+    .forgot-btn {
+      background: none;
+      border: none;
+      color: #e9d5ff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-gold-glow {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fde047, #facc15);
+      color: #18072e;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.32);
+    }
+
+    .signup-hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: #e9d5ff;
+      margin: 14px 0 8px 0;
+    }
+
+    .btn-purple-soft {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 180, 254, 0.26);
+      background: rgba(76, 29, 149, 0.58);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .or-label {
+      text-align: center;
+      font-size: 12px;
+      color: #d8b4fe;
+      margin: 15px 0 11px 0;
+    }
+
+    .social-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .social-choice {
+      padding: 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(216, 180, 254, 0.24);
+      background: rgba(76, 29, 149, 0.48);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .agree-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #e9d5ff;
+    }
+
+    .agree-line input {
+      width: 18px;
+      height: 18px;
+      accent-color: #facc15;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ================= 2. واجهة الأقسام والصور (بنفس الطابع البنفسجي المضيء) ================= */
+    .home-wrap {
       max-width: 540px;
       margin: 0 auto;
-      padding: 14px 14px 20px 14px;
+      padding: 14px 14px 92px 14px;
     }
 
-    .top-hero {
-      border-radius: 22px;
-      padding: 14px;
-      margin-bottom: 14px;
-      background: linear-gradient(125deg, #bae6fd 0%, #fbcfe8 55%, #1e293b 100%);
-      border: 1px solid rgba(9, 13, 22, 0.14);
-      box-shadow: 0 12px 26px rgba(9, 13, 22, 0.14);
+    .home-header-panel {
+      background: linear-gradient(160deg, rgba(65, 22, 108, 0.88), rgba(34, 11, 61, 0.92));
+      border: 1px solid rgba(216, 180, 254, 0.25);
+      border-radius: 24px;
+      padding: 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 16px 36px rgba(9, 13, 22, 0.45), 0 0 24px rgba(168, 85, 247, 0.18);
     }
 
-    .hero-head {
+    .home-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -52,112 +245,117 @@
       margin-bottom: 10px;
     }
 
-    .brand-pill {
-      background: var(--black-ink);
+    .home-title-main {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      font-weight: 900;
       color: #ffffff;
-      font-size: 12px;
+    }
+
+    .btn-switch-login {
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      background: rgba(126, 34, 206, 0.45);
+      color: #f3e8ff;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 6px 12px;
       border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .step-pill {
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--black-ink);
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(9, 13, 22, 0.16);
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--black-ink);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--rose-bright);
-    }
-
-    .section-title {
+    .section-heading {
       margin: 0 0 10px 0;
       font-size: 15px;
-      font-weight: 900;
-      color: var(--black-ink);
+      font-weight: 800;
+      color: #f3e8ff;
     }
 
-    .cat-grid {
+    .grid-cats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 11px;
+      margin-bottom: 18px;
     }
 
-    .cat-tile {
-      border: 1px solid rgba(9, 13, 22, 0.12);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--black-ink);
-      border-radius: 18px;
-      padding: 12px 8px;
+    .cat-box {
+      border: 1px solid rgba(216, 180, 254, 0.22);
+      background: linear-gradient(165deg, rgba(65, 22, 108, 0.82), rgba(34, 11, 61, 0.92));
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 11px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(9, 13, 22, 0.08);
+      box-shadow: 0 10px 22px rgba(9, 13, 22, 0.35);
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .cat-tile:active {
+    .cat-box:active {
       transform: scale(0.97);
     }
 
-    .cat-tile.active {
-      background: linear-gradient(145deg, #e0f2fe, #fce7f3);
-      border: 2px solid var(--black-ink);
+    .cat-box.active {
+      border: 2px solid #facc15;
+      background: linear-gradient(165deg, rgba(107, 33, 168, 0.92), rgba(59, 7, 100, 0.96));
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
     }
 
-    .cat-circle {
-      width: 54px;
-      height: 54px;
+    .cat-photo-ring {
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(216, 180, 254, 0.45);
+      background: rgba(126, 34, 206, 0.45);
       display: grid;
       place-items: center;
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--black-ink);
-      background: linear-gradient(135deg, var(--sky-light), var(--rose-bright));
-      border: 2px solid rgba(9, 13, 22, 0.12);
     }
 
-    .cat-label {
+    .cat-photo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-name {
       font-size: 12px;
       font-weight: 800;
       text-align: center;
       line-height: 1.25;
+      color: #ffffff;
     }
 
-    .ads-list {
+    .ads-stack {
       display: grid;
-      gap: 12px;
+      gap: 13px;
     }
 
-    .ad-item {
-      background: var(--white-card);
-      color: var(--black-ink);
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
+    .card-ad {
+      background: linear-gradient(165deg, rgba(59, 20, 96, 0.9), rgba(30, 9, 54, 0.95));
+      color: #ffffff;
+      border: 1px solid rgba(216, 180, 254, 0.24);
+      border-radius: 22px;
       padding: 14px;
-      box-shadow: 0 10px 22px rgba(9, 13, 22, 0.14);
+      box-shadow: 0 14px 30px rgba(9, 13, 22, 0.45);
     }
 
-    .ad-top {
+    .ad-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+      margin-bottom: 11px;
+      background: rgba(76, 29, 149, 0.4);
+      border: 1px solid rgba(216, 180, 254, 0.18);
+    }
+
+    .ad-row-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -165,18 +363,19 @@
       margin-bottom: 8px;
     }
 
-    .ad-cat-badge {
-      background: var(--black-ink);
-      color: #ffffff;
-      font-size: 11px;
+    .ad-badge {
+      background: rgba(126, 34, 206, 0.55);
+      border: 1px solid rgba(216, 180, 254, 0.3);
+      color: #f3e8ff;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .ad-price-tag {
-      background: linear-gradient(135deg, var(--sky-light), var(--rose-bright));
-      color: var(--black-ink);
+    .ad-price {
+      background: linear-gradient(135deg, #fde047, #facc15);
+      color: #18072e;
       font-size: 12.5px;
       font-weight: 900;
       padding: 5px 11px;
@@ -185,55 +384,58 @@
       flex-shrink: 0;
     }
 
-    .ad-name {
-      margin: 0 0 5px 0;
-      font-size: 16px;
+    .ad-h3 {
+      margin: 0 0 6px 0;
+      font-size: 16.5px;
       font-weight: 800;
+      color: #ffffff;
     }
 
-    .ad-info {
-      margin: 0 0 10px 0;
-      font-size: 13px;
-      color: var(--gray-muted);
+    .ad-p {
+      margin: 0 0 11px 0;
+      font-size: 13.5px;
+      color: #e9d5ff;
       line-height: 1.45;
     }
 
-    .ad-foot {
+    .ad-row-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(216, 180, 254, 0.16);
+      font-size: 12.5px;
       font-weight: 700;
-      color: #334155;
+      color: #d8b4fe;
     }
 
-    .btn-mini {
+    .btn-view {
       border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      background: var(--black-ink);
-      color: #ffffff;
+      border-radius: 11px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #fde047, #facc15);
+      color: #18072e;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
 
-    .bottom-nav {
+    /* شريط سفلي بنفس الطابع البنفسجي */
+    .dock-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: #090d16;
+      background: rgba(24, 7, 46, 0.95);
+      backdrop-filter: blur(12px);
       color: #ffffff;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(216, 180, 254, 0.22);
       padding: 8px 12px;
       z-index: 40;
     }
 
-    .bottom-nav-inner {
+    .dock-inner {
       max-width: 540px;
       margin: 0 auto;
       display: grid;
@@ -242,10 +444,10 @@
       gap: 4px;
     }
 
-    .nav-btn {
+    .dock-btn {
       background: none;
       border: none;
-      color: #cbd5e1;
+      color: #d8b4fe;
       font-size: 11px;
       font-weight: 700;
       padding: 6px 2px;
@@ -256,30 +458,27 @@
       gap: 2px;
     }
 
-    .nav-btn.active {
-      color: var(--sky-light);
-    }
-
-    .nav-plus {
+    .dock-plus {
       width: 46px;
       height: 46px;
       margin: -18px auto 0 auto;
       border-radius: 50%;
-      border: 3px solid #090d16;
-      background: linear-gradient(135deg, var(--rose-bright), var(--sky-light));
-      color: var(--black-ink);
+      border: 3px solid #220b3d;
+      background: linear-gradient(135deg, #fde047, #facc15);
+      color: #18072e;
       font-size: 24px;
       font-weight: 900;
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.45);
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.35);
     }
 
-    .modal-bg {
+    /* نافذة معاينة */
+    .popup-bg {
       position: fixed;
       inset: 0;
-      background: rgba(9, 13, 22, 0.65);
+      background: rgba(9, 6, 18, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -287,105 +486,181 @@
       z-index: 60;
     }
 
-    .modal-bg.open {
+    .popup-bg.open {
       display: flex;
     }
 
-    .modal-card {
+    .popup-card {
       width: 100%;
       max-width: 420px;
-      background: #ffffff;
-      color: var(--black-ink);
-      border-radius: 20px;
+      background: linear-gradient(165deg, #3b1460, #220b3d);
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      color: #ffffff;
+      border-radius: 22px;
       padding: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
-    .modal-card h3 {
+    .popup-card h3 {
       margin: 0 0 8px 0;
       font-size: 17px;
       font-weight: 900;
     }
 
-    .modal-card p {
-      margin: 0 0 10px 0;
+    .popup-card p {
+      margin: 0 0 12px 0;
       font-size: 13.5px;
-      color: var(--gray-muted);
+      color: #e9d5ff;
       line-height: 1.45;
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <header class="top-hero">
-      <div class="hero-head">
-        <span class="brand-pill">CI-YAKOO</span>
-        <span class="step-pill">Étape 1 • Simple</span>
+  <!-- 1. صفحة الدخول -->
+  <section id="screenLogin" class="screen active">
+    <div class="login-stage">
+      <div class="login-panel">
+        <div class="login-top">
+          <span class="login-brand">CI-YAKOO • Côte d'Ivoire</span>
+          <button type="button" class="btn-x" aria-label="Continuer" onclick="openHomeScreen()">✕</button>
+        </div>
+
+        <h1 class="login-title">Bienvenue sur CI-YAKOO</h1>
+        <p class="login-sub">Connectez-vous pour continuer</p>
+
+        <form class="login-form" onsubmit="enterHome(event)">
+          <div class="input-wrap">
+            <input type="text" class="purple-input" placeholder="Nom d'utilisateur ou e-mail" />
+          </div>
+
+          <div class="input-wrap">
+            <input id="passField" type="password" class="purple-input" placeholder="Mot de passe" />
+            <button type="button" class="eye-btn" onclick="togglePassVisibility()">Afficher</button>
+          </div>
+
+          <div class="forgot-wrap">
+            <button type="button" class="forgot-btn" onclick="openHomeScreen()">Mot de passe oublié ?</button>
+          </div>
+
+          <button type="submit" class="btn-gold-glow">Se connecter</button>
+        </form>
+
+        <div class="signup-hint">Vous n'avez pas encore de compte ?</div>
+        <button type="button" class="btn-purple-soft" onclick="openHomeScreen()">Créer un nouveau compte</button>
+
+        <div class="or-label">Ou continuer avec</div>
+
+        <div class="social-pair">
+          <button type="button" class="social-choice" onclick="openHomeScreen()">f Facebook</button>
+          <button type="button" class="social-choice" onclick="openHomeScreen()">G Google</button>
+        </div>
+
+        <div class="agree-line">
+          <label for="agreeCheck" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
+          <input id="agreeCheck" type="checkbox" checked />
+        </div>
       </div>
-      <input
-        id="searchInput"
-        type="text"
-        class="search-box"
-        placeholder="Rechercher un bien, une voiture, un emploi, un article..."
-        oninput="renderAds()"
-      />
-    </header>
-
-    <h2 class="section-title">Catégories</h2>
-    <section id="catGrid" class="cat-grid"></section>
-
-    <h2 class="section-title">Annonces récentes</h2>
-    <main id="adsList" class="ads-list"></main>
-  </div>
-
-  <nav class="bottom-nav" aria-label="Navigation principale">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-btn active" onclick="resetHome()">
-        <span>●</span>
-        <span>Accueil</span>
-      </button>
-      <button type="button" class="nav-btn" onclick="focusCat('Immobilier & Locations')">
-        <span>◎</span>
-        <span>Immobilier</span>
-      </button>
-      <button type="button" class="nav-plus" aria-label="Ajouter" onclick="openInfo('Ajout d\'annonce', 'La publication sera ajoutée à l\'étape suivante.')">+</button>
-      <button type="button" class="nav-btn" onclick="focusCat('Voitures')">
-        <span>◇</span>
-        <span>Voitures</span>
-      </button>
-      <button type="button" class="nav-btn" onclick="focusCat('Autres services')">
-        <span>☰</span>
-        <span>Services</span>
-      </button>
     </div>
-  </nav>
+  </section>
 
-  <div id="infoModal" class="modal-bg" onclick="closeInfo(event)">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 id="infoTitle"></h3>
-      <p id="infoBody"></p>
+  <!-- 2. واجهة الأقسام والصور (نفس الطابع البنفسجي) -->
+  <section id="screenHome" class="screen">
+    <div class="home-wrap">
+      <header class="home-header-panel">
+        <div class="home-bar">
+          <span class="login-brand">CI-YAKOO • Côte d'Ivoire</span>
+          <button type="button" class="btn-switch-login" onclick="openLoginScreen()">Page connexion</button>
+        </div>
+        <h2 class="home-title-main">Annonces &amp; Services</h2>
+        <input
+          id="searchField"
+          type="text"
+          class="purple-input"
+          placeholder="Rechercher immobilier, voiture, emploi, article..."
+          oninput="drawAds()"
+        />
+      </header>
+
+      <h3 class="section-heading">Catégories</h3>
+      <section id="catsContainer" class="grid-cats"></section>
+
+      <h3 class="section-heading">Annonces récentes</h3>
+      <main id="adsContainer" class="ads-stack"></main>
+    </div>
+
+    <nav class="dock-nav" aria-label="Navigation">
+      <div class="dock-inner">
+        <button type="button" class="dock-btn" onclick="resetFilter()">
+          <span>●</span>
+          <span>Accueil</span>
+        </button>
+        <button type="button" class="dock-btn" onclick="selectCategory('Immobilier & Locations')">
+          <span>◎</span>
+          <span>Immobilier</span>
+        </button>
+        <button type="button" class="dock-plus" aria-label="Ajouter" onclick="showPopup('Étape suivante', 'L\'ajout réel d\'annonce sera ajouté à l\'étape suivante.')">+</button>
+        <button type="button" class="dock-btn" onclick="selectCategory('Voitures')">
+          <span>◇</span>
+          <span>Voitures</span>
+        </button>
+        <button type="button" class="dock-btn" onclick="selectCategory('Autres services')">
+          <span>☰</span>
+          <span>Services</span>
+        </button>
+      </div>
+    </nav>
+  </section>
+
+  <!-- نافذة معاينة -->
+  <div id="popupBox" class="popup-bg" onclick="closePopup(event)">
+    <div class="popup-card" onclick="event.stopPropagation()">
+      <h3 id="popupTitle"></h3>
+      <p id="popupDesc"></p>
       <div style="text-align:right;">
-        <button type="button" class="btn-mini" onclick="closeInfo()">Fermer</button>
+        <button type="button" class="btn-view" onclick="closePopup()">Fermer</button>
       </div>
     </div>
   </div>
 
   <script>
-    const CATEGORIES = [
-      { name: "Tous", code: "ALL" },
-      { name: "Immobilier & Locations", code: "IMM" },
-      { name: "Voitures", code: "VOI" },
-      { name: "Location voitures", code: "LOC-V" },
-      { name: "Emplois", code: "EMP" },
-      { name: "Articles & Alimentation", code: "ART" },
-      { name: "Autres services", code: "SRV" }
+    const CATS_DATA = [
+      {
+        name: "Tous",
+        img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=70"
+      },
+      {
+        name: "Immobilier & Locations",
+        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=300&q=70"
+      },
+      {
+        name: "Voitures",
+        img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=300&q=70"
+      },
+      {
+        name: "Location voitures",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=300&q=70"
+      },
+      {
+        name: "Emplois",
+        img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=300&q=70"
+      },
+      {
+        name: "Articles & Alimentation",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=70"
+      },
+      {
+        name: "Autres services",
+        img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=300&q=70"
+      }
     ];
 
-    const ADS = [
+    const ADS_DATA = [
       {
         category: "Immobilier & Locations",
         title: "Appartement & bien immobilier (vente / location)",
         price: "150 000 FCFA / mois",
         place: "Cocody",
+        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=700&q=75",
         desc: "Logement ou espace immobilier disponible pour location ou achat."
       },
       {
@@ -393,6 +668,7 @@
         title: "Voiture à vendre • Bon état général",
         price: "4 200 000 FCFA",
         place: "Marcory",
+        img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=700&q=75",
         desc: "Véhicule entretenu et prêt à rouler pour usage quotidien."
       },
       {
@@ -400,6 +676,7 @@
         title: "Location de voiture à la journée ou au mois",
         price: "25 000 FCFA / jour",
         place: "Plateau",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=75",
         desc: "Disponibilité flexible pour déplacements professionnels ou personnels."
       },
       {
@@ -407,6 +684,7 @@
         title: "Offre d'emploi • Poste local disponible",
         price: "Selon profil",
         place: "Yopougon",
+        img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=75",
         desc: "Opportunité de travail ouverte aux candidats motivés."
       },
       {
@@ -414,6 +692,7 @@
         title: "Articles divers & plats frais à vendre",
         price: "3 000 FCFA",
         place: "Adjamé",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=75",
         desc: "Produits courants et préparation alimentaire disponibles."
       },
       {
@@ -421,47 +700,74 @@
         title: "Services divers & assistance de proximité",
         price: "Sur devis",
         place: "Abidjan",
+        img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=75",
         desc: "Prestations pratiques et interventions selon le besoin."
       }
     ];
 
-    let currentCat = "Tous";
+    let activeCategory = "Tous";
 
-    function renderCategories() {
-      const grid = document.getElementById("catGrid");
-      grid.innerHTML = CATEGORIES.map((c) => {
-        const active = c.name === currentCat ? "cat-tile active" : "cat-tile";
+    function openHomeScreen() {
+      document.getElementById("screenLogin").classList.remove("active");
+      document.getElementById("screenHome").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLoginScreen() {
+      document.getElementById("screenHome").classList.remove("active");
+      document.getElementById("screenLogin").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function enterHome(e) {
+      e.preventDefault();
+      openHomeScreen();
+    }
+
+    function togglePassVisibility() {
+      const inp = document.getElementById("passField");
+      const btn = document.querySelector(".eye-btn");
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Masquer";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Afficher";
+      }
+    }
+
+    function drawCats() {
+      const box = document.getElementById("catsContainer");
+      box.innerHTML = CATS_DATA.map((c) => {
+        const cls = c.name === activeCategory ? "cat-box active" : "cat-box";
         return `
-          <button type="button" class="${active}" onclick="selectCat('${c.name.replace(/'/g, "\\'")}')">
-            <span class="cat-circle">${c.code}</span>
-            <span class="cat-label">${c.name}</span>
+          <button type="button" class="${cls}" onclick="selectCategory('${c.name.replace(/'/g, "\\'")}')">
+            <span class="cat-photo-ring">
+              <img src="${c.img}" alt="${c.name}" onerror="this.style.display='none'" />
+            </span>
+            <span class="cat-name">${c.name}</span>
           </button>
         `;
       }).join("");
     }
 
-    function selectCat(name) {
-      currentCat = name;
-      renderCategories();
-      renderAds();
+    function selectCategory(name) {
+      activeCategory = name;
+      drawCats();
+      drawAds();
     }
 
-    function focusCat(name) {
-      selectCat(name);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function resetFilter() {
+      document.getElementById("searchField").value = "";
+      selectCategory("Tous");
     }
 
-    function resetHome() {
-      document.getElementById("searchInput").value = "";
-      selectCat("Tous");
-    }
+    function drawAds() {
+      const q = document.getElementById("searchField").value.trim().toLowerCase();
+      const feed = document.getElementById("adsContainer");
 
-    function renderAds() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = document.getElementById("adsList");
-
-      const filtered = ADS.filter((ad) => {
-        const matchCat = currentCat === "Tous" || ad.category === currentCat;
+      const list = ADS_DATA.filter((ad) => {
+        const matchCat = activeCategory === "Tous" || ad.category === activeCategory;
         const matchQ =
           !q ||
           ad.title.toLowerCase().includes(q) ||
@@ -470,41 +776,42 @@
         return matchCat && matchQ;
       });
 
-      if (!filtered.length) {
-        list.innerHTML = `<div class="ad-item" style="text-align:center;font-weight:700;">Aucun résultat.</div>`;
+      if (!list.length) {
+        feed.innerHTML = `<div class="card-ad" style="text-align:center;font-weight:700;">Aucun résultat.</div>`;
         return;
       }
 
-      list.innerHTML = filtered.map((ad) => `
-        <article class="ad-item">
-          <div class="ad-top">
-            <span class="ad-cat-badge">${ad.category}</span>
+      feed.innerHTML = list.map((ad) => `
+        <article class="card-ad">
+          <img src="${ad.img}" alt="${ad.title}" class="ad-thumb" onerror="this.style.display='none'" />
+          <div class="ad-row-top">
+            <span class="ad-badge">${ad.category}</span>
             <span class="ad-price">${ad.price}</span>
           </div>
-          <h3 class="ad-name">${ad.title}</h3>
-          <p class="ad-info">${ad.desc}</p>
-          <div class="ad-foot">
+          <h3 class="ad-h3">${ad.title}</h3>
+          <p class="ad-p">${ad.desc}</p>
+          <div class="ad-row-foot">
             <span>${ad.place}</span>
-            <button type="button" class="btn-mini" onclick="openInfo('${ad.title.replace(/'/g, "\\'")}', '${ad.category} • ${ad.price} • ${ad.place} — ${ad.desc.replace(/'/g, "\\'")}')">Voir</button>
+            <button type="button" class="btn-view" onclick="showPopup('${ad.title.replace(/'/g, "\\'")}', '${ad.category} • ${ad.price} • ${ad.place} — ${ad.desc.replace(/'/g, "\\'")}')">Voir</button>
           </div>
         </article>
       `).join("");
     }
 
-    function openInfo(title, body) {
-      document.getElementById("infoTitle").textContent = title;
-      document.getElementById("infoBody").textContent = body;
-      document.getElementById("infoModal").classList.add("open");
+    function showPopup(title, desc) {
+      document.getElementById("popupTitle").textContent = title;
+      document.getElementById("popupDesc").textContent = desc;
+      document.getElementById("popupBox").classList.add("open");
     }
 
-    function closeInfo(e) {
-      if (!e || e.target.id === "infoModal") {
-        document.getElementById("infoModal").classList.remove("open");
+    function closePopup(e) {
+      if (!e || e.target.id === "popupBox") {
+        document.getElementById("popupBox").classList.remove("open");
       }
     }
 
-    renderCategories();
-    renderAds();
+    drawCats();
+    drawAds();
   </script>
 </body>
 </html>
