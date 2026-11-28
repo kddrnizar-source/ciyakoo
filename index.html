@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI-YAKOO • Connexion & Catégories</title>
+  <title>Jula225 • Connexion & Catégories</title>
   <style>
     * {
       box-sizing: border-box;
@@ -28,7 +28,7 @@
       display: block;
     }
 
-    /* ================= 1. شاشة الدخول ================= */
+    /* ================= 1. صفحة الدخول ================= */
     .login-stage {
       min-height: 100vh;
       display: flex;
@@ -54,7 +54,7 @@
       margin-bottom: 14px;
     }
 
-    .login-brand {
+    .brand-badge {
       background: rgba(126, 34, 206, 0.45);
       color: #f3e8ff;
       border: 1px solid rgba(216, 180, 254, 0.28);
@@ -64,7 +64,7 @@
       font-weight: 800;
     }
 
-    .btn-x {
+    .btn-close-x {
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -101,7 +101,7 @@
       align-items: center;
     }
 
-    .purple-input {
+    .jula-input {
       width: 100%;
       padding: 13px 14px;
       border-radius: 14px;
@@ -112,11 +112,11 @@
       outline: none;
     }
 
-    .purple-input::placeholder {
+    .jula-input::placeholder {
       color: rgba(233, 213, 255, 0.65);
     }
 
-    .purple-input:focus {
+    .jula-input:focus {
       border-color: #d8b4fe;
       box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.22);
     }
@@ -147,7 +147,7 @@
       padding: 0;
     }
 
-    .btn-gold-glow {
+    .btn-gold-submit {
       width: 100%;
       padding: 13px;
       border: none;
@@ -167,7 +167,7 @@
       margin: 14px 0 8px 0;
     }
 
-    .btn-purple-soft {
+    .btn-purple-secondary {
       width: 100%;
       padding: 12px;
       border-radius: 14px;
@@ -192,7 +192,7 @@
       gap: 10px;
     }
 
-    .social-choice {
+    .social-btn {
       padding: 11px;
       border-radius: 13px;
       border: 1px solid rgba(216, 180, 254, 0.24);
@@ -221,19 +221,6 @@
       flex-shrink: 0;
     }
 
-    .note-msg {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(126, 34, 206, 0.35);
-      border: 1px solid rgba(216, 180, 254, 0.3);
-      color: #f3e8ff;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
     /* ================= 2. صفحة البحث والأقسام ================= */
     .home-wrap {
       max-width: 540px;
@@ -241,7 +228,7 @@
       padding: 14px 14px 96px 14px;
     }
 
-    .home-header-panel {
+    .home-header-card {
       background: linear-gradient(160deg, rgba(65, 22, 108, 0.88), rgba(34, 11, 61, 0.92));
       border: 1px solid rgba(216, 180, 254, 0.25);
       border-radius: 24px;
@@ -265,7 +252,7 @@
       color: #ffffff;
     }
 
-    .btn-switch-login {
+    .btn-to-login {
       border: 1px solid rgba(216, 180, 254, 0.28);
       background: rgba(126, 34, 206, 0.45);
       color: #f3e8ff;
@@ -292,7 +279,7 @@
       margin-bottom: 18px;
     }
 
-    .cat-box {
+    .cat-card {
       border: 1px solid rgba(216, 180, 254, 0.22);
       background: linear-gradient(165deg, rgba(65, 22, 108, 0.82), rgba(34, 11, 61, 0.92));
       color: #ffffff;
@@ -307,17 +294,17 @@
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .cat-box:active {
+    .cat-card:active {
       transform: scale(0.97);
     }
 
-    .cat-box.active {
+    .cat-card.active {
       border: 2px solid #facc15;
       background: linear-gradient(165deg, rgba(107, 33, 168, 0.92), rgba(59, 7, 100, 0.96));
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
     }
 
-    .cat-photo-ring {
+    .cat-ring {
       width: 60px;
       height: 60px;
       border-radius: 50%;
@@ -328,14 +315,14 @@
       place-items: center;
     }
 
-    .cat-photo-ring img {
+    .cat-ring img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .cat-name {
+    .cat-label {
       font-size: 12px;
       font-weight: 800;
       text-align: center;
@@ -343,7 +330,7 @@
       color: #ffffff;
     }
 
-    .selected-note {
+    .selected-box {
       background: linear-gradient(165deg, rgba(59, 20, 96, 0.75), rgba(30, 9, 54, 0.85));
       border: 1px solid rgba(216, 180, 254, 0.22);
       border-radius: 18px;
@@ -357,7 +344,7 @@
       gap: 10px;
     }
 
-    .selected-badge {
+    .selected-pill {
       background: linear-gradient(135deg, #fde047, #facc15);
       color: #18072e;
       font-size: 11.5px;
@@ -369,7 +356,7 @@
     }
 
     /* شريط سفلي */
-    .dock-nav {
+    .bottom-dock {
       position: fixed;
       left: 0;
       right: 0;
@@ -382,7 +369,7 @@
       z-index: 40;
     }
 
-    .dock-inner {
+    .dock-grid {
       max-width: 540px;
       margin: 0 auto;
       display: grid;
@@ -391,7 +378,7 @@
       gap: 4px;
     }
 
-    .dock-btn {
+    .dock-item {
       background: none;
       border: none;
       color: #d8b4fe;
@@ -405,7 +392,7 @@
       gap: 2px;
     }
 
-    .dock-plus {
+    .dock-add {
       width: 46px;
       height: 46px;
       margin: -18px auto 0 auto;
@@ -422,7 +409,7 @@
     }
 
     /* نافذة تنبيه */
-    .popup-bg {
+    .dialog-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(9, 6, 18, 0.72);
@@ -433,11 +420,11 @@
       z-index: 60;
     }
 
-    .popup-bg.open {
+    .dialog-backdrop.open {
       display: flex;
     }
 
-    .popup-card {
+    .dialog-card {
       width: 100%;
       max-width: 420px;
       background: linear-gradient(165deg, #3b1460, #220b3d);
@@ -448,20 +435,20 @@
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
-    .popup-card h3 {
+    .dialog-card h3 {
       margin: 0 0 8px 0;
       font-size: 17px;
       font-weight: 900;
     }
 
-    .popup-card p {
+    .dialog-card p {
       margin: 0 0 12px 0;
       font-size: 13.5px;
       color: #e9d5ff;
       line-height: 1.45;
     }
 
-    .btn-gold-sm {
+    .btn-gold-mini {
       border: none;
       border-radius: 11px;
       padding: 8px 14px;
@@ -475,97 +462,95 @@
 </head>
 <body>
   <!-- 1. شاشة الدخول -->
-  <section id="screenLogin" class="screen active">
+  <section id="viewLogin" class="screen active">
     <div class="login-stage">
       <div class="login-panel">
         <div class="login-top">
-          <span class="login-brand">CI-YAKOO • Côte d'Ivoire</span>
-          <button type="button" class="btn-x" aria-label="Continuer" onclick="goToHome()">✕</button>
+          <span class="brand-badge">Jula225 • Côte d'Ivoire</span>
+          <button type="button" class="btn-close-x" aria-label="Continuer" onclick="showCategoriesView()">✕</button>
         </div>
 
-        <h1 class="login-title">Bienvenue sur CI-YAKOO</h1>
+        <h1 class="login-title">Bienvenue sur Jula225</h1>
         <p class="login-sub">Connectez-vous pour continuer</p>
 
-        <form class="login-form" onsubmit="handleLoginSubmit(event)">
+        <form class="login-form" onsubmit="submitJulaLogin(event)">
           <div class="input-wrap">
-            <input id="loginEmail" type="text" class="purple-input" placeholder="Nom d'utilisateur ou e-mail" />
+            <input type="text" class="jula-input" placeholder="Nom d'utilisateur ou e-mail" />
           </div>
 
           <div class="input-wrap">
-            <input id="loginPassword" type="password" class="purple-input" placeholder="Mot de passe" />
-            <button type="button" class="eye-btn" onclick="togglePass()">Afficher</button>
+            <input id="julaPass" type="password" class="jula-input" placeholder="Mot de passe" />
+            <button type="button" class="eye-btn" onclick="toggleJulaPass()">Afficher</button>
           </div>
 
           <div class="forgot-wrap">
-            <button type="button" class="forgot-btn" onclick="goToHome()">Mot de passe oublié ?</button>
+            <button type="button" class="forgot-btn" onclick="showCategoriesView()">Mot de passe oublié ?</button>
           </div>
 
-          <button type="submit" class="btn-gold-glow">Se connecter</button>
+          <button type="submit" class="btn-gold-submit">Se connecter</button>
         </form>
 
         <div class="signup-hint">Vous n'avez pas encore de compte ?</div>
-        <button type="button" class="btn-purple-soft" onclick="goToHome()">Créer un nouveau compte</button>
+        <button type="button" class="btn-purple-secondary" onclick="showCategoriesView()">Créer un nouveau compte</button>
 
         <div class="or-label">Ou continuer avec</div>
 
         <div class="social-pair">
-          <button type="button" class="social-choice" onclick="goToHome()">f Facebook</button>
-          <button type="button" class="social-choice" onclick="goToHome()">G Google</button>
+          <button type="button" class="social-btn" onclick="showCategoriesView()">f Facebook</button>
+          <button type="button" class="social-btn" onclick="showCategoriesView()">G Google</button>
         </div>
 
         <div class="agree-line">
-          <label for="agreeBox" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
-          <input id="agreeBox" type="checkbox" checked />
+          <label for="julaTerms" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
+          <input id="julaTerms" type="checkbox" checked />
         </div>
-
-        <div id="loginNote" class="note-msg"></div>
       </div>
     </div>
   </section>
 
   <!-- 2. صفحة البحث والأقسام -->
-  <section id="screenHome" class="screen">
+  <section id="viewCategories" class="screen">
     <div class="home-wrap">
-      <header class="home-header-panel">
+      <header class="home-header-card">
         <div class="home-bar">
-          <span class="login-brand">Jula225 Côte d'Ivoire</span>
-          <button type="button" class="btn-switch-login" onclick="goToLogin()">Page connexion</button>
+          <span class="brand-badge">Jula225 • Côte d'Ivoire</span>
+          <button type="button" class="btn-to-login" onclick="showLoginView()">Page connexion</button>
         </div>
         <h2 class="home-title-main">Explorer les catégories</h2>
         <input
-          id="searchField"
+          id="julaSearch"
           type="text"
-          class="purple-input"
+          class="jula-input"
           placeholder="Rechercher une catégorie..."
-          oninput="drawCats()"
+          oninput="renderJulaCats()"
         />
       </header>
 
       <h3 class="section-heading">Catégories</h3>
-      <section id="catsContainer" class="grid-cats"></section>
+      <section id="julaCatsGrid" class="grid-cats"></section>
 
-      <div class="selected-note">
+      <div class="selected-box">
         <span>Catégorie sélectionnée</span>
-        <span id="selectedCatLabel" class="selected-badge">Tous</span>
+        <span id="julaSelectedCat" class="selected-pill">Tous</span>
       </div>
     </div>
 
-    <nav class="dock-nav" aria-label="Navigation">
-      <div class="dock-inner">
-        <button type="button" class="dock-btn" onclick="resetHome()">
+    <nav class="bottom-dock" aria-label="Navigation">
+      <div class="dock-grid">
+        <button type="button" class="dock-item" onclick="resetJulaView()">
           <span>●</span>
           <span>Accueil</span>
         </button>
-        <button type="button" class="dock-btn" onclick="selectCategory('Immobilier & Locations')">
+        <button type="button" class="dock-item" onclick="pickJulaCat('Immobilier & Locations')">
           <span>◎</span>
           <span>Immobilier</span>
         </button>
-        <button type="button" class="dock-plus" aria-label="Ajouter" onclick="openPopup('Étape suivante', 'L\'ajout réel d\'annonce et la base de données seront reliés à la prochaine étape.')">+</button>
-        <button type="button" class="dock-btn" onclick="selectCategory('Voitures')">
+        <button type="button" class="dock-add" aria-label="Ajouter" onclick="openJulaDialog('Jula225', 'La prochaine étape permettra d\'ajouter et enregistrer vos annonces.')">+</button>
+        <button type="button" class="dock-item" onclick="pickJulaCat('Voitures')">
           <span>◇</span>
           <span>Voitures</span>
         </button>
-        <button type="button" class="dock-btn" onclick="selectCategory('Autres services')">
+        <button type="button" class="dock-item" onclick="pickJulaCat('Autres services')">
           <span>☰</span>
           <span>Services</span>
         </button>
@@ -574,18 +559,18 @@
   </section>
 
   <!-- نافذة تنبيه -->
-  <div id="popupBox" class="popup-bg" onclick="closePopup(event)">
-    <div class="popup-card" onclick="event.stopPropagation()">
-      <h3 id="popupTitle"></h3>
-      <p id="popupDesc"></p>
+  <div id="julaDialog" class="dialog-backdrop" onclick="closeJulaDialog(event)">
+    <div class="dialog-card" onclick="event.stopPropagation()">
+      <h3 id="julaDialogTitle"></h3>
+      <p id="julaDialogBody"></p>
       <div style="text-align:right;">
-        <button type="button" class="btn-gold-sm" onclick="closePopup()">Fermer</button>
+        <button type="button" class="btn-gold-mini" onclick="closeJulaDialog()">Fermer</button>
       </div>
     </div>
   </div>
 
   <script>
-    const CATS_DATA = [
+    const JULA_CATEGORIES = [
       {
         name: "Tous",
         img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=70"
@@ -616,33 +601,27 @@
       }
     ];
 
-    let activeCategory = "Tous";
+    let selectedJulaCategory = "Tous";
 
-    function goToHome() {
-      document.getElementById("screenLogin").classList.remove("active");
-      document.getElementById("screenHome").classList.add("active");
+    function showCategoriesView() {
+      document.getElementById("viewLogin").classList.remove("active");
+      document.getElementById("viewCategories").classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function goToLogin() {
-      document.getElementById("screenHome").classList.remove("active");
-      document.getElementById("screenLogin").classList.add("active");
+    function showLoginView() {
+      document.getElementById("viewCategories").classList.remove("active");
+      document.getElementById("viewLogin").classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function handleLoginSubmit(e) {
+    function submitJulaLogin(e) {
       e.preventDefault();
-      if (!document.getElementById("agreeBox").checked) {
-        const note = document.getElementById("loginNote");
-        note.textContent = "Veuillez cocher les conditions d'utilisation.";
-        note.style.display = "block";
-        return;
-      }
-      goToHome();
+      showCategoriesView();
     }
 
-    function togglePass() {
-      const inp = document.getElementById("loginPassword");
+    function toggleJulaPass() {
+      const inp = document.getElementById("julaPass");
       const btn = document.querySelector(".eye-btn");
       if (inp.type === "password") {
         inp.type = "text";
@@ -653,54 +632,53 @@
       }
     }
 
-    function drawCats() {
-      const q = document.getElementById("searchField").value.trim().toLowerCase();
-      const box = document.getElementById("catsContainer");
+    function renderJulaCats() {
+      const q = document.getElementById("julaSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("julaCatsGrid");
+      const items = JULA_CATEGORIES.filter((c) => !q || c.name.toLowerCase().includes(q));
 
-      const visibleCats = CATS_DATA.filter((c) => !q || c.name.toLowerCase().includes(q));
-
-      if (!visibleCats.length) {
-        box.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#e9d5ff;font-size:13.5px;font-weight:700;padding:14px;">Aucune catégorie correspondante.</div>`;
+      if (!items.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#e9d5ff;font-size:13.5px;font-weight:700;padding:14px;">Aucune catégorie correspondante.</div>`;
         return;
       }
 
-      box.innerHTML = visibleCats.map((c) => {
-        const cls = c.name === activeCategory ? "cat-box active" : "cat-box";
+      grid.innerHTML = items.map((c) => {
+        const cls = c.name === selectedJulaCategory ? "cat-card active" : "cat-card";
         return `
-          <button type="button" class="${cls}" onclick="selectCategory('${c.name.replace(/'/g, "\\'")}')">
-            <span class="cat-photo-ring">
+          <button type="button" class="${cls}" onclick="pickJulaCat('${c.name.replace(/'/g, "\\'")}')">
+            <span class="cat-ring">
               <img src="${c.img}" alt="${c.name}" onerror="this.style.display='none'" />
             </span>
-            <span class="cat-name">${c.name}</span>
+            <span class="cat-label">${c.name}</span>
           </button>
         `;
       }).join("");
     }
 
-    function selectCategory(name) {
-      activeCategory = name;
-      document.getElementById("selectedCatLabel").textContent = name;
-      drawCats();
+    function pickJulaCat(name) {
+      selectedJulaCategory = name;
+      document.getElementById("julaSelectedCat").textContent = name;
+      renderJulaCats();
     }
 
-    function resetHome() {
-      document.getElementById("searchField").value = "";
-      selectCategory("Tous");
+    function resetJulaView() {
+      document.getElementById("julaSearch").value = "";
+      pickJulaCat("Tous");
     }
 
-    function openPopup(title, desc) {
-      document.getElementById("popupTitle").textContent = title;
-      document.getElementById("popupDesc").textContent = desc;
-      document.getElementById("popupBox").classList.add("open");
+    function openJulaDialog(title, body) {
+      document.getElementById("julaDialogTitle").textContent = title;
+      document.getElementById("julaDialogBody").textContent = body;
+      document.getElementById("julaDialog").classList.add("open");
     }
 
-    function closePopup(e) {
-      if (!e || e.target.id === "popupBox") {
-        document.getElementById("popupBox").classList.remove("open");
+    function closeJulaDialog(e) {
+      if (!e || e.target.id === "julaDialog") {
+        document.getElementById("julaDialog").classList.remove("open");
       }
     }
 
-    drawCats();
+    renderJulaCats();
   </script>
 </body>
 </html>
