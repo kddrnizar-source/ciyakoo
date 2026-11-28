@@ -3,9 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI-YAKOO • Connexion</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>Accueil • Interface Locale</title>
   <style>
+    :root {
+      --sky-light: #7dd3fc;
+      --rose-bright: #f472b6;
+      --gray-soft: #e5e7eb;
+      --gray-mid: #6b7280;
+      --dark-ink: #090d16;
+      --dark-surface: #111827;
+      --card-white: #ffffff;
+    }
+
     * {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -14,373 +23,398 @@
     body {
       margin: 0;
       min-height: 100vh;
+      color: var(--dark-ink);
       background:
-        radial-gradient(circle at 18% 15%, rgba(192, 132, 252, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22), transparent 40%),
-        linear-gradient(155deg, #1e0b36 0%, #3b0764 48%, #581c87 100%);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+        radial-gradient(circle at 12% 10%, rgba(125, 211, 252, 0.72), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(244, 114, 182, 0.65), transparent 42%),
+        linear-gradient(180deg, #dbeafe 0%, #fce7f3 24%, #e5e7eb 55%, #111827 100%);
+      padding: 14px;
     }
 
-    .auth-screen {
-      width: 100%;
-      max-width: 420px;
-      background: rgba(25, 9, 46, 0.72);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(216, 180, 254, 0.25);
-      border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(10, 3, 22, 0.65), 0 0 30px rgba(168, 85, 247, 0.22);
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
     }
 
-    .top-bar {
+    /* بداية الصفحة المتدرجة الزاهية */
+    .hero-banner {
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(125deg, #bae6fd 0%, #fbcfe8 52%, #1f2937 100%);
+      border: 1px solid rgba(9, 13, 22, 0.14);
+      box-shadow: 0 14px 30px rgba(9, 13, 22, 0.16);
+    }
+
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .brand-tag {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: 6px;
+      background: var(--dark-ink);
+      color: #ffffff;
+      font-size: 12px;
       font-weight: 700;
-      color: #e9d5ff;
-      background: rgba(168, 85, 247, 0.22);
-      border: 1px solid rgba(216, 180, 254, 0.28);
       padding: 6px 12px;
       border-radius: 999px;
     }
 
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+    .hero-step {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--dark-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
     }
 
     .hero-title {
       margin: 0 0 6px 0;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 900;
-      letter-spacing: -0.3px;
-      background: linear-gradient(90deg, #ffffff 0%, #f3e8ff 55%, #d8b4fe 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--dark-ink);
     }
 
     .hero-sub {
-      margin: 0 0 22px 0;
-      font-size: 14px;
-      color: #d8b4fe;
+      margin: 0;
+      font-size: 13.5px;
+      color: #1f2937;
+      font-weight: 500;
     }
 
-    .form-stack {
+    /* شريط الأقسام */
+    .categories-strip {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
     }
 
-    .field-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .categories-strip::-webkit-scrollbar {
+      display: none;
     }
 
-    .input-glow {
-      width: 100%;
-      padding: 13px 15px;
-      border-radius: 14px;
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      background: rgba(46, 16, 101, 0.55);
-      color: #ffffff;
-      font-size: 14.5px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .input-glow::placeholder {
-      color: rgba(233, 213, 255, 0.6);
-    }
-
-    .input-glow:focus {
-      border-color: #c084fc;
-      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.25);
-    }
-
-    .toggle-pass {
-      position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
-      color: #e9d5ff;
+    .cat-pill {
+      border: 1px solid rgba(9, 13, 22, 0.14);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--dark-ink);
+      border-radius: 999px;
+      padding: 9px 14px;
       font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    .forgot-link {
-      align-self: flex-end;
-      color: #e9d5ff;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-decoration: none;
-      margin-top: 2px;
-      margin-bottom: 4px;
-    }
-
-    .btn-gold {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
-      color: #1e0b36;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.32);
-    }
-
-    .helper-center {
-      text-align: center;
-      font-size: 13px;
-      color: #e9d5ff;
-      margin-top: 14px;
-      margin-bottom: 8px;
-    }
-
-    .btn-purple-outline {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      background: rgba(126, 34, 206, 0.35);
-      color: #ffffff;
-      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
     }
 
-    .divider-text {
-      text-align: center;
-      font-size: 12.5px;
-      color: #d8b4fe;
-      margin: 16px 0 12px 0;
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--dark-ink), #374151);
+      color: #ffffff;
+      border-color: var(--dark-ink);
+      box-shadow: 0 6px 16px rgba(9, 13, 22, 0.22);
     }
 
-    .social-grid {
+    /* صندوق البحث والفلترة */
+    .filter-panel {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d1d5db;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(9, 13, 22, 0.12);
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .social-btn {
-      padding: 11px 12px;
+    .field-input, .field-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f9fafb;
+      color: var(--dark-ink);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--rose-bright);
+      background: #ffffff;
+    }
+
+    /* بطاقة الإعلان */
+    .cards-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .listing-card {
+      background: var(--card-white);
+      color: var(--dark-ink);
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 12px 26px rgba(9, 13, 22, 0.18);
+    }
+
+    .card-visual {
+      height: 120px;
       border-radius: 14px;
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      background: rgba(59, 7, 100, 0.65);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
+      margin-bottom: 12px;
+      padding: 12px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      align-items: flex-end;
+      justify-content: space-between;
+      background: linear-gradient(120deg, #e0f2fe 0%, #fce7f3 60%, #e5e7eb 100%);
+      border: 1px solid rgba(9, 13, 22, 0.08);
     }
 
-    .social-btn:hover {
-      border-color: #d8b4fe;
-      box-shadow: 0 0 16px rgba(192, 132, 252, 0.25);
+    .tag-chip {
+      background: var(--dark-ink);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
     }
 
-    .terms-row {
+    .price-pill {
+      background: linear-gradient(135deg, #f472b6, #7dd3fc);
+      color: var(--dark-ink);
+      font-size: 13px;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .listing-title {
+      margin: 0 0 6px 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--dark-ink);
+    }
+
+    .listing-desc {
+      margin: 0 0 10px 0;
+      font-size: 13.5px;
+      color: var(--gray-mid);
+      line-height: 1.45;
+    }
+
+    .listing-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 18px;
-      font-size: 12px;
-      color: #e9d5ff;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #374151;
     }
 
-    .terms-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: #facc15;
+    .btn-action {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
       cursor: pointer;
+      background: var(--dark-ink);
+      color: #ffffff;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .status-msg {
-      display: none;
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--dark-ink);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
       font-weight: 700;
-      background: rgba(244, 63, 94, 0.18);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
-      word-break: break-word;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <main class="auth-screen">
-    <div class="top-bar">
-      <span class="brand-tag">CI-YAKOO • Côte d'Ivoire</span>
-      <button type="button" class="close-btn" aria-label="Fermer" onclick="enterGuestMode()">✕</button>
-    </div>
-
-    <h1 class="hero-title">Bienvenue sur CI-YAKOO</h1>
-    <p class="hero-sub">Connectez-vous pour continuer</p>
-
-    <form id="loginForm" class="form-stack" onsubmit="handleEmailLogin(event)">
-      <div class="field-wrap">
-        <input
-          id="emailInput"
-          type="text"
-          class="input-glow"
-          placeholder="Nom d'utilisateur ou e-mail"
-          required
-        />
+  <div class="app-container">
+    <!-- بداية الصفحة المتدرجة الزاهية -->
+    <header class="hero-banner">
+      <div class="hero-top">
+        <span class="hero-badge">Services &amp; Annonces</span>
+        <span class="hero-step">Étape 1 • UI</span>
       </div>
+      <h1 class="hero-title">Tout au même endroit</h1>
+      <p class="hero-sub">Logement, véhicules, alimentation, vêtements et transport au quotidien.</p>
+    </header>
 
-      <div class="field-wrap">
-        <input
-          id="passwordInput"
-          type="password"
-          class="input-glow"
-          placeholder="Mot de passe"
-          required
-        />
-        <button type="button" class="toggle-pass" onclick="togglePassword()">Afficher</button>
-      </div>
+    <!-- شريط الأقسام -->
+    <nav class="categories-strip" id="categoryStrip" aria-label="Catégories"></nav>
 
-      <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Mot de passe oublié ?</a>
+    <!-- البحث والفلترة -->
+    <section class="filter-panel">
+      <input
+        id="searchInput"
+        type="text"
+        class="field-input"
+        placeholder="Rechercher un logement, une voiture, un repas..."
+        oninput="renderItems()"
+      />
+      <select id="typeFilter" class="field-select" onchange="renderItems()">
+        <option value="">Tous les types</option>
+        <option value="Location">Location</option>
+        <option value="Vente">Vente</option>
+        <option value="Service">Service</option>
+      </select>
+    </section>
 
-      <button type="submit" class="btn-gold">Se connecter</button>
-    </form>
-
-    <div class="helper-center">Vous n'avez pas encore de compte ?</div>
-    <button type="button" class="btn-purple-outline" onclick="handleSignupHint()">Créer un nouveau compte</button>
-
-    <div class="divider-text">Ou continuer avec</div>
-
-    <div class="social-grid">
-      <button type="button" class="social-btn" onclick="handleFacebookHint()">
-        <span>f</span>
-        <span>Facebook</span>
-      </button>
-      <button type="button" class="social-btn" onclick="loginWithGoogle()">
-        <span>G</span>
-        <span>Google</span>
-      </button>
-    </div>
-
-    <div class="terms-row">
-      <label for="termsCheck" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
-      <input id="termsCheck" type="checkbox" checked />
-    </div>
-
-    <div id="statusBox" class="status-msg"></div>
-  </main>
+    <!-- قائمة البطاقات -->
+    <main id="itemsContainer" class="cards-list"></main>
+  </div>
 
   <script>
-    const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
-    // ضع هنا مفتاح anon public الحقيقي من Supabase > Settings > API
-    const SUPABASE_ANON_KEY = "COLLE_ICI_TA_CLE_ANON_PUBLIC";
-    const APP_HOME_URL = "https://kddrnizar-source.github.io/ciyakoo/";
+    const CATEGORIES = [
+      "Tout",
+      "Logement & Immeubles",
+      "Véhicules",
+      "Alimentation",
+      "Vêtements",
+      "Transport"
+    ];
 
-    let sb = null;
-    if (window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("COLLE_ICI")) {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const DEMO_ITEMS = [
+      {
+        id: 1,
+        category: "Logement & Immeubles",
+        type: "Location",
+        title: "Appartement 3 pièces lumineux",
+        price: "180 000 FCFA / mois",
+        location: "Cocody • Résidentiel",
+        description: "Salon spacieux, deux chambres ventilées et accès facile aux axes principaux."
+      },
+      {
+        id: 2,
+        category: "Logement & Immeubles",
+        type: "Vente",
+        title: "Immeuble R+2 avec locaux commerciaux",
+        price: "85 000 000 FCFA",
+        location: "Marcory • Zone active",
+        description: "Idéal pour rendement locatif avec rez-de-chaussée adapté aux boutiques."
+      },
+      {
+        id: 3,
+        category: "Véhicules",
+        type: "Vente",
+        title: "Berline compacte très bon état",
+        price: "4 200 000 FCFA",
+        location: "Yopougon • Disponible",
+        description: "Moteur souple, climatisation fonctionnelle et entretien régulier."
+      },
+      {
+        id: 4,
+        category: "Alimentation",
+        type: "Service",
+        title: "Plateaux repas & cuisine locale fraîche",
+        price: "2 500 FCFA",
+        location: "Plateau • Midi & soir",
+        description: "Préparation quotidienne avec ingrédients frais et portions généreuses."
+      },
+      {
+        id: 5,
+        category: "Vêtements",
+        type: "Vente",
+        title: "Ensembles mode & tenues du quotidien",
+        price: "12 000 FCFA",
+        location: "Adjamé • Nouvel arrivage",
+        description: "Tissus confortables et coupes modernes pour hommes, femmes et enfants."
+      },
+      {
+        id: 6,
+        category: "Transport",
+        type: "Service",
+        title: "Transport rapide & courses urbaines",
+        price: "À partir de 1 500 FCFA",
+        location: "Treichville • Service continu",
+        description: "Déplacements ponctuels et livraison de colis légers dans la ville."
+      }
+    ];
+
+    let selectedCategory = "Tout";
+
+    function buildCategoryStrip() {
+      const strip = document.getElementById("categoryStrip");
+      strip.innerHTML = CATEGORIES.map((cat) => {
+        const activeClass = cat === selectedCategory ? "cat-pill active" : "cat-pill";
+        return `<button type="button" class="${activeClass}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>`;
+      }).join("");
     }
 
-    function showMsg(text) {
-      const box = document.getElementById("statusBox");
-      box.textContent = text;
-      box.style.display = "block";
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      buildCategoryStrip();
+      renderItems();
     }
 
-    function togglePassword() {
-      const inp = document.getElementById("passwordInput");
-      const btn = document.querySelector(".toggle-pass");
-      if (inp.type === "password") {
-        inp.type = "text";
-        btn.textContent = "Masquer";
-      } else {
-        inp.type = "password";
-        btn.textContent = "Afficher";
-      }
-    }
+    function renderItems() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const typeVal = document.getElementById("typeFilter").value;
+      const container = document.getElementById("itemsContainer");
 
-    function enterGuestMode() {
-      window.location.href = APP_HOME_URL;
-    }
-
-    async function handleEmailLogin(e) {
-      e.preventDefault();
-      if (!document.getElementById("termsCheck").checked) {
-        return showMsg("Veuillez accepter les conditions d'utilisation.");
-      }
-      if (!sb) {
-        return showMsg("Veuillez insérer votre clé anon public Supabase dans le code.");
-      }
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        showMsg("Connexion impossible : " + error.message);
-      } else {
-        window.location.href = APP_HOME_URL;
-      }
-    }
-
-    async function loginWithGoogle() {
-      if (!document.getElementById("termsCheck").checked) {
-        return showMsg("Veuillez accepter les conditions d'utilisation.");
-      }
-      if (!sb) {
-        return showMsg("Veuillez insérer votre clé anon public Supabase dans le code.");
-      }
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: APP_HOME_URL
-        }
+      const filtered = DEMO_ITEMS.filter((item) => {
+        const matchCat = selectedCategory === "Tout" || item.category === selectedCategory;
+        const matchType = !typeVal || item.type === typeVal;
+        const matchText =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.location.toLowerCase().includes(query);
+        return matchCat && matchType && matchText;
       });
-      if (error) {
-        showMsg("Erreur Google : " + error.message);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">Aucun résultat pour cette sélection.</div>`;
+        return;
       }
+
+      container.innerHTML = filtered.map((item) => `
+        <article class="listing-card">
+          <div class="card-visual">
+            <span class="tag-chip">${item.category} • ${item.type}</span>
+            <span class="price-pill">${item.price}</span>
+          </div>
+          <h2 class="listing-title">${item.title}</h2>
+          <p class="listing-desc">${item.description}</p>
+          <div class="listing-footer">
+            <span>${item.location}</span>
+            <button type="button" class="btn-action" onclick="previewItem('${item.title.replace(/'/g, "\\'")}')">Voir détails</button>
+          </div>
+        </article>
+      `).join("");
     }
 
-    function handleForgotPassword(e) {
-      e.preventDefault();
-      showMsg("Contactez l'administrateur CI-YAKOO pour réinitialiser votre mot de passe.");
+    function previewItem(title) {
+      alert("Aperçu UI : " + title);
     }
 
-    function handleSignupHint() {
-      showMsg("Utilisez 'Continuer avec Google' pour créer et connecter votre compte instantanément.");
-    }
-
-    function handleFacebookHint() {
-      showMsg("Connexion Facebook non activée pour le moment ; utilisez Google.");
-    }
+    buildCategoryStrip();
+    renderItems();
   </script>
 </body>
 </html>
