@@ -3,682 +3,466 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jula225 • Connexion & Catégories</title>
+  <title>Jula225 — Petites Annonces en Côte d'Ivoire</title>
+  <!-- مكتبة Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --violet-dark: #2e1065;
+      --violet-main: #5b21b6;
+      --violet-light: #ede9fe;
+      --gold-main: #d97706;
+      --gold-bright: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
     }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: #ffffff;
-      background:
-        radial-gradient(circle at 20% 12%, rgba(192, 132, 252, 0.34), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.24), transparent 42%),
-        linear-gradient(170deg, #2b104c 0%, #3b0764 48%, #18072e 100%);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
 
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    /* ================= 1. صفحة الدخول ================= */
-    .login-stage {
-      min-height: 100vh;
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--violet-dark), var(--violet-main));
+      color: #fff;
+      padding: 16px 20px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .login-panel {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(165deg, rgba(59, 20, 96, 0.92) 0%, rgba(34, 11, 61, 0.96) 100%);
-      border: 1px solid rgba(216, 180, 254, 0.25);
-      border-radius: 26px;
-      padding: 22px 20px;
-      box-shadow: 0 22px 50px rgba(9, 13, 22, 0.65), 0 0 28px rgba(168, 85, 247, 0.22);
-    }
-
-    .login-top {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(46, 16, 101, 0.2);
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.5px; }
+    .logo span { color: var(--gold-bright); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-bright));
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
     }
 
-    .brand-badge {
-      background: rgba(126, 34, 206, 0.45);
-      color: #f3e8ff;
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
+    /* Categories Filter */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 16px;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
     }
-
-    .btn-close-x {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 800;
+    .filter-chip {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
     }
-
-    .login-title {
-      margin: 0 0 6px 0;
-      font-size: 23px;
-      font-weight: 900;
-      color: #ffffff;
+    .filter-chip.active {
+      background: var(--violet-main);
+      color: #fff;
+      border-color: var(--violet-main);
     }
 
-    .login-sub {
-      margin: 0 0 18px 0;
-      font-size: 13.5px;
-      color: #d8b4fe;
+    /* Ads Grid */
+    .container { max-width: 1100px; margin: 18px auto; padding: 0 16px; }
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
     }
 
-    .login-form {
+    .ad-card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
       display: flex;
       flex-direction: column;
-      gap: 11px;
     }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .ad-card.featured {
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
     }
-
-    .jula-input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(216, 180, 254, 0.24);
-      background: rgba(65, 22, 108, 0.72);
-      color: #ffffff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .jula-input::placeholder {
-      color: rgba(233, 213, 255, 0.65);
-    }
-
-    .jula-input:focus {
-      border-color: #d8b4fe;
-      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.22);
-    }
-
-    .eye-btn {
+    .badge-featured {
+      background: var(--gold-bright);
+      color: #1e1b4b;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
       position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
-      color: #e9d5ff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      top: 10px;
+      left: 10px;
+      border-radius: 6px;
     }
+    .ad-img-wrap { position: relative; width: 100%; height: 190px; background: #e2e8f0; }
+    .ad-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
-    .forgot-wrap {
-      text-align: right;
-      margin: 2px 0 4px 0;
-    }
+    .ad-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .ad-cat { font-size: 0.75rem; color: var(--violet-main); font-weight: 700; text-transform: uppercase; }
+    .ad-title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .ad-price { font-size: 1.15rem; font-weight: 800; color: var(--gold-main); }
+    .ad-loc { font-size: 0.85rem; color: var(--muted); }
 
-    .forgot-btn {
-      background: none;
-      border: none;
-      color: #e9d5ff;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .btn-gold-submit {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.32);
-    }
-
-    .signup-hint {
-      text-align: center;
-      font-size: 12.5px;
-      color: #e9d5ff;
-      margin: 14px 0 8px 0;
-    }
-
-    .btn-purple-secondary {
-      width: 100%;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(216, 180, 254, 0.26);
-      background: rgba(76, 29, 149, 0.58);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .or-label {
-      text-align: center;
-      font-size: 12px;
-      color: #d8b4fe;
-      margin: 15px 0 11px 0;
-    }
-
-    .social-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .social-btn {
-      padding: 11px;
-      border-radius: 13px;
-      border: 1px solid rgba(216, 180, 254, 0.24);
-      background: rgba(76, 29, 149, 0.48);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .agree-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #e9d5ff;
-    }
-
-    .agree-line input {
-      width: 18px;
-      height: 18px;
-      accent-color: #facc15;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* ================= 2. صفحة البحث والأقسام ================= */
-    .home-wrap {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 14px 14px 96px 14px;
-    }
-
-    .home-header-card {
-      background: linear-gradient(160deg, rgba(65, 22, 108, 0.88), rgba(34, 11, 61, 0.92));
-      border: 1px solid rgba(216, 180, 254, 0.25);
-      border-radius: 24px;
-      padding: 15px;
-      margin-bottom: 18px;
-      box-shadow: 0 16px 36px rgba(9, 13, 22, 0.45), 0 0 24px rgba(168, 85, 247, 0.18);
-    }
-
-    .home-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .home-title-main {
-      margin: 0 0 10px 0;
-      font-size: 20px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .btn-to-login {
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      background: rgba(126, 34, 206, 0.45);
-      color: #f3e8ff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .section-heading {
-      margin: 0 0 12px 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: #f3e8ff;
-    }
-
-    .grid-cats {
+    /* Action Buttons (Map, WhatsApp, Call) */
+    .ad-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 6px;
+      padding: 10px 14px 14px;
+      border-top: 1px solid #f1f5f9;
     }
-
-    .cat-card {
-      border: 1px solid rgba(216, 180, 254, 0.22);
-      background: linear-gradient(165deg, rgba(65, 22, 108, 0.82), rgba(34, 11, 61, 0.92));
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 12px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(9, 13, 22, 0.35);
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
-    .cat-card:active {
-      transform: scale(0.97);
-    }
-
-    .cat-card.active {
-      border: 2px solid #facc15;
-      background: linear-gradient(165deg, rgba(107, 33, 168, 0.92), rgba(59, 7, 100, 0.96));
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
-    }
-
-    .cat-ring {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(216, 180, 254, 0.45);
-      background: rgba(126, 34, 206, 0.45);
-      display: grid;
-      place-items: center;
-    }
-
-    .cat-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cat-label {
-      font-size: 12px;
-      font-weight: 800;
+    .act-btn {
+      text-decoration: none;
       text-align: center;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .selected-box {
-      background: linear-gradient(165deg, rgba(59, 20, 96, 0.75), rgba(30, 9, 54, 0.85));
-      border: 1px solid rgba(216, 180, 254, 0.22);
-      border-radius: 18px;
-      padding: 12px 14px;
-      font-size: 13px;
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: #e9d5ff;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .selected-pill {
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* شريط سفلي */
-    .bottom-dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(24, 7, 46, 0.95);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
-      border-top: 1px solid rgba(216, 180, 254, 0.22);
-      padding: 8px 12px;
-      z-index: 40;
-    }
-
-    .dock-grid {
-      max-width: 540px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
+      justify-content: center;
       gap: 4px;
     }
+    .btn-map { background: var(--violet-light); color: var(--violet-dark); }
+    .btn-wa { background: #dcfce7; color: #166534; }
+    .btn-call { background: #fef3c7; color: #92400e; }
 
-    .dock-item {
-      background: none;
-      border: none;
-      color: #d8b4fe;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 2px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .dock-add {
-      width: 46px;
-      height: 46px;
-      margin: -18px auto 0 auto;
-      border-radius: 50%;
-      border: 3px solid #220b3d;
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 24px;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.35);
-    }
-
-    /* نافذة تنبيه */
-    .dialog-backdrop {
+    /* Modal Form */
+    .modal {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(9, 6, 18, 0.72);
-      display: none;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
     }
-
-    .dialog-backdrop.open {
-      display: flex;
-    }
-
-    .dialog-card {
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(165deg, #3b1460, #220b3d);
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-header h2 { color: var(--violet-dark); font-size: 1.2rem; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
 
-    .dialog-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 17px;
-      font-weight: 900;
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
     }
-
-    .dialog-card p {
-      margin: 0 0 12px 0;
-      font-size: 13.5px;
-      color: #e9d5ff;
-      line-height: 1.45;
-    }
-
-    .btn-gold-mini {
-      border: none;
-      border-radius: 11px;
-      padding: 8px 14px;
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 12px;
-      font-weight: 900;
+    .gps-row { display: flex; gap: 8px; }
+    .btn-gps {
+      background: var(--violet-light);
+      color: var(--violet-dark);
+      border: 1px solid var(--violet-main);
+      border-radius: 8px;
+      padding: 0 12px;
+      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .submit-btn {
+      width: 100%;
+      background: var(--violet-main);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .status-msg { text-align: center; padding: 30px; color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body>
-  <!-- 1. شاشة الدخول -->
-  <section id="viewLogin" class="screen active">
-    <div class="login-stage">
-      <div class="login-panel">
-        <div class="login-top">
-          <span class="brand-badge">Jula225 • Côte d'Ivoire</span>
-          <button type="button" class="btn-close-x" aria-label="Continuer" onclick="showCategoriesView()">✕</button>
-        </div>
 
-        <h1 class="login-title">Bienvenue sur Jula225</h1>
-        <p class="login-sub">Connectez-vous pour continuer</p>
+  <header>
+    <div class="logo">Jula<span>225</span></div>
+    <button class="btn-gold" onclick="openModal()">+ Publier une annonce</button>
+  </header>
 
-        <form class="login-form" onsubmit="submitJulaLogin(event)">
-          <div class="input-wrap">
-            <input type="text" class="jula-input" placeholder="Nom d'utilisateur ou e-mail" />
-          </div>
+  <div class="filters" id="categoryFilters">
+    <button class="filter-chip active" onclick="filterAds('Tout', this)">Tout</button>
+    <button class="filter-chip" onclick="filterAds('Véhicules', this)">Véhicules</button>
+    <button class="filter-chip" onclick="filterAds('Immobilier', this)">Immobilier</button>
+    <button class="filter-chip" onclick="filterAds('Électronique', this)">Électronique</button>
+    <button class="filter-chip" onclick="filterAds('Maison & Meubles', this)">Maison & Meubles</button>
+    <button class="filter-chip" onclick="filterAds('Mode & Beauté', this)">Mode & Beauté</button>
+    <button class="filter-chip" onclick="filterAds('Emploi & Services', this)">Emploi & Services</button>
+  </div>
 
-          <div class="input-wrap">
-            <input id="julaPass" type="password" class="jula-input" placeholder="Mot de passe" />
-            <button type="button" class="eye-btn" onclick="toggleJulaPass()">Afficher</button>
-          </div>
-
-          <div class="forgot-wrap">
-            <button type="button" class="forgot-btn" onclick="showCategoriesView()">Mot de passe oublié ?</button>
-          </div>
-
-          <button type="submit" class="btn-gold-submit">Se connecter</button>
-        </form>
-
-        <div class="signup-hint">Vous n'avez pas encore de compte ?</div>
-        <button type="button" class="btn-purple-secondary" onclick="showCategoriesView()">Créer un nouveau compte</button>
-
-        <div class="or-label">Ou continuer avec</div>
-
-        <div class="social-pair">
-          <button type="button" class="social-btn" onclick="showCategoriesView()">f Facebook</button>
-          <button type="button" class="social-btn" onclick="showCategoriesView()">G Google</button>
-        </div>
-
-        <div class="agree-line">
-          <label for="julaTerms" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
-          <input id="julaTerms" type="checkbox" checked />
-        </div>
-      </div>
+  <div class="container">
+    <div id="adsContainer" class="ads-grid">
+      <div class="status-msg">Chargement des annonces...</div>
     </div>
-  </section>
+  </div>
 
-  <!-- 2. صفحة البحث والأقسام -->
-  <section id="viewCategories" class="screen">
-    <div class="home-wrap">
-      <header class="home-header-card">
-        <div class="home-bar">
-          <span class="brand-badge">Jula225 • Côte d'Ivoire</span>
-          <button type="button" class="btn-to-login" onclick="showLoginView()">Page connexion</button>
+  <!-- Modal Publication -->
+  <div class="modal" id="publishModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Nouvelle annonce</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="adForm" onsubmit="submitAd(event)">
+        <div class="form-group">
+          <label>Titre de l'annonce *</label>
+          <input type="text" id="title" placeholder="Ex: Toyota Corolla 2018 propre" required />
         </div>
-        <h2 class="home-title-main">Explorer les catégories</h2>
-        <input
-          id="julaSearch"
-          type="text"
-          class="jula-input"
-          placeholder="Rechercher une catégorie..."
-          oninput="renderJulaCats()"
-        />
-      </header>
 
-      <h3 class="section-heading">Catégories</h3>
-      <section id="julaCatsGrid" class="grid-cats"></section>
+        <div class="form-group">
+          <label>Catégorie *</label>
+          <select id="category" required>
+            <option value="Véhicules">Véhicules</option>
+            <option value="Immobilier">Immobilier</option>
+            <option value="Électronique">Électronique</option>
+            <option value="Maison & Meubles">Maison & Meubles</option>
+            <option value="Mode & Beauté">Mode & Beauté</option>
+            <option value="Emploi & Services">Emploi & Services</option>
+          </select>
+        </div>
 
-      <div class="selected-box">
-        <span>Catégorie sélectionnée</span>
-        <span id="julaSelectedCat" class="selected-pill">Tous</span>
-      </div>
-    </div>
+        <div class="form-group">
+          <label>Prix (FCFA) *</label>
+          <input type="number" id="price" placeholder="Ex: 4500000" required />
+        </div>
 
-    <nav class="bottom-dock" aria-label="Navigation">
-      <div class="dock-grid">
-        <button type="button" class="dock-item" onclick="resetJulaView()">
-          <span>●</span>
-          <span>Accueil</span>
-        </button>
-        <button type="button" class="dock-item" onclick="pickJulaCat('Immobilier & Locations')">
-          <span>◎</span>
-          <span>Immobilier</span>
-        </button>
-        <button type="button" class="dock-add" aria-label="Ajouter" onclick="openJulaDialog('Jula225', 'La prochaine étape permettra d\'ajouter et enregistrer vos annonces.')">+</button>
-        <button type="button" class="dock-item" onclick="pickJulaCat('Voitures')">
-          <span>◇</span>
-          <span>Voitures</span>
-        </button>
-        <button type="button" class="dock-item" onclick="pickJulaCat('Autres services')">
-          <span>☰</span>
-          <span>Services</span>
-        </button>
-      </div>
-    </nav>
-  </section>
+        <div class="form-group">
+          <label>Ville / Commune *</label>
+          <div class="gps-row">
+            <input type="text" id="city_commune" placeholder="Ex: Abidjan, Cocody Angré" required />
+            <button type="button" class="btn-gps" onclick="getGPS()">📍 GPS</button>
+          </div>
+          <small id="gpsStatus" style="color: #166534; font-size: 0.78rem;"></small>
+        </div>
 
-  <!-- نافذة تنبيه -->
-  <div id="julaDialog" class="dialog-backdrop" onclick="closeJulaDialog(event)">
-    <div class="dialog-card" onclick="event.stopPropagation()">
-      <h3 id="julaDialogTitle"></h3>
-      <p id="julaDialogBody"></p>
-      <div style="text-align:right;">
-        <button type="button" class="btn-gold-mini" onclick="closeJulaDialog()">Fermer</button>
-      </div>
+        <div class="form-group">
+          <label>Téléphone / WhatsApp (Côte d'Ivoire) *</label>
+          <input type="tel" id="phone" placeholder="Ex: +2250700000000" required />
+        </div>
+
+        <div class="form-group">
+          <label>Photo du produit</label>
+          <input type="file" id="imageFile" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="description" rows="2" placeholder="État, détails supplémentaires..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Publier maintenant</button>
+      </form>
     </div>
   </div>
 
   <script>
-    const JULA_CATEGORIES = [
-      {
-        name: "Tous",
-        img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Immobilier & Locations",
-        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Voitures",
-        img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Location voitures",
-        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Emplois",
-        img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Articles & Alimentation",
-        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Autres services",
-        img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=300&q=70"
+    // 1. إعداد الاتصال بـ Supabase
+    const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
+    const SUPABASE_ANON_KEY = "VOTRE_CLE_ANON_PUBLIC_ICI";
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentLat = null;
+    let currentLng = null;
+    let selectedCategory = "Tout";
+
+    // 2. جلب وعرض الإعلانات من Supabase
+    async function loadAds() {
+      const container = document.getElementById("adsContainer");
+      container.innerHTML = '<div class="status-msg">Chargement des annonces...</div>';
+
+      let query = sb
+        .from("ads")
+        .select("*")
+        .order("is_featured", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (selectedCategory !== "Tout") {
+        query = query.eq("category", selectedCategory);
       }
-    ];
 
-    let selectedJulaCategory = "Tous";
+      const { data, error } = await query;
 
-    function showCategoriesView() {
-      document.getElementById("viewLogin").classList.remove("active");
-      document.getElementById("viewCategories").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function showLoginView() {
-      document.getElementById("viewCategories").classList.remove("active");
-      document.getElementById("viewLogin").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function submitJulaLogin(e) {
-      e.preventDefault();
-      showCategoriesView();
-    }
-
-    function toggleJulaPass() {
-      const inp = document.getElementById("julaPass");
-      const btn = document.querySelector(".eye-btn");
-      if (inp.type === "password") {
-        inp.type = "text";
-        btn.textContent = "Masquer";
-      } else {
-        inp.type = "password";
-        btn.textContent = "Afficher";
-      }
-    }
-
-    function renderJulaCats() {
-      const q = document.getElementById("julaSearch").value.trim().toLowerCase();
-      const grid = document.getElementById("julaCatsGrid");
-      const items = JULA_CATEGORIES.filter((c) => !q || c.name.toLowerCase().includes(q));
-
-      if (!items.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#e9d5ff;font-size:13.5px;font-weight:700;padding:14px;">Aucune catégorie correspondante.</div>`;
+      if (error) {
+        container.innerHTML = `<div class="status-msg">Erreur: ${error.message}</div>`;
         return;
       }
 
-      grid.innerHTML = items.map((c) => {
-        const cls = c.name === selectedJulaCategory ? "cat-card active" : "cat-card";
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="status-msg">Aucune annonce dans cette catégorie pour le moment.</div>';
+        return;
+      }
+
+      container.innerHTML = data.map(ad => {
+        const cleanPhone = ad.phone.replace(/\s+/g, '');
+        const waPhone = cleanPhone.replace('+', '');
+        const waText = encodeURIComponent(`Bonjour, je suis intéressé par votre annonce "${ad.title}" sur Jula225.`);
+        
+        // رابط الخريطة (إحداثيات GPS دقيقة أو بحث باسم الحي)
+        const mapUrl = (ad.latitude && ad.longitude)
+          ? `https://www.google.com/maps?q=${ad.latitude},${ad.longitude}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad.city_commune + ', Côte d\'Ivoire')}`;
+
+        const imgSrc = ad.image_url || "https://placehold.co/600x400/ede9fe/5b21b6?text=Jula225";
+
         return `
-          <button type="button" class="${cls}" onclick="pickJulaCat('${c.name.replace(/'/g, "\\'")}')">
-            <span class="cat-ring">
-              <img src="${c.img}" alt="${c.name}" onerror="this.style.display='none'" />
-            </span>
-            <span class="cat-label">${c.name}</span>
-          </button>
+          <div class="ad-card ${ad.is_featured ? 'featured' : ''}">
+            <div class="ad-img-wrap">
+              ${ad.is_featured ? '<span class="badge-featured">★ EN VEDETTE</span>' : ''}
+              <img src="${imgSrc}" alt="${ad.title}" loading="lazy" />
+            </div>
+            <div class="ad-body">
+              <div class="ad-cat">${ad.category}</div>
+              <div class="ad-title">${ad.title}</div>
+              <div class="ad-price">${Number(ad.price).toLocaleString('fr-FR')} FCFA</div>
+              <div class="ad-loc">📍 ${ad.city_commune}</div>
+            </div>
+            <div class="ad-actions">
+              <a href="${mapUrl}" target="_blank" class="act-btn btn-map">📍 Position</a>
+              <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" class="act-btn btn-wa">💬 WhatsApp</a>
+              <a href="tel:${cleanPhone}" class="act-btn btn-call">📞 Appeler</a>
+            </div>
+          </div>
         `;
       }).join("");
     }
 
-    function pickJulaCat(name) {
-      selectedJulaCategory = name;
-      document.getElementById("julaSelectedCat").textContent = name;
-      renderJulaCats();
+    // 3. فلترة الأقسام
+    function filterAds(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      loadAds();
     }
 
-    function resetJulaView() {
-      document.getElementById("julaSearch").value = "";
-      pickJulaCat("Tous");
+    // 4. التقاط إحداثيات GPS
+    function getGPS() {
+      const status = document.getElementById("gpsStatus");
+      if (!navigator.geolocation) {
+        status.textContent = "GPS non supporté par ce navigateur.";
+        return;
+      }
+      status.textContent = "Localisation en cours...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          currentLat = pos.coords.latitude;
+          currentLng = pos.coords.longitude;
+          status.textContent = "✓ Position GPS enregistrée avec succès !";
+        },
+        () => {
+          status.textContent = "Autorisation GPS refusée. Le nom du quartier sera utilisé.";
+        }
+      );
     }
 
-    function openJulaDialog(title, body) {
-      document.getElementById("julaDialogTitle").textContent = title;
-      document.getElementById("julaDialogBody").textContent = body;
-      document.getElementById("julaDialog").classList.add("open");
+    // 5. ضغط الصورة تلقائياً قبل الرفع (لحماية مساحة 1GB المجانية)
+    function compressImage(file, maxWidth = 800, quality = 0.75) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => resolve(blob), "image/webp", quality);
+          };
+        };
+      });
     }
 
-    function closeJulaDialog(e) {
-      if (!e || e.target.id === "julaDialog") {
-        document.getElementById("julaDialog").classList.remove("open");
+    // 6. إرسال الإعلان الجديد إلى Supabase
+    async function submitAd(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Publication en cours...";
+
+      try {
+        let imageUrl = null;
+        const fileInput = document.getElementById("imageFile");
+
+        if (fileInput.files.length > 0) {
+          const compressedBlob = await compressImage(fileInput.files[0]);
+          const fileName = `${Date.now()}_${Math.random().toString(36).slice(2)}.webp`;
+
+          const { error: uploadError } = await sb.storage
+            .from("ads-images")
+            .upload(fileName, compressedBlob, { contentType: "image/webp" });
+
+          if (uploadError) throw uploadError;
+
+          const { data: publicUrlData } = sb.storage
+            .from("ads-images")
+            .getPublicUrl(fileName);
+
+          imageUrl = publicUrlData.publicUrl;
+        }
+
+        const newAd = {
+          title: document.getElementById("title").value.trim(),
+          category: document.getElementById("category").value,
+          price: parseInt(document.getElementById("price").value, 10),
+          city_commune: document.getElementById("city_commune").value.trim(),
+          latitude: currentLat,
+          longitude: currentLng,
+          phone: document.getElementById("phone").value.trim(),
+          description: document.getElementById("description").value.trim(),
+          image_url: imageUrl
+        };
+
+        const { error: insertError } = await sb.from("ads").insert([newAd]);
+        if (insertError) throw insertError;
+
+        document.getElementById("adForm").reset();
+        currentLat = null;
+        currentLng = null;
+        document.getElementById("gpsStatus").textContent = "";
+        closeModal();
+        loadAds();
+      } catch (err) {
+        alert("Erreur lors de la publication : " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publier maintenant";
       }
     }
 
-    renderJulaCats();
+    function openModal() { document.getElementById("publishModal").classList.add("open"); }
+    function closeModal() { document.getElementById("publishModal").classList.remove("open"); }
+
+    // تشغيل تحميل الإعلانات عند فتح الصفحة
+    loadAds();
   </script>
 </body>
 </html>
