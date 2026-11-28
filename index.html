@@ -3,682 +3,426 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jula225 • Connexion & Catégories</title>
+  <title>Jula225 — Connexion & Inscription</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root {
+      --bg-top: #3b1c6e;
+      --bg-bottom: #180833;
+      --card-bg: rgba(34, 14, 68, 0.85);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --input-bg: rgba(65, 36, 115, 0.65);
+      --input-border: rgba(255, 255, 255, 0.16);
+      --pill-bg: #5828a8;
+      --gold: #facc15;
+      --gold-hover: #eab308;
+      --btn-purple: #48218c;
+      --text-main: #ffffff;
+      --text-muted: #cbbbe6;
+    }
+
     * {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
-      color: #ffffff;
-      background:
-        radial-gradient(circle at 20% 12%, rgba(192, 132, 252, 0.34), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.24), transparent 42%),
-        linear-gradient(170deg, #2b104c 0%, #3b0764 48%, #18072e 100%);
-    }
-
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    /* ================= 1. صفحة الدخول ================= */
-    .login-stage {
-      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, #240d4a 55%, var(--bg-bottom) 100%);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px 16px;
     }
 
-    .login-panel {
+    .auth-card {
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(165deg, rgba(59, 20, 96, 0.92) 0%, rgba(34, 11, 61, 0.96) 100%);
-      border: 1px solid rgba(216, 180, 254, 0.25);
+      max-width: 410px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 26px;
-      padding: 22px 20px;
-      box-shadow: 0 22px 50px rgba(9, 13, 22, 0.65), 0 0 28px rgba(168, 85, 247, 0.22);
+      padding: 24px 20px 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
     }
 
-    .login-top {
+    .card-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 20px;
     }
 
-    .brand-badge {
-      background: rgba(126, 34, 206, 0.45);
-      color: #f3e8ff;
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      padding: 6px 12px;
+    .brand-pill {
+      background: var(--pill-bg);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
+      letter-spacing: 0.2px;
     }
 
-    .btn-close-x {
+    .close-circle {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .login-title {
-      margin: 0 0 6px 0;
-      font-size: 23px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .login-sub {
-      margin: 0 0 18px 0;
-      font-size: 13.5px;
-      color: #d8b4fe;
-    }
-
-    .login-form {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 1.2rem;
       display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .jula-input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(216, 180, 254, 0.24);
-      background: rgba(65, 22, 108, 0.72);
-      color: #ffffff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .jula-input::placeholder {
-      color: rgba(233, 213, 255, 0.65);
-    }
-
-    .jula-input:focus {
-      border-color: #d8b4fe;
-      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.22);
-    }
-
-    .eye-btn {
-      position: absolute;
-      right: 12px;
-      background: none;
-      border: none;
-      color: #e9d5ff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .forgot-wrap {
-      text-align: right;
-      margin: 2px 0 4px 0;
-    }
-
-    .forgot-btn {
-      background: none;
-      border: none;
-      color: #e9d5ff;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .btn-gold-submit {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.32);
-    }
-
-    .signup-hint {
-      text-align: center;
-      font-size: 12.5px;
-      color: #e9d5ff;
-      margin: 14px 0 8px 0;
-    }
-
-    .btn-purple-secondary {
-      width: 100%;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(216, 180, 254, 0.26);
-      background: rgba(76, 29, 149, 0.58);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .or-label {
-      text-align: center;
-      font-size: 12px;
-      color: #d8b4fe;
-      margin: 15px 0 11px 0;
-    }
-
-    .social-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .social-btn {
-      padding: 11px;
-      border-radius: 13px;
-      border: 1px solid rgba(216, 180, 254, 0.24);
-      background: rgba(76, 29, 149, 0.48);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .agree-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #e9d5ff;
-    }
-
-    .agree-line input {
-      width: 18px;
-      height: 18px;
-      accent-color: #facc15;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* ================= 2. صفحة البحث والأقسام ================= */
-    .home-wrap {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 14px 14px 96px 14px;
-    }
-
-    .home-header-card {
-      background: linear-gradient(160deg, rgba(65, 22, 108, 0.88), rgba(34, 11, 61, 0.92));
-      border: 1px solid rgba(216, 180, 254, 0.25);
-      border-radius: 24px;
-      padding: 15px;
-      margin-bottom: 18px;
-      box-shadow: 0 16px 36px rgba(9, 13, 22, 0.45), 0 0 24px rgba(168, 85, 247, 0.18);
-    }
-
-    .home-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .home-title-main {
-      margin: 0 0 10px 0;
-      font-size: 20px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .btn-to-login {
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      background: rgba(126, 34, 206, 0.45);
-      color: #f3e8ff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .section-heading {
-      margin: 0 0 12px 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: #f3e8ff;
-    }
-
-    .grid-cats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .cat-card {
-      border: 1px solid rgba(216, 180, 254, 0.22);
-      background: linear-gradient(165deg, rgba(65, 22, 108, 0.82), rgba(34, 11, 61, 0.92));
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 12px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(9, 13, 22, 0.35);
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
-    .cat-card:active {
-      transform: scale(0.97);
-    }
-
-    .cat-card.active {
-      border: 2px solid #facc15;
-      background: linear-gradient(165deg, rgba(107, 33, 168, 0.92), rgba(59, 7, 100, 0.96));
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
-    }
-
-    .cat-ring {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(216, 180, 254, 0.45);
-      background: rgba(126, 34, 206, 0.45);
-      display: grid;
-      place-items: center;
-    }
-
-    .cat-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cat-label {
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .selected-box {
-      background: linear-gradient(165deg, rgba(59, 20, 96, 0.75), rgba(30, 9, 54, 0.85));
-      border: 1px solid rgba(216, 180, 254, 0.22);
-      border-radius: 18px;
-      padding: 12px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #e9d5ff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .selected-pill {
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* شريط سفلي */
-    .bottom-dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(24, 7, 46, 0.95);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
-      border-top: 1px solid rgba(216, 180, 254, 0.22);
-      padding: 8px 12px;
-      z-index: 40;
-    }
-
-    .dock-grid {
-      max-width: 540px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      gap: 4px;
-    }
-
-    .dock-item {
-      background: none;
-      border: none;
-      color: #d8b4fe;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 2px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .dock-add {
-      width: 46px;
-      height: 46px;
-      margin: -18px auto 0 auto;
-      border-radius: 50%;
-      border: 3px solid #220b3d;
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 24px;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.35);
-    }
-
-    /* نافذة تنبيه */
-    .dialog-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 6, 18, 0.72);
-      display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .dialog-backdrop.open {
-      display: flex;
-    }
-
-    .dialog-card {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(165deg, #3b1460, #220b3d);
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-    }
-
-    .dialog-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 17px;
-      font-weight: 900;
-    }
-
-    .dialog-card p {
-      margin: 0 0 12px 0;
-      font-size: 13.5px;
-      color: #e9d5ff;
-      line-height: 1.45;
-    }
-
-    .btn-gold-mini {
-      border: none;
-      border-radius: 11px;
-      padding: 8px 14px;
-      background: linear-gradient(135deg, #fde047, #facc15);
-      color: #18072e;
-      font-size: 12px;
-      font-weight: 900;
       cursor: pointer;
+      text-decoration: none;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .field-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-input::placeholder {
+      color: #b5a3d4;
+    }
+
+    .field-input:focus {
+      border-color: var(--gold);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #e9d5ff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .forgot-row {
+      text-align: right;
+      margin: 4px 0 18px;
+    }
+
+    .forgot-link {
+      color: #e9d5ff;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      width: 100%;
+      background: var(--gold);
+      color: #1e0a3c;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.28);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .switch-text {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 18px 0 12px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--btn-purple);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .terms-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .terms-checkbox {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .status-error {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .status-success {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <!-- 1. شاشة الدخول -->
-  <section id="viewLogin" class="screen active">
-    <div class="login-stage">
-      <div class="login-panel">
-        <div class="login-top">
-          <span class="brand-badge">Jula225 • Côte d'Ivoire</span>
-          <button type="button" class="btn-close-x" aria-label="Continuer" onclick="showCategoriesView()">✕</button>
-        </div>
 
-        <h1 class="login-title">Bienvenue sur Jula225</h1>
-        <p class="login-sub">Connectez-vous pour continuer</p>
-
-        <form class="login-form" onsubmit="submitJulaLogin(event)">
-          <div class="input-wrap">
-            <input type="text" class="jula-input" placeholder="Nom d'utilisateur ou e-mail" />
-          </div>
-
-          <div class="input-wrap">
-            <input id="julaPass" type="password" class="jula-input" placeholder="Mot de passe" />
-            <button type="button" class="eye-btn" onclick="toggleJulaPass()">Afficher</button>
-          </div>
-
-          <div class="forgot-wrap">
-            <button type="button" class="forgot-btn" onclick="showCategoriesView()">Mot de passe oublié ?</button>
-          </div>
-
-          <button type="submit" class="btn-gold-submit">Se connecter</button>
-        </form>
-
-        <div class="signup-hint">Vous n'avez pas encore de compte ?</div>
-        <button type="button" class="btn-purple-secondary" onclick="showCategoriesView()">Créer un nouveau compte</button>
-
-        <div class="or-label">Ou continuer avec</div>
-
-        <div class="social-pair">
-          <button type="button" class="social-btn" onclick="showCategoriesView()">f Facebook</button>
-          <button type="button" class="social-btn" onclick="showCategoriesView()">G Google</button>
-        </div>
-
-        <div class="agree-line">
-          <label for="julaTerms" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
-          <input id="julaTerms" type="checkbox" checked />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. صفحة البحث والأقسام -->
-  <section id="viewCategories" class="screen">
-    <div class="home-wrap">
-      <header class="home-header-card">
-        <div class="home-bar">
-          <span class="brand-badge">Jula225 • Côte d'Ivoire</span>
-          <button type="button" class="btn-to-login" onclick="showLoginView()">Page connexion</button>
-        </div>
-        <h2 class="home-title-main">Explorer les catégories</h2>
-        <input
-          id="julaSearch"
-          type="text"
-          class="jula-input"
-          placeholder="Rechercher une catégorie..."
-          oninput="renderJulaCats()"
-        />
-      </header>
-
-      <h3 class="section-heading">Catégories</h3>
-      <section id="julaCatsGrid" class="grid-cats"></section>
-
-      <div class="selected-box">
-        <span>Catégorie sélectionnée</span>
-        <span id="julaSelectedCat" class="selected-pill">Tous</span>
-      </div>
+  <div class="auth-card">
+    <div class="card-top">
+      <div class="brand-pill">Jula225 • Côte d'Ivoire</div>
+      <a href="index.html" class="close-circle" title="Fermer">&times;</a>
     </div>
 
-    <nav class="bottom-dock" aria-label="Navigation">
-      <div class="dock-grid">
-        <button type="button" class="dock-item" onclick="resetJulaView()">
-          <span>●</span>
-          <span>Accueil</span>
-        </button>
-        <button type="button" class="dock-item" onclick="pickJulaCat('Immobilier & Locations')">
-          <span>◎</span>
-          <span>Immobilier</span>
-        </button>
-        <button type="button" class="dock-add" aria-label="Ajouter" onclick="openJulaDialog('Jula225', 'La prochaine étape permettra d\'ajouter et enregistrer vos annonces.')">+</button>
-        <button type="button" class="dock-item" onclick="pickJulaCat('Voitures')">
-          <span>◇</span>
-          <span>Voitures</span>
-        </button>
-        <button type="button" class="dock-item" onclick="pickJulaCat('Autres services')">
-          <span>☰</span>
-          <span>Services</span>
-        </button>
-      </div>
-    </nav>
-  </section>
+    <h1 id="formTitle">Bienvenue sur Jula225</h1>
+    <p class="subtitle" id="formSubtitle">Connectez-vous pour continuer</p>
 
-  <!-- نافذة تنبيه -->
-  <div id="julaDialog" class="dialog-backdrop" onclick="closeJulaDialog(event)">
-    <div class="dialog-card" onclick="event.stopPropagation()">
-      <h3 id="julaDialogTitle"></h3>
-      <p id="julaDialogBody"></p>
-      <div style="text-align:right;">
-        <button type="button" class="btn-gold-mini" onclick="closeJulaDialog()">Fermer</button>
+    <div id="statusBanner" class="status-banner"></div>
+
+    <form id="authForm" onsubmit="handleAuth(event)">
+      <!-- حقول إضافية تظهر فقط عند إنشاء حساب جديد -->
+      <div id="registerFields" class="hidden">
+        <div class="field-wrap">
+          <input type="text" id="fullName" class="field-input" placeholder="Nom complet ou boutique" />
+        </div>
+        <div class="field-wrap">
+          <input type="tel" id="phone" class="field-input" placeholder="Téléphone (ex: +2250700000000)" />
+        </div>
       </div>
+
+      <!-- البريد الإلكتروني -->
+      <div class="field-wrap">
+        <input type="email" id="email" class="field-input" placeholder="Adresse e-mail" required />
+      </div>
+
+      <!-- كلمة المرور + زر Afficher -->
+      <div class="field-wrap">
+        <input type="password" id="password" class="field-input" placeholder="Mot de passe" required minlength="6" />
+        <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">Afficher</button>
+      </div>
+
+      <div class="forgot-row" id="forgotRow">
+        <span class="forgot-link" onclick="resetPassword()">Mot de passe oublié ?</span>
+      </div>
+
+      <button type="submit" class="btn-gold" id="mainSubmitBtn">Se connecter</button>
+    </form>
+
+    <p class="switch-text" id="switchPrompt">Vous n'avez pas encore de compte ?</p>
+    <button type="button" class="btn-secondary" id="switchModeBtn" onclick="toggleAuthMode()">
+      Créer un nouveau compte
+    </button>
+
+    <div class="terms-row">
+      <span>Conditions d'utilisation & Politique de confidentialité</span>
+      <input type="checkbox" id="termsCheck" class="terms-checkbox" checked required />
     </div>
   </div>
 
   <script>
-    const JULA_CATEGORIES = [
-      {
-        name: "Tous",
-        img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Immobilier & Locations",
-        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Voitures",
-        img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Location voitures",
-        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Emplois",
-        img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Articles & Alimentation",
-        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=70"
-      },
-      {
-        name: "Autres services",
-        img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=300&q=70"
-      }
-    ];
+    // ضع مفتاح anon public الخاص بمشروعك هنا
+    const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
+    const SUPABASE_ANON_KEY = "VOTRE_CLE_ANON_PUBLIC_ICI";
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let selectedJulaCategory = "Tous";
+    let isRegisterMode = false;
 
-    function showCategoriesView() {
-      document.getElementById("viewLogin").classList.remove("active");
-      document.getElementById("viewCategories").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function showLoginView() {
-      document.getElementById("viewCategories").classList.remove("active");
-      document.getElementById("viewLogin").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function submitJulaLogin(e) {
-      e.preventDefault();
-      showCategoriesView();
-    }
-
-    function toggleJulaPass() {
-      const inp = document.getElementById("julaPass");
-      const btn = document.querySelector(".eye-btn");
-      if (inp.type === "password") {
-        inp.type = "text";
+    function togglePassword() {
+      const passInput = document.getElementById("password");
+      const btn = document.getElementById("togglePassBtn");
+      if (passInput.type === "password") {
+        passInput.type = "text";
         btn.textContent = "Masquer";
       } else {
-        inp.type = "password";
+        passInput.type = "password";
         btn.textContent = "Afficher";
       }
     }
 
-    function renderJulaCats() {
-      const q = document.getElementById("julaSearch").value.trim().toLowerCase();
-      const grid = document.getElementById("julaCatsGrid");
-      const items = JULA_CATEGORIES.filter((c) => !q || c.name.toLowerCase().includes(q));
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      hideStatus();
 
-      if (!items.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#e9d5ff;font-size:13.5px;font-weight:700;padding:14px;">Aucune catégorie correspondante.</div>`;
+      const registerFields = document.getElementById("registerFields");
+      const title = document.getElementById("formTitle");
+      const subtitle = document.getElementById("formSubtitle");
+      const mainBtn = document.getElementById("mainSubmitBtn");
+      const switchPrompt = document.getElementById("switchPrompt");
+      const switchBtn = document.getElementById("switchModeBtn");
+      const forgotRow = document.getElementById("forgotRow");
+
+      if (isRegisterMode) {
+        registerFields.classList.remove("hidden");
+        document.getElementById("fullName").required = true;
+        document.getElementById("phone").required = true;
+        title.textContent = "Créer un compte";
+        subtitle.textContent = "Rejoignez Jula225 gratuitement";
+        mainBtn.textContent = "S'inscrire maintenant";
+        switchPrompt.textContent = "Vous avez déjà un compte ?";
+        switchBtn.textContent = "Se connecter";
+        forgotRow.classList.add("hidden");
+      } else {
+        registerFields.classList.add("hidden");
+        document.getElementById("fullName").required = false;
+        document.getElementById("phone").required = false;
+        title.textContent = "Bienvenue sur Jula225";
+        subtitle.textContent = "Connectez-vous pour continuer";
+        mainBtn.textContent = "Se connecter";
+        switchPrompt.textContent = "Vous n'avez pas encore de compte ?";
+        switchBtn.textContent = "Créer un nouveau compte";
+        forgotRow.classList.remove("hidden");
+      }
+    }
+
+    function showStatus(message, type) {
+      const banner = document.getElementById("statusBanner");
+      banner.textContent = message;
+      banner.className = `status-banner ${type === 'error' ? 'status-error' : 'status-success'}`;
+      banner.style.display = "block";
+    }
+
+    function hideStatus() {
+      document.getElementById("statusBanner").style.display = "none";
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      hideStatus();
+
+      if (!document.getElementById("termsCheck").checked) {
+        showStatus("Veuillez accepter les conditions d'utilisation.", "error");
         return;
       }
 
-      grid.innerHTML = items.map((c) => {
-        const cls = c.name === selectedJulaCategory ? "cat-card active" : "cat-card";
-        return `
-          <button type="button" class="${cls}" onclick="pickJulaCat('${c.name.replace(/'/g, "\\'")}')">
-            <span class="cat-ring">
-              <img src="${c.img}" alt="${c.name}" onerror="this.style.display='none'" />
-            </span>
-            <span class="cat-label">${c.name}</span>
-          </button>
-        `;
-      }).join("");
-    }
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const btn = document.getElementById("mainSubmitBtn");
+      btn.disabled = true;
 
-    function pickJulaCat(name) {
-      selectedJulaCategory = name;
-      document.getElementById("julaSelectedCat").textContent = name;
-      renderJulaCats();
-    }
+      try {
+        if (isRegisterMode) {
+          const fullName = document.getElementById("fullName").value.trim();
+          const phone = document.getElementById("phone").value.trim();
 
-    function resetJulaView() {
-      document.getElementById("julaSearch").value = "";
-      pickJulaCat("Tous");
-    }
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { full_name: fullName, phone: phone }
+            }
+          });
 
-    function openJulaDialog(title, body) {
-      document.getElementById("julaDialogTitle").textContent = title;
-      document.getElementById("julaDialogBody").textContent = body;
-      document.getElementById("julaDialog").classList.add("open");
-    }
+          if (error) throw error;
 
-    function closeJulaDialog(e) {
-      if (!e || e.target.id === "julaDialog") {
-        document.getElementById("julaDialog").classList.remove("open");
+          // حفظ البيانات في جدول profiles إذا تم إنشاء المستخدم
+          if (data.user) {
+            await sb.from("profiles").upsert({
+              id: data.user.id,
+              full_name: fullName,
+              phone: phone
+            });
+          }
+
+          if (data.session) {
+            showStatus("Compte créé avec succès ! Redirection...", "success");
+            setTimeout(() => { window.location.href = "index.html"; }, 1200);
+          } else {
+            showStatus("Compte créé ! Vérifiez votre boîte e-mail pour confirmer votre inscription.", "success");
+          }
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+
+          showStatus("Connexion réussie ! Redirection...", "success");
+          setTimeout(() => { window.location.href = "index.html"; }, 1000);
+        }
+      } catch (err) {
+        showStatus(err.message, "error");
+      } finally {
+        btn.disabled = false;
       }
     }
 
-    renderJulaCats();
+    async function resetPassword() {
+      const email = document.getElementById("email").value.trim();
+      if (!email) {
+        showStatus("Entrez d'abord votre adresse e-mail ci-dessus.", "error");
+        return;
+      }
+      const { error } = await sb.auth.resetPasswordForEmail(email);
+      if (error) {
+        showStatus(error.message, "error");
+      } else {
+        showStatus("Un lien de réinitialisation a été envoyé à votre e-mail.", "success");
+      }
+    }
   </script>
 </body>
 </html>
