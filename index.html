@@ -3,21 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI-YAKOO • Marché local</title>
+  <title>CI-YAKOO • Connexion</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg-grad-start: #5b21b6;
-      --bg-grad-end: #7c3aed;
-      --card-bg: #ffffff;
-      --text-dark: #111827;
-      --text-muted: #4b5563;
-      --accent-yellow: #facc15;
-      --accent-red: #e11d48;
-      --accent-green: #16a34a;
-      --accent-purple-soft: #ede9fe;
-    }
-
     * {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -26,595 +14,373 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(160deg, var(--bg-grad-start), var(--bg-grad-end));
+      background:
+        radial-gradient(circle at 18% 15%, rgba(192, 132, 252, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22), transparent 40%),
+        linear-gradient(155deg, #1e0b36 0%, #3b0764 48%, #581c87 100%);
       color: #ffffff;
-      padding: 14px;
-    }
-
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .ci-header {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      margin-bottom: 14px;
-    }
-
-    .ci-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .ci-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--accent-yellow);
-      color: var(--text-dark);
-      font-weight: 900;
-      font-size: 20px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .ci-brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .ci-brand-sub {
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    .ci-user-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(17, 24, 39, 0.52);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
-      max-width: 100%;
-    }
-
-    .ci-user-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      flex-shrink: 0;
-    }
-
-    .ci-user-email {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .ci-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-publish {
-      background: var(--accent-yellow);
-      color: var(--text-dark);
-    }
-
-    .btn-logout {
-      background: var(--accent-red);
-      color: #ffffff;
-    }
-
-    .btn-google {
-      background: #ffffff;
-      color: var(--text-dark);
-    }
-
-    .btn-whatsapp {
-      display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 18px;
+    }
+
+    .auth-screen {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--accent-green);
-      color: #ffffff;
-      font-size: 13.5px;
+      max-width: 420px;
+      background: rgba(25, 9, 46, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(216, 180, 254, 0.25);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(10, 3, 22, 0.65), 0 0 30px rgba(168, 85, 247, 0.22);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
       font-weight: 700;
-      text-decoration: none;
-      margin-top: 8px;
-    }
-
-    .filter-box {
-      background: var(--card-bg);
-      color: var(--text-dark);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-      display: grid;
-      gap: 10px;
-    }
-
-    .input, .select, .textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid #d1d5db;
-      font-size: 14px;
-      color: var(--text-dark);
-      background: #ffffff;
-      outline: none;
-    }
-
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--bg-grad-end);
-    }
-
-    .alert {
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      display: none;
-      word-break: break-word;
-    }
-
-    .alert-success {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .alert-error {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .ad-card {
-      background: var(--card-bg);
-      color: var(--text-dark);
-      border-radius: 18px;
-      padding: 13px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-    }
-
-    .ad-img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      border-radius: 13px;
-      display: block;
-      margin-bottom: 10px;
-      background: #f3f4f6;
-    }
-
-    .ad-price {
-      display: inline-block;
-      background: var(--accent-purple-soft);
-      color: var(--bg-grad-start);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 5px 11px;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      padding: 6px 12px;
       border-radius: 999px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-title {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffffff 0%, #f3e8ff 55%, #d8b4fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px 0;
+      font-size: 14px;
+      color: #d8b4fe;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-glow {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      background: rgba(46, 16, 101, 0.55);
+      color: #ffffff;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-glow::placeholder {
+      color: rgba(233, 213, 255, 0.6);
+    }
+
+    .input-glow:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.25);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #e9d5ff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .forgot-link {
+      align-self: flex-end;
+      color: #e9d5ff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      color: #1e0b36;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.32);
+    }
+
+    .helper-center {
+      text-align: center;
+      font-size: 13px;
+      color: #e9d5ff;
+      margin-top: 14px;
       margin-bottom: 8px;
     }
 
-    .ad-title {
-      margin: 0 0 6px 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-dark);
-    }
-
-    .ad-desc {
-      margin: 0 0 8px 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .ad-meta {
-      font-size: 12px;
-      color: #6b7280;
-      font-weight: 600;
-    }
-
-    .ads-grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
+    .btn-purple-outline {
       width: 100%;
-      max-width: 460px;
-      background: #ffffff;
-      color: var(--text-dark);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      background: rgba(126, 34, 206, 0.35);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .divider-text {
+      text-align: center;
+      font-size: 12.5px;
+      color: #d8b4fe;
+      margin: 16px 0 12px 0;
+    }
+
+    .social-grid {
       display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .modal-title {
-      margin: 0 0 4px 0;
-      font-size: 17px;
+    .social-btn {
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      background: rgba(59, 7, 100, 0.65);
+      color: #ffffff;
+      font-size: 13.5px;
       font-weight: 800;
-    }
-
-    .modal-actions {
+      cursor: pointer;
       display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
-      justify-content: flex-end;
-      margin-top: 6px;
     }
 
-    .btn-cancel {
-      background: #e5e7eb;
-      color: var(--text-dark);
+    .social-btn:hover {
+      border-color: #d8b4fe;
+      box-shadow: 0 0 16px rgba(192, 132, 252, 0.25);
+    }
+
+    .terms-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #e9d5ff;
+    }
+
+    .terms-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #facc15;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="ci-header">
-      <div class="ci-brand">
-        <div class="ci-logo">Y</div>
-        <div>
-          <div class="ci-brand-title">CI-YAKOO</div>
-          <div class="ci-brand-sub">Marché local • Côte d'Ivoire</div>
-        </div>
+  <main class="auth-screen">
+    <div class="top-bar">
+      <span class="brand-tag">CI-YAKOO • Côte d'Ivoire</span>
+      <button type="button" class="close-btn" aria-label="Fermer" onclick="enterGuestMode()">✕</button>
+    </div>
+
+    <h1 class="hero-title">Bienvenue sur CI-YAKOO</h1>
+    <p class="hero-sub">Connectez-vous pour continuer</p>
+
+    <form id="loginForm" class="form-stack" onsubmit="handleEmailLogin(event)">
+      <div class="field-wrap">
+        <input
+          id="emailInput"
+          type="text"
+          class="input-glow"
+          placeholder="Nom d'utilisateur ou e-mail"
+          required
+        />
       </div>
 
-      <div id="authLoggedIn" class="ci-user-badge" style="display: none;">
-        <span class="ci-user-dot"></span>
-        <span id="userEmailText" class="ci-user-email"></span>
+      <div class="field-wrap">
+        <input
+          id="passwordInput"
+          type="password"
+          class="input-glow"
+          placeholder="Mot de passe"
+          required
+        />
+        <button type="button" class="toggle-pass" onclick="togglePassword()">Afficher</button>
       </div>
 
-      <div class="ci-header-actions">
-        <button id="btnGoogleLogin" type="button" class="btn btn-google" onclick="loginWithGoogle()">
-          Continuer avec Google
-        </button>
-        <button id="btnOpenPublish" type="button" class="btn btn-publish" style="display: none;" onclick="openPublishModal()">
-          + Publier
-        </button>
-        <button id="btnLogout" type="button" class="btn btn-logout" style="display: none;" onclick="logoutUser()">
-          Déconnexion
-        </button>
-      </div>
-    </header>
+      <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Mot de passe oublié ?</a>
 
-    <div id="alertSuccess" class="alert alert-success"></div>
-    <div id="alertError" class="alert alert-error"></div>
-
-    <section class="filter-box">
-      <input
-        id="searchInput"
-        type="text"
-        class="input"
-        placeholder="Rechercher un article, un service..."
-        oninput="renderAds()"
-      />
-      <select id="categoryFilter" class="select" onchange="renderAds()">
-        <option value="">Toutes les catégories</option>
-        <option value="Mode & Beauté">Mode & Beauté</option>
-        <option value="Immobilier">Immobilier</option>
-        <option value="Électronique">Électronique</option>
-        <option value="Services">Services</option>
-      </select>
-      <select id="locationFilter" class="select" onchange="renderAds()">
-        <option value="">Toutes les villes / communes</option>
-        <option value="Abidjan - Cocody">Abidjan - Cocody</option>
-        <option value="Abidjan - Yopougon">Abidjan - Yopougon</option>
-        <option value="Abidjan - Marcory">Abidjan - Marcory</option>
-        <option value="Abidjan - Plateau">Abidjan - Plateau</option>
-      </select>
-    </section>
-
-    <article class="ad-card">
-      <img
-        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
-        alt="Produit à vendre"
-        class="ad-img"
-        onerror="this.style.display='none'"
-      />
-      <span class="ad-price">3 000 FCFA</span>
-      <h2 class="ad-title">Ex: vente de produits (teinture / soin)</h2>
-      <p class="ad-desc">Produits de soin et coloration disponibles en stock à Abidjan.</p>
-      <div class="ad-meta">Mode & Beauté • Abidjan - Cocody</div>
-      <a
-        href="https://wa.me/2250000000000?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20%3A%20Ex%3A%20vente%20de%20produits%20(teinture%20%2F%20soin)"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-whatsapp"
-      >
-        Contacter sur WhatsApp
-      </a>
-    </article>
-
-    <section id="adsList" class="ads-grid"></section>
-  </div>
-
-  <div id="publishModal" class="modal-backdrop">
-    <form id="publishForm" class="modal-card" onsubmit="submitAd(event)">
-      <h3 class="modal-title">Publier une annonce</h3>
-      <input id="adTitle" type="text" class="input" placeholder="Titre de l'annonce *" required />
-      <input id="adPrice" type="number" class="input" placeholder="Prix en FCFA *" required />
-      <select id="adCategory" class="select">
-        <option value="Mode & Beauté">Mode & Beauté</option>
-        <option value="Immobilier">Immobilier</option>
-        <option value="Électronique">Électronique</option>
-        <option value="Services">Services</option>
-      </select>
-      <input id="adLocation" type="text" class="input" placeholder="Ville / commune (ex: Abidjan - Cocody) *" required />
-      <input id="adWhatsapp" type="tel" class="input" placeholder="Numéro WhatsApp (ex: 2250700000000) *" required />
-      <input id="adImage" type="url" class="input" placeholder="Lien de l'image (optionnel)" />
-      <textarea id="adDesc" rows="3" class="textarea" placeholder="Description..."></textarea>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-cancel" onclick="closePublishModal()">Annuler</button>
-        <button id="btnSubmitAd" type="submit" class="btn btn-publish">Publier maintenant</button>
-      </div>
+      <button type="submit" class="btn-gold">Se connecter</button>
     </form>
-  </div>
+
+    <div class="helper-center">Vous n'avez pas encore de compte ?</div>
+    <button type="button" class="btn-purple-outline" onclick="handleSignupHint()">Créer un nouveau compte</button>
+
+    <div class="divider-text">Ou continuer avec</div>
+
+    <div class="social-grid">
+      <button type="button" class="social-btn" onclick="handleFacebookHint()">
+        <span>f</span>
+        <span>Facebook</span>
+      </button>
+      <button type="button" class="social-btn" onclick="loginWithGoogle()">
+        <span>G</span>
+        <span>Google</span>
+      </button>
+    </div>
+
+    <div class="terms-row">
+      <label for="termsCheck" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
+      <input id="termsCheck" type="checkbox" checked />
+    </div>
+
+    <div id="statusBox" class="status-msg"></div>
+  </main>
 
   <script>
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Zm1uY2dkYWJ5a2Z5bGVrcXhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwMDAwMDAsImV4cCI6MjA4NTU3NjAwMH0.placeholder_replace_with_your_anon_key";
+    // ضع هنا مفتاح anon public الحقيقي من Supabase > Settings > API
+    const SUPABASE_ANON_KEY = "COLLE_ICI_TA_CLE_ANON_PUBLIC";
+    const APP_HOME_URL = "https://kddrnizar-source.github.io/ciyakoo/";
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    let currentUser = null;
-    let allAds = [];
+    let sb = null;
+    if (window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("COLLE_ICI")) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
 
-    function showAlert(type, msg) {
-      const successEl = document.getElementById("alertSuccess");
-      const errorEl = document.getElementById("alertError");
-      successEl.style.display = "none";
-      errorEl.style.display = "none";
+    function showMsg(text) {
+      const box = document.getElementById("statusBox");
+      box.textContent = text;
+      box.style.display = "block";
+    }
 
-      if (type === "success") {
-        successEl.textContent = msg;
-        successEl.style.display = "block";
+    function togglePassword() {
+      const inp = document.getElementById("passwordInput");
+      const btn = document.querySelector(".toggle-pass");
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Masquer";
       } else {
-        errorEl.textContent = msg;
-        errorEl.style.display = "block";
+        inp.type = "password";
+        btn.textContent = "Afficher";
       }
     }
 
-    function updateAuthUI(user) {
-      currentUser = user || null;
-      const loggedInBadge = document.getElementById("authLoggedIn");
-      const emailSpan = document.getElementById("userEmailText");
-      const btnGoogle = document.getElementById("btnGoogleLogin");
-      const btnPublish = document.getElementById("btnOpenPublish");
-      const btnLogout = document.getElementById("btnLogout");
+    function enterGuestMode() {
+      window.location.href = APP_HOME_URL;
+    }
 
-      if (currentUser) {
-        emailSpan.textContent = currentUser.email || "Compte connecté";
-        loggedInBadge.style.display = "inline-flex";
-        btnGoogle.style.display = "none";
-        btnPublish.style.display = "inline-block";
-        btnLogout.style.display = "inline-block";
+    async function handleEmailLogin(e) {
+      e.preventDefault();
+      if (!document.getElementById("termsCheck").checked) {
+        return showMsg("Veuillez accepter les conditions d'utilisation.");
+      }
+      if (!sb) {
+        return showMsg("Veuillez insérer votre clé anon public Supabase dans le code.");
+      }
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        showMsg("Connexion impossible : " + error.message);
       } else {
-        emailSpan.textContent = "";
-        loggedInBadge.style.display = "none";
-        btnGoogle.style.display = "inline-block";
-        btnPublish.style.display = "none";
-        btnLogout.style.display = "none";
+        window.location.href = APP_HOME_URL;
       }
     }
 
     async function loginWithGoogle() {
+      if (!document.getElementById("termsCheck").checked) {
+        return showMsg("Veuillez accepter les conditions d'utilisation.");
+      }
+      if (!sb) {
+        return showMsg("Veuillez insérer votre clé anon public Supabase dans le code.");
+      }
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: window.location.origin + window.location.pathname
+          redirectTo: APP_HOME_URL
         }
       });
-      if (error) showAlert("error", "Erreur de connexion : " + error.message);
-    }
-
-    async function logoutUser() {
-      const { error } = await sb.auth.signOut();
       if (error) {
-        showAlert("error", "Erreur de déconnexion : " + error.message);
-      } else {
-        showAlert("success", "Déconnexion réussie.");
+        showMsg("Erreur Google : " + error.message);
       }
     }
 
-    function openPublishModal() {
-      if (!currentUser) {
-        showAlert("error", "Veuillez vous connecter avec Google pour publier.");
-        return;
-      }
-      document.getElementById("publishModal").classList.add("open");
-    }
-
-    function closePublishModal() {
-      document.getElementById("publishModal").classList.remove("open");
-    }
-
-    function formatPrice(price) {
-      const num = Number(price || 0);
-      return num.toLocaleString("fr-FR") + " FCFA";
-    }
-
-    function sanitizePhone(phone) {
-      return String(phone || "").replace(/[^\d]/g, "");
-    }
-
-    function renderAds() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
-      const loc = document.getElementById("locationFilter").value;
-      const listEl = document.getElementById("adsList");
-
-      const filtered = allAds.filter((ad) => {
-        const title = (ad.title || "").toLowerCase();
-        const desc = (ad.description || "").toLowerCase();
-        const adCat = ad.category || "";
-        const adLoc = ad.location || "";
-
-        const matchSearch = !q || title.includes(q) || desc.includes(q);
-        const matchCat = !cat || adCat === cat;
-        const matchLoc = !loc || adLoc.toLowerCase().includes(loc.toLowerCase());
-        return matchSearch && matchCat && matchLoc;
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = "";
-        return;
-      }
-
-      listEl.innerHTML = filtered
-        .map((ad) => {
-          const phone = sanitizePhone(ad.phone_whatsapp || "2250000000000");
-          const waText = encodeURIComponent(
-            `Bonjour, je suis intéressé par l'annonce "${ad.title || ""}" sur CI-YAKOO.`
-          );
-          const imgSrc = ad.image_url || "";
-
-          return `
-            <article class="ad-card">
-              ${imgSrc ? `<img src="${imgSrc}" alt="${ad.title || "Annonce"}" class="ad-img" onerror="this.style.display='none'" />` : ""}
-              <span class="ad-price">${formatPrice(ad.price)}</span>
-              <h3 class="ad-title">${ad.title || "Sans titre"}</h3>
-              ${ad.description ? `<p class="ad-desc">${ad.description}</p>` : ""}
-              <div class="ad-meta">${ad.category || "Général"} • ${ad.location || "Côte d'Ivoire"}</div>
-              <a
-                href="https://wa.me/${phone}?text=${waText}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-whatsapp"
-              >
-                Contacter sur WhatsApp
-              </a>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    async function loadAds() {
-      const { data, error } = await sb
-        .from("ads")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (!error && Array.isArray(data)) {
-        allAds = data;
-        renderAds();
-      }
-    }
-
-    async function submitAd(e) {
+    function handleForgotPassword(e) {
       e.preventDefault();
-      if (!currentUser) {
-        showAlert("error", "Vous devez être connecté pour publier.");
-        return;
-      }
-
-      const btn = document.getElementById("btnSubmitAd");
-      btn.disabled = true;
-      btn.textContent = "Publication...";
-
-      const payload = {
-        title: document.getElementById("adTitle").value.trim(),
-        price: Number(document.getElementById("adPrice").value),
-        category: document.getElementById("adCategory").value,
-        location: document.getElementById("adLocation").value.trim(),
-        phone_whatsapp: sanitizePhone(document.getElementById("adWhatsapp").value) || "2250000000000",
-        image_url: document.getElementById("adImage").value.trim() || null,
-        description: document.getElementById("adDesc").value.trim() || null,
-        user_id: currentUser.id
-      };
-
-      const { error } = await sb.from("ads").insert([payload]);
-
-      btn.disabled = false;
-      btn.textContent = "Publier maintenant";
-
-      if (error) {
-        showAlert("error", "Échec de publication : " + error.message);
-        return;
-      }
-
-      document.getElementById("publishForm").reset();
-      closePublishModal();
-      showAlert("success", "Annonce publiée avec succès !");
-      await loadAds();
+      showMsg("Contactez l'administrateur CI-YAKOO pour réinitialiser votre mot de passe.");
     }
 
-    (async function init() {
-      const { data } = await sb.auth.getSession();
-      updateAuthUI(data?.session?.user || null);
+    function handleSignupHint() {
+      showMsg("Utilisez 'Continuer avec Google' pour créer et connecter votre compte instantanément.");
+    }
 
-      if (data?.session?.user) {
-        showAlert("success", `Connexion réussie avec ${data.session.user.email}.`);
-      }
-
-      sb.auth.onAuthStateChange((_event, session) => {
-        updateAuthUI(session?.user || null);
-      });
-
-      await loadAds();
-    })();
+    function handleFacebookHint() {
+      showMsg("Connexion Facebook non activée pour le moment ; utilisez Google.");
+    }
   </script>
 </body>
 </html>
