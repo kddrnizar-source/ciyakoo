@@ -410,7 +410,7 @@
 
   <script>
     // =========================================================
-    // 1. CONFIGURATION SUPABASE (COLLEZ VOTRE PROJECT URL ICI)
+    // 1. CONFIGURATION SUPABASE (REMPLACEZ PAR VOTRE PROJECT URL)
     // =========================================================
     const SUPABASE_URL = "https://VOTRE-PROJET.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_S-ntghOje_87G20VkjSEPA_mwXmaBn-";
@@ -476,7 +476,7 @@
 
     async function signInWithGoogle() {
       if (SUPABASE_URL.includes("VOTRE-PROJET")) {
-        alert("Veuillez d'abord remplacer https://VOTRE-PROJET.supabase.co par votre Project URL Supabase !");
+        alert("Veuillez d'abord insérer votre SUPABASE_URL et SUPABASE_ANON_KEY dans le code !");
         return;
       }
       const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -500,7 +500,7 @@
     async function loadAds() {
       const statusMsg = document.getElementById("statusMsg");
       if (SUPABASE_URL.includes("VOTRE-PROJET")) {
-        statusMsg.textContent = "Mode aperçu (Insérez votre Project URL Supabase pour charger les annonces réelles)";
+        statusMsg.textContent = "Mode aperçu (Connectez Supabase pour charger les annonces réelles)";
         allAds = demoAds;
         renderAds(allAds);
         return;
@@ -561,3 +561,77 @@
 
       if (error) {
         alert("Erreur lors de la publication : " + error.message);
+      } else {
+        document.getElementById("adTitle").value = "";
+        document.getElementById("adPrice").value = "";
+        document.getElementById("adWhatsapp").value = "";
+        document.getElementById("adImage").value = "";
+        document.getElementById("adDesc").value = "";
+        togglePublishForm();
+        loadAds();
+      }
+    }
+
+    // =========================================================
+    // 4. FILTRAGE ET AFFICHAGE
+    // =========================================================
+    function filterAds() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const city = document.getElementById("cityFilter").value;
+
+      const filtered = allAds.filter(ad => {
+        const matchQuery = !query ||
+          (ad.title && ad.title.toLowerCase().includes(query)) ||
+          (ad.description && ad.description.toLowerCase().includes(query));
+        const matchCat = !cat || ad.category === cat;
+        const matchCity = !city || (ad.city && ad.city.includes(city));
+        return matchQuery && matchCat && matchCity;
+      });
+
+      renderAds(filtered);
+    }
+
+    function renderAds(list) {
+      const container = document.getElementById("adsList");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="status-msg">Aucune annonce trouvée pour cette recherche.</div>`;
+        return;
+      }
+
+      list.forEach(ad => {
+        const formattedPrice = new Intl.NumberFormat("fr-FR").format(ad.price || 0) + " FCFA";
+        const waText = encodeURIComponent(`Bonjour, je suis intéressé par votre annonce sur CI-YAKOO : ${ad.title}`);
+        const waLink = `https://wa.me/${ad.whatsapp}?text=${waText}`;
+
+        const bannerContent = ad.image_url
+          ? `<img src="${ad.image_url}" alt="${ad.title}" onerror="this.parentElement.innerHTML='CI-YAKOO • Offre spéciale'">`
+          : `CI-YAKOO • Offre spéciale`;
+
+        const card = document.createElement("div");
+        card.className = "ad-card";
+        card.innerHTML = `
+          <div class="ad-banner">${bannerContent}</div>
+          <div class="ad-body">
+            <div class="ad-top">
+              <div class="ad-title">${ad.title}</div>
+              <div class="ad-price">${formattedPrice}</div>
+            </div>
+            <div class="ad-desc">${ad.description || ""}</div>
+            <div class="ad-meta">${ad.category || "Général"} • ${ad.city || "Côte d'Ivoire"}</div>
+            <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-whatsapp">
+              Contacter sur WhatsApp
+            </a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    initAuth();
+    loadAds();
+  </script>
+</body>
+</html>
