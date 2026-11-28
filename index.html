@@ -237,6 +237,11 @@
       outline: none;
     }
 
+    select.form-control option {
+      background: #230d49;
+      color: #fff;
+    }
+
     .form-control:focus {
       border-color: var(--gold);
     }
@@ -832,8 +837,10 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="adLocation">Ville / Commune</label>
-          <input type="text" id="adLocation" class="form-control" placeholder="Ex: Abidjan, Marcory" required />
+          <label class="form-label" for="adLocation">Ville / Commune (Côte d'Ivoire)</label>
+          <select id="adLocation" class="form-control" required>
+            <option value="">Choisir une ville ou commune...</option>
+          </select>
         </div>
 
         <div class="form-group">
@@ -890,6 +897,43 @@
     const SUPABASE_ANON_KEY = "sb_publishable_S-ntghOje_87G20VkjSEPA_mwXmaBn-";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const COTE_DIVOIRE_CITIES = [
+      "Abidjan - Cocody",
+      "Abidjan - Marcory",
+      "Abidjan - Yopougon",
+      "Abidjan - Treichville",
+      "Abidjan - Plateau",
+      "Abidjan - Adjamé",
+      "Abidjan - Koumassi",
+      "Abidjan - Abobo",
+      "Abidjan - Port-Bouët",
+      "Abidjan - Attécoubé",
+      "Abidjan - Bingerville",
+      "Abidjan - Songon",
+      "Anyama",
+      "Yamoussoukro",
+      "Bouaké",
+      "San-Pédro",
+      "Daloa",
+      "Korhogo",
+      "Man",
+      "Gagnoa",
+      "Abengourou",
+      "Grand-Bassam",
+      "Bondoukou",
+      "Odienné",
+      "Séguéla",
+      "Soubré",
+      "Sassandra",
+      "Dabou",
+      "Agboville",
+      "Duekoué",
+      "Guiglo",
+      "Ferkessédougou",
+      "Toumodi",
+      "Dimbokro"
+    ];
+
     const CATEGORIES = [
       {
         name: "Tous",
@@ -929,6 +973,25 @@
     let allAds = [];
     let editingAdId = null;
     let currentEditingImageUrl = "";
+
+    function populateCitySelect(selectedValue = "") {
+      const selectEl = document.getElementById("adLocation");
+      const optionsHtml = [
+        `<option value="">Choisir une ville ou commune...</option>`,
+        ...COTE_DIVOIRE_CITIES.map(
+          (city) => `<option value="${city.replace(/"/g, "&quot;")}">${city}</option>`
+        )
+      ];
+
+      if (selectedValue && !COTE_DIVOIRE_CITIES.includes(selectedValue)) {
+        optionsHtml.push(
+          `<option value="${selectedValue.replace(/"/g, "&quot;")}">${selectedValue}</option>`
+        );
+      }
+
+      selectEl.innerHTML = optionsHtml.join("");
+      selectEl.value = selectedValue || "";
+    }
 
     function normalizeCiPhone(raw) {
       const cleaned = (raw || "").replace(/[^\d+]/g, "");
@@ -1231,6 +1294,7 @@
       document.getElementById("adModalTitle").textContent = "Publier une annonce";
       document.getElementById("submitAdBtn").textContent = "Publier maintenant";
       document.getElementById("addAdForm").reset();
+      populateCitySelect("");
       if (currentProfile?.phone) {
         document.getElementById("adPhone").value = currentProfile.phone;
       }
@@ -1257,7 +1321,7 @@
       document.getElementById("adTitle").value = ad.title || "";
       document.getElementById("adCategory").value = ad.category || "Immobilier & Locations";
       document.getElementById("adPrice").value = ad.price ?? 0;
-      document.getElementById("adLocation").value = ad.location || ad.city_commune || "";
+      populateCitySelect(ad.location || ad.city_commune || "");
       document.getElementById("adPhone").value = ad.contact_phone || ad.phone || "";
       document.getElementById("adDescription").value = ad.description || "";
       document.getElementById("adImage").value = "";
@@ -1298,6 +1362,10 @@
         const phone = normalizeCiPhone(document.getElementById("adPhone").value.trim());
         const description = document.getElementById("adDescription").value.trim();
         const fileInput = document.getElementById("adImage");
+
+        if (!location) {
+          throw new Error("Veuillez sélectionner une ville ou commune en Côte d'Ivoire.");
+        }
 
         let imageUrl = editingAdId ? currentEditingImageUrl : "";
 
@@ -1355,6 +1423,7 @@
         }
 
         document.getElementById("addAdForm").reset();
+        populateCitySelect("");
         await fetchAds();
 
         setTimeout(() => {
@@ -1477,6 +1546,7 @@
     }
 
     (async function init() {
+      populateCitySelect("");
       renderCategories();
       await loadSessionAndProfile();
       await fetchAds();
