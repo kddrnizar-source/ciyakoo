@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jula225 — Connexion & Inscription</title>
+  <title>Jula225 — Côte d'Ivoire</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-top: #3b1c6e;
-      --bg-bottom: #180833;
-      --card-bg: rgba(34, 14, 68, 0.85);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --input-bg: rgba(65, 36, 115, 0.65);
-      --input-border: rgba(255, 255, 255, 0.16);
+      --bg-mid: #240d4a;
+      --bg-bottom: #16072e;
+      --card-bg: rgba(45, 20, 88, 0.85);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --input-bg: rgba(65, 36, 115, 0.72);
       --pill-bg: #5828a8;
       --gold: #facc15;
       --gold-hover: #eab308;
@@ -30,402 +30,1025 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-top) 0%, #240d4a 55%, var(--bg-bottom) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
       color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
+      padding: 16px 14px 105px;
     }
 
-    .auth-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 26px;
-      padding: 24px 20px 26px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(12px);
+    .app-container {
+      max-width: 460px;
+      margin: 0 auto;
     }
 
-    .card-top {
+    /* Top Bar */
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 18px;
+      position: relative;
     }
 
     .brand-pill {
       background: var(--pill-bg);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
-      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
-    .close-circle {
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-pill-btn {
+      background: var(--pill-bg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .menu-btn {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      font-size: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
     }
 
-    h1 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: #fff;
+    /* Dropdown Menu */
+    .account-menu {
+      display: none;
+      position: absolute;
+      top: 46px;
+      right: 0;
+      width: 245px;
+      background: #240e4a;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55);
+      z-index: 50;
     }
 
-    .subtitle {
+    .account-menu.open {
+      display: block;
+    }
+
+    .menu-user-info {
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .menu-user-name {
       font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .menu-user-sub {
+      font-size: 0.78rem;
       color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .menu-item-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 11px;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-item-btn:hover {
+      background: rgba(250, 204, 21, 0.16);
+    }
+
+    .menu-item-danger {
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.16);
+      margin-bottom: 0;
+    }
+
+    /* Search Box */
+    .hero-box {
+      background: rgba(54, 24, 104, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
       margin-bottom: 22px;
     }
 
-    .field-wrap {
-      position: relative;
-      margin-bottom: 14px;
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 12px;
     }
 
-    .field-input {
+    .search-input {
       width: 100%;
       background: var(--input-bg);
-      border: 1px solid var(--input-border);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 15px 16px;
+      padding: 13px 15px;
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .field-input::placeholder {
-      color: #b5a3d4;
+    .search-input::placeholder {
+      color: #b7a6d6;
     }
 
-    .field-input:focus {
+    .search-input:focus {
       border-color: var(--gold);
     }
 
-    .toggle-pass {
-      position: absolute;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
+    /* Categories Grid */
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cat-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px 8px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 128px;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .cat-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.4);
+    }
+
+    .cat-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      margin-bottom: 9px;
+      background: #2b1256;
+    }
+
+    .cat-name {
+      font-size: 0.83rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    /* Selected Category Bar */
+    .selected-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .selected-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .selected-badge {
+      background: var(--gold);
+      color: #1e0a3c;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* Ads Feed */
+    .ads-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ad-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .ad-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #250f4a;
+      display: block;
+    }
+
+    .ad-body {
+      padding: 14px;
+    }
+
+    .ad-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .ad-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .ad-price {
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ad-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ad-desc {
+      font-size: 0.86rem;
+      color: #ebe2fa;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .ad-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ad-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+    }
+
+    .ad-btn-wa {
+      background: #22c55e;
+      color: #082010;
+    }
+
+    .ad-btn-call {
+      background: var(--btn-purple);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(24, 9, 52, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      padding: 8px 10px 10px;
+      z-index: 40;
+    }
+
+    .bottom-nav-inner {
+      max-width: 460px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      text-align: center;
+    }
+
+    .nav-item {
       background: none;
       border: none;
-      color: #e9d5ff;
-      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
     }
 
-    .forgot-row {
-      text-align: right;
-      margin: 4px 0 18px;
+    .nav-item.active {
+      color: var(--gold);
     }
 
-    .forgot-link {
-      color: #e9d5ff;
-      font-size: 0.83rem;
-      font-weight: 600;
-      text-decoration: none;
+    .nav-plus-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-plus-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #1e0a3c;
+      border: 4px solid #180934;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.35);
+      transform: translateY(-10px);
+    }
+
+    /* Modal Add Ad */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 3, 24, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #230d49;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
       cursor: pointer;
     }
 
-    .btn-gold {
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-submit-gold {
       width: 100%;
       background: var(--gold);
       color: #1e0a3c;
       border: none;
       border-radius: 14px;
-      padding: 15px;
-      font-size: 1rem;
+      padding: 14px;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.28);
-      transition: background 0.2s, transform 0.1s;
+      margin-top: 6px;
     }
 
-    .btn-gold:hover {
-      background: var(--gold-hover);
-    }
-
-    .btn-gold:disabled {
-      opacity: 0.65;
+    .btn-submit-gold:disabled {
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .switch-text {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin: 18px 0 12px;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--btn-purple);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .terms-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 22px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .terms-checkbox {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--gold);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .status-banner {
+    .toast-msg {
       display: none;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.4;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .status-error {
-      background: rgba(239, 68, 68, 0.2);
+    .toast-error {
+      background: rgba(239, 68, 68, 0.22);
       border: 1px solid rgba(248, 113, 113, 0.45);
       color: #fecaca;
     }
 
-    .status-success {
-      background: rgba(34, 197, 94, 0.2);
+    .toast-success {
+      background: rgba(34, 197, 94, 0.22);
       border: 1px solid rgba(74, 222, 128, 0.45);
       color: #bbf7d0;
-    }
-
-    .hidden {
-      display: none !important;
     }
   </style>
 </head>
 <body>
-
-  <div class="auth-card">
-    <div class="card-top">
+  <div class="app-container">
+    <!-- Top Bar -->
+    <header class="top-bar">
       <div class="brand-pill">Jula225 • Côte d'Ivoire</div>
-      <a href="index.html" class="close-circle" title="Fermer">&times;</a>
-    </div>
 
-    <h1 id="formTitle">Bienvenue sur Jula225</h1>
-    <p class="subtitle" id="formSubtitle">Connectez-vous pour continuer</p>
+      <div class="top-actions">
+        <a href="login.html" id="topAuthBtn" class="auth-pill-btn">Page connexion</a>
+        <button type="button" id="menuToggleBtn" class="menu-btn" title="Menu" onclick="toggleAccountMenu()">☰</button>
+      </div>
 
-    <div id="statusBanner" class="status-banner"></div>
-
-    <form id="authForm" onsubmit="handleAuth(event)">
-      <div id="registerFields" class="hidden">
-        <div class="field-wrap">
-          <input type="text" id="fullName" class="field-input" placeholder="Nom complet ou boutique" />
+      <!-- Dropdown Menu -->
+      <div id="accountMenu" class="account-menu">
+        <div class="menu-user-info">
+          <div id="menuUserName" class="menu-user-name">Invité</div>
+          <div id="menuUserSub" class="menu-user-sub">Non connecté</div>
         </div>
-        <div class="field-wrap">
-          <input type="tel" id="phone" class="field-input" placeholder="Téléphone (ex: +2250700000000)" />
+        <button type="button" class="menu-item-btn" onclick="openAddAdModal()">
+          <span>+ Publier une annonce</span>
+          <span>›</span>
+        </button>
+        <button type="button" class="menu-item-btn" onclick="filterMyAds()">
+          <span>Mes annonces</span>
+          <span>›</span>
+        </button>
+        <button type="button" id="menuAuthActionBtn" class="menu-item-btn menu-item-danger" onclick="handleMenuAuthAction()">
+          <span>Se connecter</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Box -->
+    <section class="hero-box">
+      <h1 class="hero-title">Explorer les catégories</h1>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Rechercher une catégorie ou une annonce..."
+        oninput="handleSearchInput()"
+      />
+    </section>
+
+    <!-- Categories -->
+    <section>
+      <h2 class="section-heading">Catégories</h2>
+      <div id="categoriesGrid" class="categories-grid"></div>
+
+      <div class="selected-bar">
+        <span class="selected-label">Catégorie sélectionnée</span>
+        <span id="selectedCategoryBadge" class="selected-badge">Tous</span>
+      </div>
+    </section>
+
+    <!-- Ads Feed -->
+    <section>
+      <h2 class="section-heading" id="adsSectionTitle">Annonces récentes</h2>
+      <div id="adsList" class="ads-list"></div>
+    </section>
+  </div>
+
+  <!-- Add Ad Modal -->
+  <div id="addAdModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Publier une annonce</h3>
+        <button type="button" class="modal-close" onclick="closeAddAdModal()">&times;</button>
+      </div>
+
+      <div id="modalToast" class="toast-msg"></div>
+
+      <form id="addAdForm" onsubmit="submitNewAd(event)">
+        <div class="form-group">
+          <label class="form-label" for="adTitle">Titre de l'annonce</label>
+          <input type="text" id="adTitle" class="form-control" placeholder="Ex: Studio moderne à Cocody" required />
         </div>
-      </div>
 
-      <div class="field-wrap">
-        <input type="email" id="email" class="field-input" placeholder="Adresse e-mail" required />
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="adCategory">Catégorie</label>
+          <select id="adCategory" class="form-control" required>
+            <option value="Immobilier & Locations">Immobilier & Locations</option>
+            <option value="Voitures">Voitures</option>
+            <option value="Location voitures">Location voitures</option>
+            <option value="Emplois">Emplois</option>
+            <option value="Articles & Alimentation">Articles & Alimentation</option>
+            <option value="Autres services">Autres services</option>
+          </select>
+        </div>
 
-      <div class="field-wrap">
-        <input type="password" id="password" class="field-input" placeholder="Mot de passe" required minlength="6" />
-        <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">Afficher</button>
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="adPrice">Prix (FCFA)</label>
+          <input type="number" id="adPrice" class="form-control" placeholder="Ex: 150000" min="0" required />
+        </div>
 
-      <div class="forgot-row" id="forgotRow">
-        <span class="forgot-link" onclick="resetPassword()">Mot de passe oublié ?</span>
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="adLocation">Ville / Commune</label>
+          <input type="text" id="adLocation" class="form-control" placeholder="Ex: Abidjan, Marcory" required />
+        </div>
 
-      <button type="submit" class="btn-gold" id="mainSubmitBtn">Se connecter</button>
-    </form>
+        <div class="form-group">
+          <label class="form-label" for="adPhone">Téléphone / WhatsApp</label>
+          <input type="tel" id="adPhone" class="form-control" placeholder="+2250700000000" required />
+        </div>
 
-    <p class="switch-text" id="switchPrompt">Vous n'avez pas encore de compte ?</p>
-    <button type="button" class="btn-secondary" id="switchModeBtn" onclick="toggleAuthMode()">
-      Créer un nouveau compte
-    </button>
+        <div class="form-group">
+          <label class="form-label" for="adImage">Photo de l'annonce</label>
+          <input type="file" id="adImage" class="form-control" accept="image/*" />
+        </div>
 
-    <div class="terms-row">
-      <span>Conditions d'utilisation & Politique de confidentialité</span>
-      <input type="checkbox" id="termsCheck" class="terms-checkbox" checked required />
+        <div class="form-group">
+          <label class="form-label" for="adDescription">Description</label>
+          <textarea id="adDescription" class="form-control" rows="3" placeholder="Détails de votre offre..." required></textarea>
+        </div>
+
+        <button type="submit" id="submitAdBtn" class="btn-submit-gold">Publier maintenant</button>
+      </form>
     </div>
   </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" id="navAccueil" onclick="selectCategory('Tous', 'navAccueil')">
+        <span>●</span>
+        <span>Accueil</span>
+      </button>
+
+      <button type="button" class="nav-item" id="navImmobilier" onclick="selectCategory('Immobilier & Locations', 'navImmobilier')">
+        <span>◦</span>
+        <span>Immobilier</span>
+      </button>
+
+      <div class="nav-plus-wrap">
+        <button type="button" class="nav-plus-btn" title="Ajouter une annonce" onclick="openAddAdModal()">+</button>
+      </div>
+
+      <button type="button" class="nav-item" id="navVoitures" onclick="selectCategory('Voitures', 'navVoitures')">
+        <span>◇</span>
+        <span>Voitures</span>
+      </button>
+
+      <button type="button" class="nav-item" id="navServices" onclick="selectCategory('Autres services', 'navServices')">
+        <span>≡</span>
+        <span>Services</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_S-ntghOje_87G20VkjSEPA_mwXmaBn-";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let isRegisterMode = false;
+    const CATEGORIES = [
+      {
+        name: "Tous",
+        img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=240&q=70"
+      },
+      {
+        name: "Immobilier & Locations",
+        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=240&q=70"
+      },
+      {
+        name: "Voitures",
+        img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=240&q=70"
+      },
+      {
+        name: "Location voitures",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=240&q=70"
+      },
+      {
+        name: "Emplois",
+        img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=240&q=70"
+      },
+      {
+        name: "Articles & Alimentation",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=240&q=70"
+      },
+      {
+        name: "Autres services",
+        img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=240&q=70"
+      }
+    ];
 
-    function togglePassword() {
-      const passInput = document.getElementById("password");
-      const btn = document.getElementById("togglePassBtn");
-      if (passInput.type === "password") {
-        passInput.type = "text";
-        btn.textContent = "Masquer";
+    let currentUser = null;
+    let currentProfile = null;
+    let selectedCategory = "Tous";
+    let onlyMyAds = false;
+    let allAds = [];
+
+    function renderCategories(filterText = "") {
+      const grid = document.getElementById("categoriesGrid");
+      const q = filterText.trim().toLowerCase();
+
+      const filtered = CATEGORIES.filter((c) => c.name.toLowerCase().includes(q));
+      grid.innerHTML = filtered
+        .map((cat) => {
+          const isActive = cat.name === selectedCategory && !onlyMyAds;
+          return `
+            <div class="cat-card ${isActive ? "active" : ""}" onclick="selectCategory('${cat.name.replace(/'/g, "\\'")}')">
+              <img src="${cat.img}" alt="${cat.name}" class="cat-avatar" loading="lazy" />
+              <div class="cat-name">${cat.name}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function selectCategory(categoryName, navId = null) {
+      onlyMyAds = false;
+      selectedCategory = categoryName;
+      document.getElementById("selectedCategoryBadge").textContent = categoryName;
+      document.getElementById("adsSectionTitle").textContent =
+        categoryName === "Tous" ? "Annonces récentes" : `Annonces • ${categoryName}`;
+
+      document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.remove("active"));
+      if (navId) {
+        document.getElementById(navId)?.classList.add("active");
+      } else if (categoryName === "Tous") {
+        document.getElementById("navAccueil")?.classList.add("active");
+      } else if (categoryName === "Immobilier & Locations") {
+        document.getElementById("navImmobilier")?.classList.add("active");
+      } else if (categoryName === "Voitures") {
+        document.getElementById("navVoitures")?.classList.add("active");
+      } else if (categoryName === "Autres services") {
+        document.getElementById("navServices")?.classList.add("active");
+      }
+
+      renderCategories(document.getElementById("searchInput").value);
+      renderAds();
+    }
+
+    function filterMyAds() {
+      closeAccountMenu();
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+      onlyMyAds = true;
+      document.getElementById("selectedCategoryBadge").textContent = "Mes annonces";
+      document.getElementById("adsSectionTitle").textContent = "Mes annonces publiées";
+      renderCategories(document.getElementById("searchInput").value);
+      renderAds();
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById("searchInput").value;
+      renderCategories(val);
+      renderAds();
+    }
+
+    function toggleAccountMenu() {
+      document.getElementById("accountMenu").classList.toggle("open");
+    }
+
+    function closeAccountMenu() {
+      document.getElementById("accountMenu").classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("accountMenu");
+      const btn = document.getElementById("menuToggleBtn");
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        closeAccountMenu();
+      }
+    });
+
+    async function loadSessionAndProfile() {
+      const { data } = await sb.auth.getSession();
+      currentUser = data.session?.user || null;
+
+      const topAuthBtn = document.getElementById("topAuthBtn");
+      const menuUserName = document.getElementById("menuUserName");
+      const menuUserSub = document.getElementById("menuUserSub");
+      const menuAuthActionBtn = document.getElementById("menuAuthActionBtn");
+
+      if (currentUser) {
+        const { data: prof } = await sb
+          .from("profiles")
+          .select("full_name, phone")
+          .eq("id", currentUser.id)
+          .single();
+
+        currentProfile = prof || null;
+        const displayName =
+          currentProfile?.full_name ||
+          currentUser.user_metadata?.full_name ||
+          currentUser.email.split("@")[0];
+
+        topAuthBtn.textContent = displayName;
+        topAuthBtn.href = "#";
+        topAuthBtn.onclick = (e) => {
+          e.preventDefault();
+          toggleAccountMenu();
+        };
+
+        menuUserName.textContent = displayName;
+        menuUserSub.textContent = currentProfile?.phone || currentUser.email;
+        menuAuthActionBtn.innerHTML = "<span>Déconnexion</span>";
+
+        if (currentProfile?.phone && !document.getElementById("adPhone").value) {
+          document.getElementById("adPhone").value = currentProfile.phone;
+        }
       } else {
-        passInput.type = "password";
-        btn.textContent = "Afficher";
+        topAuthBtn.textContent = "Page connexion";
+        topAuthBtn.href = "login.html";
+        topAuthBtn.onclick = null;
+
+        menuUserName.textContent = "Invité";
+        menuUserSub.textContent = "Connectez-vous pour publier";
+        menuAuthActionBtn.innerHTML = "<span>Se connecter</span>";
       }
     }
 
-    function toggleAuthMode() {
-      isRegisterMode = !isRegisterMode;
-      hideStatus();
-
-      const registerFields = document.getElementById("registerFields");
-      const title = document.getElementById("formTitle");
-      const subtitle = document.getElementById("formSubtitle");
-      const mainBtn = document.getElementById("mainSubmitBtn");
-      const switchPrompt = document.getElementById("switchPrompt");
-      const switchBtn = document.getElementById("switchModeBtn");
-      const forgotRow = document.getElementById("forgotRow");
-
-      if (isRegisterMode) {
-        registerFields.classList.remove("hidden");
-        document.getElementById("fullName").required = true;
-        document.getElementById("phone").required = true;
-        title.textContent = "Créer un compte";
-        subtitle.textContent = "Rejoignez Jula225 gratuitement";
-        mainBtn.textContent = "S'inscrire maintenant";
-        switchPrompt.textContent = "Vous avez déjà un compte ?";
-        switchBtn.textContent = "Se connecter";
-        forgotRow.classList.add("hidden");
+    async function handleMenuAuthAction() {
+      closeAccountMenu();
+      if (currentUser) {
+        await sb.auth.signOut();
+        window.location.reload();
       } else {
-        registerFields.classList.add("hidden");
-        document.getElementById("fullName").required = false;
-        document.getElementById("phone").required = false;
-        title.textContent = "Bienvenue sur Jula225";
-        subtitle.textContent = "Connectez-vous pour continuer";
-        mainBtn.textContent = "Se connecter";
-        switchPrompt.textContent = "Vous n'avez pas encore de compte ?";
-        switchBtn.textContent = "Créer un nouveau compte";
-        forgotRow.classList.remove("hidden");
+        window.location.href = "login.html";
       }
     }
 
-    function showStatus(message, type) {
-      const banner = document.getElementById("statusBanner");
-      banner.textContent = message;
-      banner.className = `status-banner ${type === 'error' ? 'status-error' : 'status-success'}`;
-      banner.style.display = "block";
+    function openAddAdModal() {
+      closeAccountMenu();
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+      if (selectedCategory !== "Tous") {
+        const selectEl = document.getElementById("adCategory");
+        const exists = Array.from(selectEl.options).some((o) => o.value === selectedCategory);
+        if (exists) selectEl.value = selectedCategory;
+      }
+      document.getElementById("addAdModal").classList.add("open");
     }
 
-    function hideStatus() {
-      document.getElementById("statusBanner").style.display = "none";
+    function closeAddAdModal() {
+      document.getElementById("addAdModal").classList.remove("open");
+      const toast = document.getElementById("modalToast");
+      toast.style.display = "none";
     }
 
-    function normalizeCiPhone(rawPhone) {
-      const cleaned = rawPhone.replace(/[^\d+]/g, "");
+    function showModalToast(msg, type) {
+      const toast = document.getElementById("modalToast");
+      toast.textContent = msg;
+      toast.className = `toast-msg ${type === "error" ? "toast-error" : "toast-success"}`;
+      toast.style.display = "block";
+    }
+
+    function normalizeCiPhone(raw) {
+      const cleaned = (raw || "").replace(/[^\d+]/g, "");
       if (!cleaned) return "";
       if (cleaned.startsWith("+")) return cleaned;
       if (cleaned.startsWith("225")) return "+" + cleaned;
       return "+225" + cleaned;
     }
 
-    async function handleAuth(e) {
+    async function submitNewAd(e) {
       e.preventDefault();
-      hideStatus();
-
-      if (!document.getElementById("termsCheck").checked) {
-        showStatus("Veuillez accepter les conditions d'utilisation.", "error");
+      if (!currentUser) {
+        window.location.href = "login.html";
         return;
       }
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const btn = document.getElementById("mainSubmitBtn");
+      const btn = document.getElementById("submitAdBtn");
       btn.disabled = true;
 
       try {
-        if (isRegisterMode) {
-          const fullName = document.getElementById("fullName").value.trim();
-          const phone = normalizeCiPhone(document.getElementById("phone").value.trim());
+        const title = document.getElementById("adTitle").value.trim();
+        const category = document.getElementById("adCategory").value;
+        const price = Number(document.getElementById("adPrice").value || 0);
+        const location = document.getElementById("adLocation").value.trim();
+        const phone = normalizeCiPhone(document.getElementById("adPhone").value.trim());
+        const description = document.getElementById("adDescription").value.trim();
+        const fileInput = document.getElementById("adImage");
 
-          const { data, error } = await sb.auth.signUp({
-            email,
-            password,
-            options: {
-              data: { full_name: fullName, phone: phone }
-            }
-          });
+        let imageUrl = "";
 
-          if (error) throw error;
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          const ext = file.name.split(".").pop() || "jpg";
+          const filePath = `${currentUser.id}/${Date.now()}.${ext}`;
 
-          if (data.user) {
-            await sb.from("profiles").upsert({
-              id: data.user.id,
-              full_name: fullName,
-              phone: phone
-            });
-          }
+          const { error: uploadErr } = await sb.storage
+            .from("ads-images")
+            .upload(filePath, file, { upsert: false });
 
-          if (data.session) {
-            showStatus("Compte créé avec succès ! Redirection...", "success");
-            setTimeout(() => { window.location.href = "index.html"; }, 1200);
-          } else {
-            showStatus("Compte créé ! Vérifiez votre boîte e-mail pour confirmer votre inscription.", "success");
-          }
-        } else {
-          const { error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) throw error;
+          if (uploadErr) throw uploadErr;
 
-          showStatus("Connexion réussie ! Redirection...", "success");
-          setTimeout(() => { window.location.href = "index.html"; }, 1000);
+          const { data: pubData } = sb.storage.from("ads-images").getPublicUrl(filePath);
+          imageUrl = pubData?.publicUrl || "";
         }
+
+        const { error: insertErr } = await sb.from("ads").insert({
+          user_id: currentUser.id,
+          title,
+          category,
+          price,
+          location,
+          contact_phone: phone,
+          description,
+          image_url: imageUrl,
+          is_featured: false
+        });
+
+        if (insertErr) throw insertErr;
+
+        showModalToast("Annonce publiée avec succès !", "success");
+        document.getElementById("addAdForm").reset();
+        await fetchAds();
+
+        setTimeout(() => {
+          closeAddAdModal();
+        }, 800);
       } catch (err) {
-        showStatus(err.message, "error");
+        showModalToast(err.message || "Erreur lors de la publication.", "error");
       } finally {
         btn.disabled = false;
       }
     }
 
-    async function resetPassword() {
-      const email = document.getElementById("email").value.trim();
-      if (!email) {
-        showStatus("Entrez d'abord votre adresse e-mail ci-dessus.", "error");
+    async function fetchAds() {
+      const { data, error } = await sb
+        .from("ads")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        allAds = data;
+      }
+      renderAds();
+    }
+
+    function renderAds() {
+      const listEl = document.getElementById("adsList");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = allAds.filter((ad) => {
+        if (onlyMyAds && currentUser && ad.user_id !== currentUser.id) return false;
+        if (!onlyMyAds && selectedCategory !== "Tous" && ad.category !== selectedCategory) return false;
+        if (q) {
+          const hay = `${ad.title || ""} ${ad.category || ""} ${ad.location || ""} ${ad.description || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">Aucune annonce disponible dans cette catégorie pour le moment.</div>`;
         return;
       }
-      const { error } = await sb.auth.resetPasswordForEmail(email);
-      if (error) {
-        showStatus(error.message, "error");
-      } else {
-        showStatus("Un lien de réinitialisation a été envoyé à votre e-mail.", "success");
-      }
+
+      listEl.innerHTML = filtered
+        .map((ad) => {
+          const cleanWa = (ad.contact_phone || "").replace(/[^\d]/g, "");
+          const priceFormatted = Number(ad.price || 0).toLocaleString("fr-FR") + " FCFA";
+          const imgHtml = ad.image_url
+            ? `<img src="${ad.image_url}" alt="${ad.title || ""}" class="ad-img" loading="lazy" />`
+            : "";
+
+          return `
+            <article class="ad-card">
+              ${imgHtml}
+              <div class="ad-body">
+                <div class="ad-top-row">
+                  <div class="ad-title">${ad.title || "Annonce"}</div>
+                  <div class="ad-price">${priceFormatted}</div>
+                </div>
+                <div class="ad-meta">${ad.category || ""} • ${ad.location || "Côte d'Ivoire"}</div>
+                <p class="ad-desc">${ad.description || ""}</p>
+                <div class="ad-actions">
+                  ${
+                    cleanWa
+                      ? `<a href="https://wa.me/${cleanWa}" target="_blank" rel="noopener" class="ad-btn ad-btn-wa">WhatsApp</a>`
+                      : ""
+                  }
+                  ${
+                    ad.contact_phone
+                      ? `<a href="tel:${ad.contact_phone}" class="ad-btn ad-btn-call">Appeler</a>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
     }
+
+    (async function init() {
+      renderCategories();
+      await loadSessionAndProfile();
+      await fetchAds();
+    })();
   </script>
 </body>
 </html>
