@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CI-YAKOO • Connexion & Inscription</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>CI-YAKOO • Connexion & Catégories</title>
   <style>
     * {
       box-sizing: border-box;
@@ -29,7 +28,7 @@
       display: block;
     }
 
-    /* ================= 1. شاشة التسجيل والدخول ================= */
+    /* ================= 1. شاشة الدخول ================= */
     .login-stage {
       min-height: 100vh;
       display: flex;
@@ -66,14 +65,14 @@
     }
 
     .btn-x {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -222,29 +221,17 @@
       flex-shrink: 0;
     }
 
-    .feedback-box {
+    .note-msg {
       display: none;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px 12px;
-      border-radius: 13px;
-      font-size: 12.5px;
+      border-radius: 12px;
+      background: rgba(126, 34, 206, 0.35);
+      border: 1px solid rgba(216, 180, 254, 0.3);
+      color: #f3e8ff;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .feedback-box.error {
-      display: block;
-      background: rgba(244, 63, 94, 0.18);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
-    }
-
-    .feedback-box.ok {
-      display: block;
-      background: rgba(34, 197, 94, 0.18);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: #bbf7d0;
     }
 
     /* ================= 2. صفحة البحث والأقسام ================= */
@@ -272,17 +259,10 @@
     }
 
     .home-title-main {
-      margin: 0 0 4px 0;
+      margin: 0 0 10px 0;
       font-size: 20px;
       font-weight: 900;
       color: #ffffff;
-    }
-
-    .user-status-line {
-      margin: 0 0 10px 0;
-      font-size: 12.5px;
-      color: #e9d5ff;
-      font-weight: 600;
     }
 
     .btn-switch-login {
@@ -441,7 +421,7 @@
       box-shadow: 0 8px 20px rgba(250, 204, 21, 0.35);
     }
 
-    /* نافذة إنشاء حساب / تنبيه */
+    /* نافذة تنبيه */
     .popup-bg {
       position: fixed;
       inset: 0;
@@ -484,84 +464,61 @@
     .btn-gold-sm {
       border: none;
       border-radius: 11px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       background: linear-gradient(135deg, #fde047, #facc15);
       color: #18072e;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 900;
-      cursor: pointer;
-    }
-
-    .btn-cancel-sm {
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      border-radius: 11px;
-      padding: 9px 13px;
-      background: rgba(76, 29, 149, 0.5);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <!-- 1. شاشة التسجيل والدخول -->
+  <!-- 1. شاشة الدخول -->
   <section id="screenLogin" class="screen active">
     <div class="login-stage">
       <div class="login-panel">
         <div class="login-top">
           <span class="login-brand">CI-YAKOO • Côte d'Ivoire</span>
-          <button type="button" class="btn-x" aria-label="Continuer" onclick="openHomeScreen()">✕</button>
+          <button type="button" class="btn-x" aria-label="Continuer" onclick="goToHome()">✕</button>
         </div>
 
         <h1 class="login-title">Bienvenue sur CI-YAKOO</h1>
         <p class="login-sub">Connectez-vous pour continuer</p>
 
-        <form id="loginForm" class="login-form" onsubmit="signInWithEmail(event)">
+        <form class="login-form" onsubmit="handleLoginSubmit(event)">
           <div class="input-wrap">
-            <input
-              id="loginEmail"
-              type="email"
-              class="purple-input"
-              placeholder="Adresse e-mail"
-              required
-            />
+            <input id="loginEmail" type="text" class="purple-input" placeholder="Nom d'utilisateur ou e-mail" />
           </div>
 
           <div class="input-wrap">
-            <input
-              id="loginPassword"
-              type="password"
-              class="purple-input"
-              placeholder="Mot de passe"
-              required
-            />
-            <button type="button" class="eye-btn" onclick="togglePassVisibility()">Afficher</button>
+            <input id="loginPassword" type="password" class="purple-input" placeholder="Mot de passe" />
+            <button type="button" class="eye-btn" onclick="togglePass()">Afficher</button>
           </div>
 
           <div class="forgot-wrap">
-            <button type="button" class="forgot-btn" onclick="resetPasswordRequest()">Mot de passe oublié ?</button>
+            <button type="button" class="forgot-btn" onclick="goToHome()">Mot de passe oublié ?</button>
           </div>
 
           <button type="submit" class="btn-gold-glow">Se connecter</button>
         </form>
 
         <div class="signup-hint">Vous n'avez pas encore de compte ?</div>
-        <button type="button" class="btn-purple-soft" onclick="openSignupModal()">Créer un nouveau compte</button>
+        <button type="button" class="btn-purple-soft" onclick="goToHome()">Créer un nouveau compte</button>
 
         <div class="or-label">Ou continuer avec</div>
 
         <div class="social-pair">
-          <button type="button" class="social-choice" onclick="handleFacebookClick()">f Facebook</button>
-          <button type="button" class="social-choice" onclick="signInWithGoogle()">G Google</button>
+          <button type="button" class="social-choice" onclick="goToHome()">f Facebook</button>
+          <button type="button" class="social-choice" onclick="goToHome()">G Google</button>
         </div>
 
         <div class="agree-line">
-          <label for="agreeCheck" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
-          <input id="agreeCheck" type="checkbox" checked />
+          <label for="agreeBox" style="cursor:pointer;">Conditions d'utilisation &amp; Politique de confidentialité</label>
+          <input id="agreeBox" type="checkbox" checked />
         </div>
 
-        <div id="authFeedback" class="feedback-box"></div>
+        <div id="loginNote" class="note-msg"></div>
       </div>
     </div>
   </section>
@@ -572,10 +529,9 @@
       <header class="home-header-panel">
         <div class="home-bar">
           <span class="login-brand">CI-YAKOO • Côte d'Ivoire</span>
-          <button id="authTopBtn" type="button" class="btn-switch-login" onclick="handleTopAuthAction()">Page connexion</button>
+          <button type="button" class="btn-switch-login" onclick="goToLogin()">Page connexion</button>
         </div>
         <h2 class="home-title-main">Explorer les catégories</h2>
-        <p id="userStatusLine" class="user-status-line">Mode invité • Connectez-vous pour enregistrer votre session</p>
         <input
           id="searchField"
           type="text"
@@ -596,7 +552,7 @@
 
     <nav class="dock-nav" aria-label="Navigation">
       <div class="dock-inner">
-        <button type="button" class="dock-btn" onclick="resetFilter()">
+        <button type="button" class="dock-btn" onclick="resetHome()">
           <span>●</span>
           <span>Accueil</span>
         </button>
@@ -604,7 +560,7 @@
           <span>◎</span>
           <span>Immobilier</span>
         </button>
-        <button type="button" class="dock-plus" aria-label="Ajouter" onclick="showPopup('Étape suivante', 'L\'ajout réel d\'annonce et la base de données seront reliés à l\'étape suivante.')">+</button>
+        <button type="button" class="dock-plus" aria-label="Ajouter" onclick="openPopup('Étape suivante', 'L\'ajout réel d\'annonce et la base de données seront reliés à la prochaine étape.')">+</button>
         <button type="button" class="dock-btn" onclick="selectCategory('Voitures')">
           <span>◇</span>
           <span>Voitures</span>
@@ -616,23 +572,6 @@
       </div>
     </nav>
   </section>
-
-  <!-- نافذة إنشاء حساب جديد -->
-  <div id="signupModal" class="popup-bg" onclick="closeSignupModal(event)">
-    <div class="popup-card" onclick="event.stopPropagation()">
-      <h3>Créer un compte CI-YAKOO</h3>
-      <p>Inscrivez-vous avec votre adresse e-mail et un mot de passe.</p>
-      <form id="signupForm" class="login-form" onsubmit="createAccount(event)">
-        <input id="signupName" type="text" class="purple-input" placeholder="Nom complet" required />
-        <input id="signupEmail" type="email" class="purple-input" placeholder="Adresse e-mail" required />
-        <input id="signupPassword" type="password" class="purple-input" placeholder="Mot de passe (min. 6 caractères)" minlength="6" required />
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-          <button type="button" class="btn-cancel-sm" onclick="closeSignupModal()">Annuler</button>
-          <button type="submit" class="btn-gold-sm">S'inscrire</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- نافذة تنبيه -->
   <div id="popupBox" class="popup-bg" onclick="closePopup(event)">
@@ -646,14 +585,6 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_S-ntghOje_87G20VkjSEPA_mwXmaBn-";
-    const REDIRECT_URL = "https://kddrnizar-source.github.io/ciyakoo/";
-
-    const sb = window.supabase
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
-
     const CATS_DATA = [
       {
         name: "Tous",
@@ -686,35 +617,31 @@
     ];
 
     let activeCategory = "Tous";
-    let currentSessionUser = null;
 
-    function setFeedback(msg, isError) {
-      const box = document.getElementById("authFeedback");
-      box.textContent = msg;
-      box.className = isError ? "feedback-box error" : "feedback-box ok";
-    }
-
-    function checkTermsAccepted() {
-      if (!document.getElementById("agreeCheck").checked) {
-        setFeedback("Veuillez accepter les conditions d'utilisation.", true);
-        return false;
-      }
-      return true;
-    }
-
-    function openHomeScreen() {
+    function goToHome() {
       document.getElementById("screenLogin").classList.remove("active");
       document.getElementById("screenHome").classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openLoginScreen() {
+    function goToLogin() {
       document.getElementById("screenHome").classList.remove("active");
       document.getElementById("screenLogin").classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function togglePassVisibility() {
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      if (!document.getElementById("agreeBox").checked) {
+        const note = document.getElementById("loginNote");
+        note.textContent = "Veuillez cocher les conditions d'utilisation.";
+        note.style.display = "block";
+        return;
+      }
+      goToHome();
+    }
+
+    function togglePass() {
       const inp = document.getElementById("loginPassword");
       const btn = document.querySelector(".eye-btn");
       if (inp.type === "password") {
@@ -726,63 +653,54 @@
       }
     }
 
-    function updateUserUI(user) {
-      currentSessionUser = user || null;
-      const line = document.getElementById("userStatusLine");
-      const btn = document.getElementById("authTopBtn");
-      if (currentSessionUser) {
-        line.textContent = "Connecté : " + (currentSessionUser.user_metadata?.full_name || currentSessionUser.email || "Membre");
-        btn.textContent = "Déconnexion";
-      } else {
-        line.textContent = "Mode invité • Connectez-vous pour enregistrer votre session";
-        btn.textContent = "Page connexion";
+    function drawCats() {
+      const q = document.getElementById("searchField").value.trim().toLowerCase();
+      const box = document.getElementById("catsContainer");
+
+      const visibleCats = CATS_DATA.filter((c) => !q || c.name.toLowerCase().includes(q));
+
+      if (!visibleCats.length) {
+        box.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#e9d5ff;font-size:13.5px;font-weight:700;padding:14px;">Aucune catégorie correspondante.</div>`;
+        return;
+      }
+
+      box.innerHTML = visibleCats.map((c) => {
+        const cls = c.name === activeCategory ? "cat-box active" : "cat-box";
+        return `
+          <button type="button" class="${cls}" onclick="selectCategory('${c.name.replace(/'/g, "\\'")}')">
+            <span class="cat-photo-ring">
+              <img src="${c.img}" alt="${c.name}" onerror="this.style.display='none'" />
+            </span>
+            <span class="cat-name">${c.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(name) {
+      activeCategory = name;
+      document.getElementById("selectedCatLabel").textContent = name;
+      drawCats();
+    }
+
+    function resetHome() {
+      document.getElementById("searchField").value = "";
+      selectCategory("Tous");
+    }
+
+    function openPopup(title, desc) {
+      document.getElementById("popupTitle").textContent = title;
+      document.getElementById("popupDesc").textContent = desc;
+      document.getElementById("popupBox").classList.add("open");
+    }
+
+    function closePopup(e) {
+      if (!e || e.target.id === "popupBox") {
+        document.getElementById("popupBox").classList.remove("open");
       }
     }
 
-    async function handleTopAuthAction() {
-      if (currentSessionUser && sb) {
-        await sb.auth.signOut();
-        updateUserUI(null);
-        openLoginScreen();
-      } else {
-        openLoginScreen();
-      }
-    }
-
-    async function signInWithEmail(e) {
-      e.preventDefault();
-      if (!checkTermsAccepted()) return;
-      if (!sb) {
-        return setFeedback("Impossible d'initialiser Supabase.", true);
-      }
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        setFeedback("Échec de connexion : " + error.message, true);
-      } else {
-        updateUserUI(data.user);
-        setFeedback("Connexion réussie !", false);
-        openHomeScreen();
-      }
-    }
-
-    async function signInWithGoogle() {
-      if (!checkTermsAccepted()) return;
-      if (!sb) {
-        return setFeedback("Impossible d'initialiser Supabase.", true);
-      }
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: REDIRECT_URL }
-      });
-      if (error) {
-        setFeedback("Erreur Google : " + error.message, true);
-      }
-    }
-
-    async function resetPasswordRequest() {
-      if (!sb) {
-        return setFeedback("Impossible d'initialiser Supabase.", true);
-      }
-      const email = document.getElementById("loginEmail
+    drawCats();
+  </script>
+</body>
+</html>
