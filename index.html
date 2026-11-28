@@ -247,7 +247,6 @@
     <div id="statusBanner" class="status-banner"></div>
 
     <form id="authForm" onsubmit="handleAuth(event)">
-      <!-- حقول إضافية تظهر فقط عند إنشاء حساب جديد -->
       <div id="registerFields" class="hidden">
         <div class="field-wrap">
           <input type="text" id="fullName" class="field-input" placeholder="Nom complet ou boutique" />
@@ -257,12 +256,10 @@
         </div>
       </div>
 
-      <!-- البريد الإلكتروني -->
       <div class="field-wrap">
         <input type="email" id="email" class="field-input" placeholder="Adresse e-mail" required />
       </div>
 
-      <!-- كلمة المرور + زر Afficher -->
       <div class="field-wrap">
         <input type="password" id="password" class="field-input" placeholder="Mot de passe" required minlength="6" />
         <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">Afficher</button>
@@ -287,7 +284,6 @@
   </div>
 
   <script>
-    // ضع مفتاح anon public الخاص بمشروعك هنا
     const SUPABASE_URL = "https://gzfmncgdabykfylekqxj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_S-ntghOje_87G20VkjSEPA_mwXmaBn-";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -352,6 +348,14 @@
       document.getElementById("statusBanner").style.display = "none";
     }
 
+    function normalizeCiPhone(rawPhone) {
+      const cleaned = rawPhone.replace(/[^\d+]/g, "");
+      if (!cleaned) return "";
+      if (cleaned.startsWith("+")) return cleaned;
+      if (cleaned.startsWith("225")) return "+" + cleaned;
+      return "+225" + cleaned;
+    }
+
     async function handleAuth(e) {
       e.preventDefault();
       hideStatus();
@@ -369,7 +373,7 @@
       try {
         if (isRegisterMode) {
           const fullName = document.getElementById("fullName").value.trim();
-          const phone = document.getElementById("phone").value.trim();
+          const phone = normalizeCiPhone(document.getElementById("phone").value.trim());
 
           const { data, error } = await sb.auth.signUp({
             email,
@@ -381,7 +385,6 @@
 
           if (error) throw error;
 
-          // حفظ البيانات في جدول profiles إذا تم إنشاء المستخدم
           if (data.user) {
             await sb.from("profiles").upsert({
               id: data.user.id,
