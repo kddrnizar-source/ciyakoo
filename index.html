@@ -55,15 +55,33 @@
     }
 
     .brand-pill {
-      background: var(--pill-bg);
+      background: linear-gradient(135deg, #4f229b 0%, #371473 100%);
       color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      padding: 8px 15px;
       border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       white-space: nowrap;
       cursor: pointer;
-      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-logo-mark {
+      color: var(--gold);
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-logo-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e6dcf7;
     }
 
     .top-actions {
@@ -645,7 +663,10 @@
   <div class="app-container">
     <!-- Top Bar -->
     <header class="top-bar">
-      <button type="button" class="brand-pill" onclick="showMarketView()">Jula225 • Côte d'Ivoire</button>
+      <button type="button" class="brand-pill" onclick="showMarketView()">
+        <span class="brand-logo-mark">Jula225</span>
+        <span class="brand-logo-sub">• Côte d'Ivoire</span>
+      </button>
 
       <div class="top-actions">
         <button type="button" id="topAuthBtn" class="auth-pill-btn" onclick="handleTopAuthClick()">Page connexion</button>
