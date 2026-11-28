@@ -28,7 +28,7 @@
       display: block;
     }
 
-    /* ================= 1. صفحة الدخول (الصورة الأولى) ================= */
+    /* ================= 1. صفحة الدخول ================= */
     .login-stage {
       min-height: 100vh;
       display: flex;
@@ -221,7 +221,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= 2. واجهة الأقسام والصور (بنفس الطابع البنفسجي المضيء) ================= */
+    /* ================= 2. واجهة الأقسام ================= */
     .home-wrap {
       max-width: 540px;
       margin: 0 auto;
@@ -335,6 +335,17 @@
       gap: 13px;
     }
 
+    .empty-box {
+      background: linear-gradient(165deg, rgba(59, 20, 96, 0.86), rgba(30, 9, 54, 0.92));
+      border: 1px dashed rgba(216, 180, 254, 0.35);
+      border-radius: 22px;
+      padding: 24px 16px;
+      text-align: center;
+      color: #e9d5ff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     .card-ad {
       background: linear-gradient(165deg, rgba(59, 20, 96, 0.9), rgba(30, 9, 54, 0.95));
       color: #ffffff;
@@ -421,7 +432,7 @@
       cursor: pointer;
     }
 
-    /* شريط سفلي بنفس الطابع البنفسجي */
+    /* شريط سفلي */
     .dock-nav {
       position: fixed;
       left: 0;
@@ -563,7 +574,7 @@
     </div>
   </section>
 
-  <!-- 2. واجهة الأقسام والصور (نفس الطابع البنفسجي) -->
+  <!-- 2. واجهة الأقسام -->
   <section id="screenHome" class="screen">
     <div class="home-wrap">
       <header class="home-header-panel">
@@ -598,7 +609,7 @@
           <span>◎</span>
           <span>Immobilier</span>
         </button>
-        <button type="button" class="dock-plus" aria-label="Ajouter" onclick="showPopup('Étape suivante', 'L\'ajout réel d\'annonce sera ajouté à l\'étape suivante.')">+</button>
+        <button type="button" class="dock-plus" aria-label="Ajouter" onclick="showPopup('Étape suivante', 'Aucune annonce dans la base pour le moment. L\'ajout sera relié à l\'étape suivante.')">+</button>
         <button type="button" class="dock-btn" onclick="selectCategory('Voitures')">
           <span>◇</span>
           <span>Voitures</span>
@@ -611,7 +622,7 @@
     </nav>
   </section>
 
-  <!-- نافذة معاينة -->
+  <!-- نافذة بسيطة -->
   <div id="popupBox" class="popup-bg" onclick="closePopup(event)">
     <div class="popup-card" onclick="event.stopPropagation()">
       <h3 id="popupTitle"></h3>
@@ -654,56 +665,8 @@
       }
     ];
 
-    const ADS_DATA = [
-      {
-        category: "Immobilier & Locations",
-        title: "Appartement & bien immobilier (vente / location)",
-        price: "150 000 FCFA / mois",
-        place: "Cocody",
-        img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=700&q=75",
-        desc: "Logement ou espace immobilier disponible pour location ou achat."
-      },
-      {
-        category: "Voitures",
-        title: "Voiture à vendre • Bon état général",
-        price: "4 200 000 FCFA",
-        place: "Marcory",
-        img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=700&q=75",
-        desc: "Véhicule entretenu et prêt à rouler pour usage quotidien."
-      },
-      {
-        category: "Location voitures",
-        title: "Location de voiture à la journée ou au mois",
-        price: "25 000 FCFA / jour",
-        place: "Plateau",
-        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=75",
-        desc: "Disponibilité flexible pour déplacements professionnels ou personnels."
-      },
-      {
-        category: "Emplois",
-        title: "Offre d'emploi • Poste local disponible",
-        price: "Selon profil",
-        place: "Yopougon",
-        img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=75",
-        desc: "Opportunité de travail ouverte aux candidats motivés."
-      },
-      {
-        category: "Articles & Alimentation",
-        title: "Articles divers & plats frais à vendre",
-        price: "3 000 FCFA",
-        place: "Adjamé",
-        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=75",
-        desc: "Produits courants et préparation alimentaire disponibles."
-      },
-      {
-        category: "Autres services",
-        title: "Services divers & assistance de proximité",
-        price: "Sur devis",
-        place: "Abidjan",
-        img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=75",
-        desc: "Prestations pratiques et interventions selon le besoin."
-      }
-    ];
+    // لا توجد إعلانات وهمية — ستُملأ لاحقاً من قاعدة البيانات
+    const ADS_DATA = [];
 
     let activeCategory = "Tous";
 
@@ -770,29 +733,29 @@
         const matchCat = activeCategory === "Tous" || ad.category === activeCategory;
         const matchQ =
           !q ||
-          ad.title.toLowerCase().includes(q) ||
-          ad.desc.toLowerCase().includes(q) ||
-          ad.place.toLowerCase().includes(q);
+          (ad.title || "").toLowerCase().includes(q) ||
+          (ad.desc || "").toLowerCase().includes(q) ||
+          (ad.place || "").toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
       if (!list.length) {
-        feed.innerHTML = `<div class="card-ad" style="text-align:center;font-weight:700;">Aucun résultat.</div>`;
+        feed.innerHTML = `<div class="empty-box">Aucune annonce disponible pour le moment.</div>`;
         return;
       }
 
       feed.innerHTML = list.map((ad) => `
         <article class="card-ad">
-          <img src="${ad.img}" alt="${ad.title}" class="ad-thumb" onerror="this.style.display='none'" />
+          ${ad.img ? `<img src="${ad.img}" alt="${ad.title || "Annonce"}" class="ad-thumb" onerror="this.style.display='none'" />` : ""}
           <div class="ad-row-top">
-            <span class="ad-badge">${ad.category}</span>
-            <span class="ad-price">${ad.price}</span>
+            <span class="ad-badge">${ad.category || "Général"}</span>
+            <span class="ad-price">${ad.price || ""}</span>
           </div>
-          <h3 class="ad-h3">${ad.title}</h3>
-          <p class="ad-p">${ad.desc}</p>
+          <h3 class="ad-h3">${ad.title || ""}</h3>
+          ${ad.desc ? `<p class="ad-p">${ad.desc}</p>` : ""}
           <div class="ad-row-foot">
-            <span>${ad.place}</span>
-            <button type="button" class="btn-view" onclick="showPopup('${ad.title.replace(/'/g, "\\'")}', '${ad.category} • ${ad.price} • ${ad.place} — ${ad.desc.replace(/'/g, "\\'")}')">Voir</button>
+            <span>${ad.place || ""}</span>
+            <button type="button" class="btn-view" onclick="showPopup('${(ad.title || "").replace(/'/g, "\\'")}', '${(ad.desc || "").replace(/'/g, "\\'")}')">Voir</button>
           </div>
         </article>
       `).join("");
