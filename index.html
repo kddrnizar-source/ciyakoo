@@ -10,9 +10,9 @@
       --bg-top: #3b1c6e;
       --bg-mid: #240d4a;
       --bg-bottom: #16072e;
-      --card-bg: rgba(45, 20, 88, 0.85);
+      --card-bg: rgba(45, 20, 88, 0.88);
       --card-border: rgba(255, 255, 255, 0.14);
-      --input-bg: rgba(65, 36, 115, 0.72);
+      --input-bg: rgba(65, 36, 115, 0.78);
       --pill-bg: #5828a8;
       --gold: #facc15;
       --gold-hover: #eab308;
@@ -33,6 +33,10 @@
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
       color: var(--text-main);
       padding: 16px 14px 105px;
+    }
+
+    body.auth-mode {
+      padding-bottom: 32px;
     }
 
     .app-container {
@@ -58,6 +62,8 @@
       padding: 8px 14px;
       border-radius: 999px;
       white-space: nowrap;
+      cursor: pointer;
+      border: none;
     }
 
     .top-actions {
@@ -76,7 +82,6 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      text-decoration: none;
     }
 
     .menu-btn {
@@ -159,9 +164,133 @@
       margin-bottom: 0;
     }
 
+    /* Auth Card */
+    .auth-card {
+      background: rgba(45, 20, 88, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .auth-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .auth-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      width: 100%;
+      background: var(--gold);
+      color: #1e0a3c;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .switch-text {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin: 14px 0 10px;
+    }
+
+    .btn-switch-mode {
+      width: 100%;
+      background: var(--btn-purple);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .terms-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .terms-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     /* Search Box */
     .hero-box {
-      background: rgba(54, 24, 104, 0.75);
+      background: rgba(54, 24, 104, 0.78);
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 16px;
@@ -386,6 +515,10 @@
       z-index: 40;
     }
 
+    body.auth-mode .bottom-nav {
+      display: none;
+    }
+
     .bottom-nav-inner {
       max-width: 460px;
       margin: 0 auto;
@@ -486,51 +619,6 @@
       cursor: pointer;
     }
 
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .form-control {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 13px;
-      padding: 12px 14px;
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .form-control:focus {
-      border-color: var(--gold);
-    }
-
-    .btn-submit-gold {
-      width: 100%;
-      background: var(--gold);
-      color: #1e0a3c;
-      border: none;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    .btn-submit-gold:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     .toast-msg {
       display: none;
       padding: 10px 12px;
@@ -557,10 +645,10 @@
   <div class="app-container">
     <!-- Top Bar -->
     <header class="top-bar">
-      <div class="brand-pill">Jula225 • Côte d'Ivoire</div>
+      <button type="button" class="brand-pill" onclick="showMarketView()">Jula225 • Côte d'Ivoire</button>
 
       <div class="top-actions">
-        <a href="login.html" id="topAuthBtn" class="auth-pill-btn">Page connexion</a>
+        <button type="button" id="topAuthBtn" class="auth-pill-btn" onclick="handleTopAuthClick()">Page connexion</button>
         <button type="button" id="menuToggleBtn" class="menu-btn" title="Menu" onclick="toggleAccountMenu()">☰</button>
       </div>
 
@@ -578,40 +666,83 @@
           <span>Mes annonces</span>
           <span>›</span>
         </button>
-        <button type="button" id="menuAuthActionBtn" class="menu-item-btn menu-item-danger" onclick="handleMenuAuthAction()">
+        <button type="button" id="menuAuthActionBtn" class="menu-item-btn menu-item-danger" onclick="handleLogoutOrLogin()">
           <span>Se connecter</span>
         </button>
       </div>
     </header>
 
-    <!-- Search Box -->
-    <section class="hero-box">
-      <h1 class="hero-title">Explorer les catégories</h1>
-      <input
-        type="text"
-        id="searchInput"
-        class="search-input"
-        placeholder="Rechercher une catégorie ou une annonce..."
-        oninput="handleSearchInput()"
-      />
-    </section>
+    <!-- Auth Screen -->
+    <section id="authSection" class="auth-card" style="display: none;">
+      <h1 id="authHeading" class="auth-title">Créer un compte</h1>
+      <p id="authSub" class="auth-sub">Rejoignez Jula225 gratuitement</p>
 
-    <!-- Categories -->
-    <section>
-      <h2 class="section-heading">Catégories</h2>
-      <div id="categoriesGrid" class="categories-grid"></div>
+      <div id="authToast" class="toast-msg"></div>
 
-      <div class="selected-bar">
-        <span class="selected-label">Catégorie sélectionnée</span>
-        <span id="selectedCategoryBadge" class="selected-badge">Tous</span>
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div id="signupFields">
+          <div class="form-group">
+            <input type="text" id="fullNameInput" class="form-control" placeholder="Nom complet" />
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phoneInput" class="form-control" placeholder="Téléphone (ex: 0700000000)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <input type="email" id="emailInput" class="form-control" placeholder="Adresse e-mail" required />
+        </div>
+
+        <div class="form-group">
+          <div class="password-wrap">
+            <input type="password" id="passwordInput" class="form-control" placeholder="Mot de passe (min. 6 caractères)" minlength="6" required />
+            <button type="button" class="toggle-pass-btn" id="togglePassBtn" onclick="togglePasswordVisibility()">Masquer</button>
+          </div>
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="btn-gold">S'inscrire maintenant</button>
+      </form>
+
+      <p id="switchPrompt" class="switch-text">Vous avez déjà un compte ?</p>
+      <button type="button" id="switchModeBtn" class="btn-switch-mode" onclick="toggleAuthMode()">Se connecter</button>
+
+      <div class="terms-row">
+        <span>Conditions d'utilisation &amp; Politique de confidentialité</span>
+        <input type="checkbox" id="termsCheck" class="terms-check" checked />
       </div>
     </section>
 
-    <!-- Ads Feed -->
-    <section>
-      <h2 class="section-heading" id="adsSectionTitle">Annonces récentes</h2>
-      <div id="adsList" class="ads-list"></div>
-    </section>
+    <!-- Market / Categories & Ads Screen -->
+    <main id="marketSection">
+      <!-- Search Box -->
+      <section class="hero-box">
+        <h1 class="hero-title">Explorer les catégories</h1>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Rechercher une catégorie ou une annonce..."
+          oninput="handleSearchInput()"
+        />
+      </section>
+
+      <!-- Categories -->
+      <section>
+        <h2 class="section-heading">Catégories</h2>
+        <div id="categoriesGrid" class="categories-grid"></div>
+
+        <div class="selected-bar">
+          <span class="selected-label">Catégorie sélectionnée</span>
+          <span id="selectedCategoryBadge" class="selected-badge">Tous</span>
+        </div>
+      </section>
+
+      <!-- Ads Feed -->
+      <section>
+        <h2 class="section-heading" id="adsSectionTitle">Annonces récentes</h2>
+        <div id="adsList" class="ads-list"></div>
+      </section>
+    </main>
   </div>
 
   <!-- Add Ad Modal -->
@@ -633,11 +764,11 @@
         <div class="form-group">
           <label class="form-label" for="adCategory">Catégorie</label>
           <select id="adCategory" class="form-control" required>
-            <option value="Immobilier & Locations">Immobilier & Locations</option>
+            <option value="Immobilier & Locations">Immobilier &amp; Locations</option>
             <option value="Voitures">Voitures</option>
             <option value="Location voitures">Location voitures</option>
             <option value="Emplois">Emplois</option>
-            <option value="Articles & Alimentation">Articles & Alimentation</option>
+            <option value="Articles & Alimentation">Articles &amp; Alimentation</option>
             <option value="Autres services">Autres services</option>
           </select>
         </div>
@@ -667,7 +798,7 @@
           <textarea id="adDescription" class="form-control" rows="3" placeholder="Détails de votre offre..." required></textarea>
         </div>
 
-        <button type="submit" id="submitAdBtn" class="btn-submit-gold">Publier maintenant</button>
+        <button type="submit" id="submitAdBtn" class="btn-gold">Publier maintenant</button>
       </form>
     </div>
   </div>
@@ -739,9 +870,181 @@
 
     let currentUser = null;
     let currentProfile = null;
+    let isSignUpMode = true;
     let selectedCategory = "Tous";
     let onlyMyAds = false;
     let allAds = [];
+
+    function normalizeCiPhone(raw) {
+      const cleaned = (raw || "").replace(/[^\d+]/g, "");
+      if (!cleaned) return "";
+      if (cleaned.startsWith("+")) return cleaned;
+      if (cleaned.startsWith("225")) return "+" + cleaned;
+      return "+225" + cleaned;
+    }
+
+    function showAuthToast(msg, type = "error") {
+      const toast = document.getElementById("authToast");
+      toast.textContent = msg;
+      toast.className = `toast-msg ${type === "error" ? "toast-error" : "toast-success"}`;
+      toast.style.display = "block";
+    }
+
+    function hideAuthToast() {
+      document.getElementById("authToast").style.display = "none";
+    }
+
+    function showAuthView(signupDefault = false) {
+      closeAccountMenu();
+      hideAuthToast();
+      isSignUpMode = signupDefault;
+      updateAuthModeUI();
+      document.getElementById("authSection").style.display = "block";
+      document.getElementById("marketSection").style.display = "none";
+      document.body.classList.add("auth-mode");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showMarketView() {
+      closeAccountMenu();
+      hideAuthToast();
+      document.getElementById("authSection").style.display = "none";
+      document.getElementById("marketSection").style.display = "block";
+      document.body.classList.remove("auth-mode");
+    }
+
+    function updateAuthModeUI() {
+      const heading = document.getElementById("authHeading");
+      const sub = document.getElementById("authSub");
+      const signupFields = document.getElementById("signupFields");
+      const submitBtn = document.getElementById("authSubmitBtn");
+      const switchPrompt = document.getElementById("switchPrompt");
+      const switchBtn = document.getElementById("switchModeBtn");
+
+      if (isSignUpMode) {
+        heading.textContent = "Créer un compte";
+        sub.textContent = "Rejoignez Jula225 gratuitement";
+        signupFields.style.display = "block";
+        submitBtn.textContent = "S'inscrire maintenant";
+        switchPrompt.textContent = "Vous avez déjà un compte ?";
+        switchBtn.textContent = "Se connecter";
+      } else {
+        heading.textContent = "Se connecter";
+        sub.textContent = "Accédez à votre espace Jula225";
+        signupFields.style.display = "none";
+        submitBtn.textContent = "Connexion";
+        switchPrompt.textContent = "Nouveau sur Jula225 ?";
+        switchBtn.textContent = "Créer un compte";
+      }
+    }
+
+    function toggleAuthMode() {
+      hideAuthToast();
+      isSignUpMode = !isSignUpMode;
+      updateAuthModeUI();
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById("passwordInput");
+      const btn = document.getElementById("togglePassBtn");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Masquer";
+      } else {
+        input.type = "password";
+        btn.textContent = "Afficher";
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      hideAuthToast();
+
+      if (!document.getElementById("termsCheck").checked) {
+        showAuthToast("Veuillez accepter les conditions d'utilisation.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("authSubmitBtn");
+      btn.disabled = true;
+
+      try {
+        const email = document.getElementById("emailInput").value.trim();
+        const password = document.getElementById("passwordInput").value;
+
+        if (isSignUpMode) {
+          const fullName = document.getElementById("fullNameInput").value.trim();
+          const phone = normalizeCiPhone(document.getElementById("phoneInput").value.trim());
+
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: fullName,
+                phone: phone
+              }
+            }
+          });
+
+          if (error) throw error;
+
+          if (data?.user) {
+            await sb.from("profiles").upsert({
+              id: data.user.id,
+              full_name: fullName || email.split("@")[0],
+              phone: phone
+            });
+          }
+
+          showAuthToast("Compte créé avec succès !", "success");
+          await loadSessionAndProfile();
+          showMarketView();
+          await fetchAds();
+        } else {
+          const { error } = await sb.auth.signInWithPassword({
+            email,
+            password
+          });
+
+          if (error) throw error;
+
+          await loadSessionAndProfile();
+          showMarketView();
+          await fetchAds();
+        }
+      } catch (err) {
+        showAuthToast(err.message || "Erreur d'authentification.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function handleTopAuthClick() {
+      if (currentUser) {
+        toggleAccountMenu();
+      } else {
+        showAuthView(false);
+      }
+    }
+
+    async function handleLogoutOrLogin() {
+      closeAccountMenu();
+      if (currentUser) {
+        await sb.auth.signOut();
+        currentUser = null;
+        currentProfile = null;
+        onlyMyAds = false;
+        selectedCategory = "Tous";
+        document.getElementById("selectedCategoryBadge").textContent = "Tous";
+        await loadSessionAndProfile();
+        showMarketView();
+        renderCategories(document.getElementById("searchInput").value);
+        renderAds();
+      } else {
+        showAuthView(false);
+      }
+    }
 
     function renderCategories(filterText = "") {
       const grid = document.getElementById("categoriesGrid");
@@ -762,6 +1065,7 @@
     }
 
     function selectCategory(categoryName, navId = null) {
+      showMarketView();
       onlyMyAds = false;
       selectedCategory = categoryName;
       document.getElementById("selectedCategoryBadge").textContent = categoryName;
@@ -788,9 +1092,10 @@
     function filterMyAds() {
       closeAccountMenu();
       if (!currentUser) {
-        window.location.href = "login.html";
+        showAuthView(false);
         return;
       }
+      showMarketView();
       onlyMyAds = true;
       document.getElementById("selectedCategoryBadge").textContent = "Mes annonces";
       document.getElementById("adsSectionTitle").textContent = "Mes annonces publiées";
@@ -815,7 +1120,8 @@
     document.addEventListener("click", (e) => {
       const menu = document.getElementById("accountMenu");
       const btn = document.getElementById("menuToggleBtn");
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+      const authBtn = document.getElementById("topAuthBtn");
+      if (!menu.contains(e.target) && !btn.contains(e.target) && !authBtn.contains(e.target)) {
         closeAccountMenu();
       }
     });
@@ -843,12 +1149,6 @@
           currentUser.email.split("@")[0];
 
         topAuthBtn.textContent = displayName;
-        topAuthBtn.href = "#";
-        topAuthBtn.onclick = (e) => {
-          e.preventDefault();
-          toggleAccountMenu();
-        };
-
         menuUserName.textContent = displayName;
         menuUserSub.textContent = currentProfile?.phone || currentUser.email;
         menuAuthActionBtn.innerHTML = "<span>Déconnexion</span>";
@@ -858,31 +1158,19 @@
         }
       } else {
         topAuthBtn.textContent = "Page connexion";
-        topAuthBtn.href = "login.html";
-        topAuthBtn.onclick = null;
-
         menuUserName.textContent = "Invité";
         menuUserSub.textContent = "Connectez-vous pour publier";
         menuAuthActionBtn.innerHTML = "<span>Se connecter</span>";
       }
     }
 
-    async function handleMenuAuthAction() {
-      closeAccountMenu();
-      if (currentUser) {
-        await sb.auth.signOut();
-        window.location.reload();
-      } else {
-        window.location.href = "login.html";
-      }
-    }
-
     function openAddAdModal() {
       closeAccountMenu();
       if (!currentUser) {
-        window.location.href = "login.html";
+        showAuthView(false);
         return;
       }
+      showMarketView();
       if (selectedCategory !== "Tous") {
         const selectEl = document.getElementById("adCategory");
         const exists = Array.from(selectEl.options).some((o) => o.value === selectedCategory);
@@ -893,8 +1181,7 @@
 
     function closeAddAdModal() {
       document.getElementById("addAdModal").classList.remove("open");
-      const toast = document.getElementById("modalToast");
-      toast.style.display = "none";
+      document.getElementById("modalToast").style.display = "none";
     }
 
     function showModalToast(msg, type) {
@@ -904,18 +1191,10 @@
       toast.style.display = "block";
     }
 
-    function normalizeCiPhone(raw) {
-      const cleaned = (raw || "").replace(/[^\d+]/g, "");
-      if (!cleaned) return "";
-      if (cleaned.startsWith("+")) return cleaned;
-      if (cleaned.startsWith("225")) return "+" + cleaned;
-      return "+225" + cleaned;
-    }
-
     async function submitNewAd(e) {
       e.preventDefault();
       if (!currentUser) {
-        window.location.href = "login.html";
+        showAuthView(false);
         return;
       }
 
